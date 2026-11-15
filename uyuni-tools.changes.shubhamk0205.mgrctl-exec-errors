@@ -1,0 +1,1 @@
+- Report mgrctl exec errors when the command cannot be started
