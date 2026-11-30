@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-11-20 08:14+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/ko/>\n"
@@ -55,16 +55,16 @@ msgstr "서버 관리:"
 msgid "Administrator tools:"
 msgstr "관리자 도구:"
 
-#: mgrpxy/cmd/cmd.go:62
+#: mgrpxy/cmd/cmd.go:61
 #, javascript-format
 msgid "Starting %s"
 msgstr "%s 시작"
 
-#: mgrpxy/cmd/cmd.go:63
+#: mgrpxy/cmd/cmd.go:62
 msgid "Use of this software implies acceptance of the End User License Agreement."
 msgstr "이 소프트웨어를 사용하면 최종 사용자 라이선스 계약에 동의하는 것으로 간주됩니다."
 
-#: mgrpxy/cmd/cmd.go:67
+#: mgrpxy/cmd/cmd.go:66
 msgid "configuration file path"
 msgstr "구성 파일 경로"
 
@@ -99,7 +99,7 @@ msgstr ""
 "참고: 현재 원격 podman에 설치하는 기능은 지원되지 않습니다.\n"
 
 #: mgrpxy/cmd/install/utils.go:30 mgrpxy/cmd/support/ptf/utils.go:30
-#: mgrpxy/shared/podman/podman.go:321
+#: mgrpxy/shared/podman/podman.go:335
 msgid "install podman before running this command"
 msgstr "이 명령을 실행하기 전 podman 설치"
 
@@ -107,7 +107,7 @@ msgstr "이 명령을 실행하기 전 podman 설치"
 msgid "failed to retrieve proxy config files"
 msgstr "프록시 구성 파일을 검색하지 못함"
 
-#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:341
+#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:355
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr "제공된 구성 파일의 시스템 ID를 사용하여 최신 시스템 ID를 가져올 수 없습니다."
 
@@ -116,7 +116,7 @@ msgid "cannot setup network"
 msgstr "네트워크를 설정할 수 없음"
 
 #: mgrpxy/cmd/install/utils.go:91 mgrpxy/cmd/support/ptf/utils.go:60
-#: mgrpxy/shared/podman/podman.go:374
+#: mgrpxy/shared/podman/podman.go:388
 msgid "Generating systemd services"
 msgstr "systemd 서비스 생성"
 
@@ -340,97 +340,97 @@ msgstr ""
 "\n"
 "참고: 현재 원격 podman에서의 업그레이드는 지원되지 않습니다.\n"
 
-#: mgrpxy/shared/podman/podman.go:204
+#: mgrpxy/shared/podman/podman.go:218
 #, javascript-format
 msgid "failed to generate systemd file '%s'"
 msgstr "systemd 파일 '%s' 생성 실패"
 
-#: mgrpxy/shared/podman/podman.go:212
+#: mgrpxy/shared/podman/podman.go:226
 msgid "cannot generate systemd conf file"
 msgstr "systemd conf 파일을 생성할 수 없음"
 
-#: mgrpxy/shared/podman/podman.go:218
+#: mgrpxy/shared/podman/podman.go:232
 msgid "cannot generate systemd conf user configuration file"
 msgstr "systemd conf 사용자 구성 파일을 생성할 수 없음"
 
-#: mgrpxy/shared/podman/podman.go:266
+#: mgrpxy/shared/podman/podman.go:280
 #, javascript-format
 msgid "Setting up proxy with configuration %s"
 msgstr "구성 %s(으)로 프록시 설정"
 
-#: mgrpxy/shared/podman/podman.go:268
+#: mgrpxy/shared/podman/podman.go:282
 #, javascript-format
 msgid "failed to extract proxy config from %s file"
 msgstr "%s 파일에서 프록시 구성을 추출하지 못함"
 
-#: mgrpxy/shared/podman/podman.go:271
+#: mgrpxy/shared/podman/podman.go:285
 msgid "No tarball provided. Will check existing configuration files."
 msgstr "tarball이 제공되지 않았습니다. 기존 구성 파일을 확인합니다."
 
-#: mgrpxy/shared/podman/podman.go:285
+#: mgrpxy/shared/podman/podman.go:299
 #, javascript-format
 msgid "%s directory has no required permissions. Check your umask settings"
 msgstr "%s 디렉토리에 필수 권한이 없습니다. umask 설정을 확인하십시오."
 
-#: mgrpxy/shared/podman/podman.go:287
+#: mgrpxy/shared/podman/podman.go:301
 #, javascript-format
 msgid "%s file has no required permissions. Check your umask settings"
 msgstr "%s 파일에 필수 권한이 없습니다. umask 설정을 확인하십시오."
 
-#: mgrpxy/shared/podman/podman.go:300
+#: mgrpxy/shared/podman/podman.go:314
 #, javascript-format
 msgid "missing required configuration file: %s"
 msgstr "필수 구성 파일 누락: %s"
 
-#: mgrpxy/shared/podman/podman.go:353
+#: mgrpxy/shared/podman/podman.go:367
 msgid "cannot find httpd image: it will no be upgraded"
 msgstr "httpd 이미지를 찾을 수 없음: 업그레이드되지 않습니다."
 
-#: mgrpxy/shared/podman/podman.go:357
+#: mgrpxy/shared/podman/podman.go:371
 msgid "cannot find salt-broker image: it will no be upgraded"
 msgstr "salt-broker 이미지를 찾을 수 없음: 업그레이드되지 않습니다."
 
-#: mgrpxy/shared/podman/podman.go:361
+#: mgrpxy/shared/podman/podman.go:375
 msgid "cannot find squid image: it will no be upgraded"
 msgstr "squid 이미지를 찾을 수 없음: 업그레이드되지 않습니다."
 
-#: mgrpxy/shared/podman/podman.go:365
+#: mgrpxy/shared/podman/podman.go:379
 msgid "cannot find ssh image: it will no be upgraded"
 msgstr "ssh 이미지를 찾을 수 없음: 업그레이드되지 않습니다."
 
-#: mgrpxy/shared/podman/podman.go:369
+#: mgrpxy/shared/podman/podman.go:383
 msgid "cannot find tftpd image: it will no be upgraded"
 msgstr "tftpd 이미지를 찾을 수 없음: 업그레이드되지 않습니다."
 
-#: mgrpxy/shared/podman/podman.go:447
+#: mgrpxy/shared/podman/podman.go:461
 msgid "Not a system id event"
 msgstr "시스템 ID 이벤트 아님"
 
-#: mgrpxy/shared/podman/podman.go:456
+#: mgrpxy/shared/podman/podman.go:470
 msgid "System id not found in returned event"
 msgstr "반환된 이벤트에서 시스템 ID를 찾을 수 없음"
 
-#: mgrpxy/shared/podman/podman.go:541
+#: mgrpxy/shared/podman/podman.go:555
 #, javascript-format
 msgid "failed to read %s"
 msgstr "%s을(를) 읽을 수 없습니다."
 
-#: mgrpxy/shared/podman/podman.go:545
+#: mgrpxy/shared/podman/podman.go:559
 #, javascript-format
 msgid "failed to unmarshal %s"
 msgstr "%s 언마샬링 실패"
 
-#: mgrpxy/shared/podman/podman.go:553
+#: mgrpxy/shared/podman/podman.go:567
 #, javascript-format
 msgid "failed to marshal %s"
 msgstr "%s 언마샬링 실패"
 
-#: mgrpxy/shared/podman/podman.go:556
+#: mgrpxy/shared/podman/podman.go:570
 #, javascript-format
 msgid "failed to write %s"
 msgstr "%s을(를) 기록하지 못했습니다."
 
-#: mgrpxy/shared/podman/podman.go:564
+#: mgrpxy/shared/podman/podman.go:578
 #, javascript-format
 msgid "failed to create %s secret"
 msgstr "%s 시크릿 생성 실패"
@@ -440,41 +440,47 @@ msgstr "%s 시크릿 생성 실패"
 msgid "argument is not an existing file: %s"
 msgstr "인수가 기존 파일이 아님: %s"
 
-#: mgrpxy/shared/utils/flags.go:51
+#: mgrpxy/shared/utils/flags.go:52
 #, javascript-format
 msgid "Invalid proxy container name: %s"
 msgstr "잘못된 프록시 컨테이너 이름: %s"
 
-#: mgrpxy/shared/utils/flags.go:56
+#: mgrpxy/shared/utils/flags.go:57
 msgid "failed to compute image URL"
 msgstr "이미지 URL을 계산하지 못함"
 
-#: mgrpxy/shared/utils/flags.go:64
+#: mgrpxy/shared/utils/flags.go:65
 msgid "SUSE Customer Center username. It will be used to pull images from SCC registry"
 msgstr "SUSE 고객 센터 사용자 이름입니다. SCC 레지스트리에서 이미지를 가져오기 위한 용도로 사용됩니다."
 
-#: mgrpxy/shared/utils/flags.go:67
+#: mgrpxy/shared/utils/flags.go:68
 msgid "SUSE Customer Center password. It will be used to pull images from SCC registry"
 msgstr "SUSE 고객 센터 암호입니다. SCC 레지스트리에서 이미지를 가져오기 위한 용도로 사용됩니다."
 
-#: mgrpxy/shared/utils/flags.go:69
+#: mgrpxy/shared/utils/flags.go:70
 msgid "SUSE Customer Center Flags"
 msgstr "SUSE 고객 센터 플래그"
 
-#: mgrpxy/shared/utils/flags.go:76
+#: mgrpxy/shared/utils/flags.go:77
 msgid "image tag"
 msgstr "이미지 태그"
 
-#: mgrpxy/shared/utils/flags.go:85
+#: mgrpxy/shared/utils/flags.go:86
 msgid "HTTPD tuning configuration file"
 msgstr "HTTPD 튜닝 구성 파일"
 
-#: mgrpxy/shared/utils/flags.go:86
+#: mgrpxy/shared/utils/flags.go:87
 msgid "Squid tuning configuration file"
 msgstr "Squid 튜닝 구성 파일"
 
-#: mgrpxy/shared/utils/flags.go:87
+#: mgrpxy/shared/utils/flags.go:88
 msgid "SSH server tuning configuration file"
+msgstr "SSH 서버 튜닝 구성 파일"
+
+#: mgrpxy/shared/utils/flags.go:89
+#, fuzzy
+#| msgid "SSH server tuning configuration file"
+msgid "Salt broker tuning configuration file"
 msgstr "SSH 서버 튜닝 구성 파일"
 
 #~ msgid "Install a new proxy from scratch"

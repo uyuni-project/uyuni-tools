@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-11-18 04:13+0000\n"
 "Last-Translator: Carina Hagl <vistatec_pm@sunflare.co.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/ja/>\n"
@@ -123,63 +123,63 @@ msgstr "復元が中止され、一部のファイルが復元されました。
 msgid "Important data were restored successfully, but with warnings"
 msgstr "重要なデータは正常に復元されましたが、警告が発生しました"
 
-#: mgradm/cmd/backup/create/create.go:59
+#: mgradm/cmd/backup/create/create.go:60
 msgid "Stopping server service"
 msgstr "サーバサービスの停止"
 
-#: mgradm/cmd/backup/create/create.go:82
+#: mgradm/cmd/backup/create/create.go:83
 msgid "Restarting server service"
 msgstr "サーバサービスの再起動"
 
-#: mgradm/cmd/backup/create/create.go:86
+#: mgradm/cmd/backup/create/create.go:87
 #, javascript-format
 msgid "Backup finished into %s"
 msgstr "%s へのバックアップが完了しました"
 
-#: mgradm/cmd/backup/create/create.go:105
+#: mgradm/cmd/backup/create/create.go:106
 #, javascript-format
 msgid "Would create '%s' directory"
 msgstr "「%s」ディレクトリを作成します"
 
-#: mgradm/cmd/backup/create/create.go:108
+#: mgradm/cmd/backup/create/create.go:109
 msgid "unable to create target output directory: %w"
 msgstr "ターゲット出力ディレクトリを作成できません: %w"
 
-#: mgradm/cmd/backup/create/create.go:149
+#: mgradm/cmd/backup/create/create.go:150
 msgid "Backing up container volumes"
 msgstr "コンテナボリュームのバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:181
+#: mgradm/cmd/backup/create/create.go:182
 msgid "Backing up container images"
 msgstr "コンテナイメージのバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:186
+#: mgradm/cmd/backup/create/create.go:187
 #, javascript-format
 msgid "Not backing up image %s"
 msgstr "イメージ %s をバックアップしていません"
 
-#: mgradm/cmd/backup/create/create.go:194
+#: mgradm/cmd/backup/create/create.go:195
 msgid "Systemd services and configuration was not backed up"
 msgstr "Systemdのサービスと設定がバックアップされませんでした"
 
-#: mgradm/cmd/backup/create/create.go:195
+#: mgradm/cmd/backup/create/create.go:196
 msgid "Backing up Systemd services"
 msgstr "Systemdサービスのバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:212
+#: mgradm/cmd/backup/create/create.go:213
 msgid "Podman configuration was not backed up"
 msgstr "podmanの設定がバックアップされませんでした"
 
-#: mgradm/cmd/backup/create/create.go:213
+#: mgradm/cmd/backup/create/create.go:214
 msgid "Backing up podman configuration"
 msgstr "podman設定のバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:235
+#: mgradm/cmd/backup/create/create.go:236
 #, javascript-format
 msgid "output directory %s already exists and is not empty"
 msgstr "出力ディレクトリ %s はすでに存在し、空ではありません"
 
-#: mgradm/cmd/backup/create/create.go:245 mgradm/cmd/inspect/podman.go:37
+#: mgradm/cmd/backup/create/create.go:246 mgradm/cmd/inspect/podman.go:37
 msgid "server is not initialized."
 msgstr "サーバが初期化されていません。"
 
@@ -214,7 +214,7 @@ msgid "Failed to read secrets data"
 msgstr "シークレットデータの読み込みに失敗しました"
 
 #: mgradm/cmd/backup/create/podman_utils.go:128
-#: mgradm/cmd/backup/restore/podman_utils.go:152
+#: mgradm/cmd/backup/restore/podman_utils.go:151
 msgid "Unable to decode podman secrets"
 msgstr "podmanのシークレットをデコードできません"
 
@@ -414,192 +414,192 @@ msgstr "archive_commandの設定が間違っています"
 msgid "archive volume is not configured correctly"
 msgstr "アーカイブボリュームが正しく設定されていません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:47
+#: mgradm/cmd/backup/restore/podman_utils.go:46
 #, javascript-format
 msgid "Ignoring unexpected file in the podman backup %s"
 msgstr "podmanのバックアップ %s 内の予期しないファイルを無視します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:58
+#: mgradm/cmd/backup/restore/podman_utils.go:57
 msgid "Unable to decode network data backup"
 msgstr "ネットワークデータのバックアップをデコードできません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:62
+#: mgradm/cmd/backup/restore/podman_utils.go:61
 msgid "Incorrect network data backup"
 msgstr "ネットワークデータのバックアップが正しくありません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:96
-#: mgradm/cmd/backup/restore/podman_utils.go:129
+#: mgradm/cmd/backup/restore/podman_utils.go:95
+#: mgradm/cmd/backup/restore/podman_utils.go:128
 msgid "podman network already exists"
 msgstr "podmanのネットワークはすでに存在します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:101
+#: mgradm/cmd/backup/restore/podman_utils.go:100
 msgid "Unable to create podman network! Check the error and create network manually before starting the service"
 msgstr "podmanのネットワークを作成できません。エラーを確認し、サービスを開始する前に手動でネットワークを作成してください"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:109
+#: mgradm/cmd/backup/restore/podman_utils.go:108
 msgid "Would restore network configuration"
 msgstr "ネットワーク設定を復元します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:114
+#: mgradm/cmd/backup/restore/podman_utils.go:113
 msgid "Failed to read backed up network configuration, trying default"
 msgstr "バックアップされたネットワーク設定の読み込みに失敗しました。デフォルトを試行しています"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:120
+#: mgradm/cmd/backup/restore/podman_utils.go:119
 msgid "Failed to decode backed up network configuration, trying default"
 msgstr "バックアップされたネットワーク設定のデコードに失敗しました。デフォルトを試行しています"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:128
+#: mgradm/cmd/backup/restore/podman_utils.go:127
 msgid "Podman network already exists, not restoring unless forced"
 msgstr "podmanのネットワークはすでに存在しており、強制されない限り復元されません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:141
+#: mgradm/cmd/backup/restore/podman_utils.go:140
 msgid "Restoring podman network"
 msgstr "podmanネットワークの復元"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:143
+#: mgradm/cmd/backup/restore/podman_utils.go:142
 msgid "Unable to create podman network"
 msgstr "podmanのネットワークを作成できません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:160
+#: mgradm/cmd/backup/restore/podman_utils.go:159
 #, javascript-format
 msgid "Unable to decode secret %s, using as is"
 msgstr "シークレット %s をデコードできません。そのまま使用します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:173
+#: mgradm/cmd/backup/restore/podman_utils.go:172
 msgid "Would restore podman secrets"
 msgstr "podmanのシークレットを復元します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:179
+#: mgradm/cmd/backup/restore/podman_utils.go:178
 msgid "Failed to read backed up podman secrets, no secrets were restored"
 msgstr "バックアップされたpodmanのシークレットの読み込みに失敗しました。シークレットは復元されませんでした"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:184
+#: mgradm/cmd/backup/restore/podman_utils.go:183
 msgid "Failed to decode backed up podman secrets, no secrets were restored"
 msgstr "バックアップされたpodmanのシークレットのデコードに失敗しました。シークレットは復元されませんでした"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:189
+#: mgradm/cmd/backup/restore/podman_utils.go:188
 msgid "Restoring podman secrets"
 msgstr "podmanのシークレットの復元"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:196
+#: mgradm/cmd/backup/restore/podman_utils.go:195
 #, javascript-format
 msgid "Podman secret %s is already present, not restoring unless forced"
 msgstr "podmanのシークレット %s はすでに存在しており、強制されない限り復元されません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:202
+#: mgradm/cmd/backup/restore/podman_utils.go:201
 msgid "Unable to create podman secret"
 msgstr "podmanのシークレットを作成できません"
 
-#: mgradm/cmd/backup/restore/restore.go:106
+#: mgradm/cmd/backup/restore/restore.go:107
 #, javascript-format
 msgid "input directory %s does not exists"
 msgstr "入力ディレクトリ %s が存在しません"
 
-#: mgradm/cmd/backup/restore/restore.go:116
+#: mgradm/cmd/backup/restore/restore.go:117
 msgid "Restoring over already initialized server"
 msgstr "すでに初期化されたサーバの復元"
 
-#: mgradm/cmd/backup/restore/restore.go:118
+#: mgradm/cmd/backup/restore/restore.go:119
 msgid "server is already initialized. Use force to overwrite"
 msgstr "サーバはすでに初期化されています。強制的に上書きしてください"
 
-#: mgradm/cmd/backup/restore/restore.go:137
+#: mgradm/cmd/backup/restore/restore.go:138
 msgid "No volumes found in the backup"
 msgstr "バックアップにボリュームが見つかりません"
 
-#: mgradm/cmd/backup/restore/restore.go:142
+#: mgradm/cmd/backup/restore/restore.go:143
 msgid "Unable to read directory with the volumes"
 msgstr "ボリュームのあるディレクトリを読み込むことができません"
 
-#: mgradm/cmd/backup/restore/restore.go:155
+#: mgradm/cmd/backup/restore/restore.go:156
 #, javascript-format
 msgid "Skipping volume %s"
 msgstr "ボリューム %s をスキップしています"
 
-#: mgradm/cmd/backup/restore/restore.go:163
+#: mgradm/cmd/backup/restore/restore.go:164
 #, javascript-format
 msgid "Skipping database volume %s"
 msgstr "データベースボリューム %s をスキップしています"
 
-#: mgradm/cmd/backup/restore/restore.go:170
+#: mgradm/cmd/backup/restore/restore.go:171
 #, javascript-format
 msgid "Not restoring existing volume %s"
 msgstr "既存のボリューム %s を復元しません"
 
-#: mgradm/cmd/backup/restore/restore.go:174
+#: mgradm/cmd/backup/restore/restore.go:175
 #, javascript-format
 msgid "Not restoring existing volume %s unless forced"
 msgstr "強制されない限り、既存のボリューム %s を復元しません"
 
-#: mgradm/cmd/backup/restore/restore.go:176
+#: mgradm/cmd/backup/restore/restore.go:177
 #, javascript-format
 msgid "Volume %s will be overwriten"
 msgstr "ボリューム %s は上書きされます"
 
-#: mgradm/cmd/backup/restore/restore.go:193
+#: mgradm/cmd/backup/restore/restore.go:194
 msgid "No images found in the backup"
 msgstr "バックアップにイメージが見つかりません"
 
-#: mgradm/cmd/backup/restore/restore.go:197
+#: mgradm/cmd/backup/restore/restore.go:198
 msgid "Unable to read directory with the images"
 msgstr "イメージのあるディレクトリを読み込むことができません"
 
-#: mgradm/cmd/backup/restore/restore.go:234
+#: mgradm/cmd/backup/restore/restore.go:235
 msgid "podman config backup not found in the backup location, trying defaults"
 msgstr "podmanのconfigバックアップがバックアップ場所に見つかりません。デフォルトを試しています"
 
-#: mgradm/cmd/backup/restore/restore.go:240
+#: mgradm/cmd/backup/restore/restore.go:241
 msgid "Unable to validate podman backup file"
 msgstr "podmanのバックアップファイルを検証できません"
 
-#: mgradm/cmd/backup/restore/restore.go:248
+#: mgradm/cmd/backup/restore/restore.go:249
 msgid "Restoring systemd configuration"
 msgstr "systemd設定の復元"
 
-#: mgradm/cmd/backup/restore/restore.go:251
+#: mgradm/cmd/backup/restore/restore.go:252
 msgid "systemd backup not found in the backup location, generating defaults"
 msgstr "systemdのバックアップがバックアップ場所に見つかりません。デフォルトが生成されます"
 
-#: mgradm/cmd/backup/restore/restore.go:256
+#: mgradm/cmd/backup/restore/restore.go:257
 msgid "Unable to validate systemd backup file"
 msgstr "systemdのバックアップファイルを検証できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:42
+#: mgradm/cmd/backup/restore/systemd_utils.go:43
 #, javascript-format
 msgid "Would restore %s"
 msgstr "%s を復元します"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:50
+#: mgradm/cmd/backup/restore/systemd_utils.go:51
 #, javascript-format
 msgid "Unable to create directory %s"
 msgstr "ディレクトリ %s を作成できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:60
+#: mgradm/cmd/backup/restore/systemd_utils.go:61
 #, javascript-format
 msgid "Unknown filetype of %s"
 msgstr "%s のファイルタイプが不明です"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:65
+#: mgradm/cmd/backup/restore/systemd_utils.go:66
 #, javascript-format
 msgid "Unable to restore file details for %s"
 msgstr "%s のファイルの詳細を復元できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:75
+#: mgradm/cmd/backup/restore/systemd_utils.go:76
 #, javascript-format
 msgid "Unable to create directories for %s"
 msgstr "ディレクトリ %s を作成できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:79
+#: mgradm/cmd/backup/restore/systemd_utils.go:80
 #, javascript-format
 msgid "Unable to create %s"
 msgstr "%s を作成できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:83
+#: mgradm/cmd/backup/restore/systemd_utils.go:84
 #, javascript-format
 msgid "Unable to restore content of %s"
 msgstr "%s のコンテンツを復元できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:102
+#: mgradm/cmd/backup/restore/systemd_utils.go:103
 msgid "Would generate default systemd services"
 msgstr "デフォルトのsystemdサービスを生成します"
 
@@ -637,16 +637,16 @@ msgstr "サーバ管理:"
 msgid "Administrator tools:"
 msgstr "管理者ツール:"
 
-#: mgradm/cmd/cmd.go:69
+#: mgradm/cmd/cmd.go:68
 #, javascript-format
 msgid "Starting %s"
 msgstr "%s を開始しています"
 
-#: mgradm/cmd/cmd.go:70
+#: mgradm/cmd/cmd.go:69
 msgid "Use of this software implies acceptance of the End User License Agreement."
 msgstr "このソフトウェアを使用すると、エンドユーザライセンス契約に同意したことになります。"
 
-#: mgradm/cmd/cmd.go:74
+#: mgradm/cmd/cmd.go:73
 msgid "configuration file path"
 msgstr "設定ファイルパス"
 
@@ -1027,12 +1027,12 @@ msgstr "サーバはすでに初期化されています。新規インストー
 msgid "Setting up the server with the FQDN '%s'"
 msgstr "FQDN「%s」を使用してサーバを設定しています"
 
-#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:469
+#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:470
 msgid "cannot prepare images"
 msgstr "イメージを準備できません"
 
-#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:266
-#: mgradm/shared/podman/podman.go:459
+#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:267
+#: mgradm/shared/podman/podman.go:460
 msgid "cannot setup network"
 msgstr "ネットワークを設定できません"
 
@@ -1040,15 +1040,15 @@ msgstr "ネットワークを設定できません"
 msgid "failed to generate server service"
 msgstr "サーバサービスの生成に失敗しました"
 
-#: mgradm/cmd/install/utils.go:95 mgradm/shared/podman/podman.go:602
+#: mgradm/cmd/install/utils.go:95 mgradm/shared/podman/podman.go:603
 msgid "Waiting for server to start. This include service setup operations and can take a very long time."
 msgstr "サーバの起動を待機しています。これにはサービスのセットアップ操作が含まれるため、非常に時間がかかることがあります。"
 
-#: mgradm/cmd/install/utils.go:96 mgradm/shared/podman/podman.go:603
+#: mgradm/cmd/install/utils.go:96 mgradm/shared/podman/podman.go:604
 msgid "Use `journalctl -f -u uyuni-server` for tracking progress"
 msgstr "進捗状況を追跡するには、「journalctl -f -u uyuni-server」を使用します"
 
-#: mgradm/cmd/install/utils.go:103 mgradm/shared/podman/podman.go:87
+#: mgradm/cmd/install/utils.go:103 mgradm/shared/podman/podman.go:88
 msgid "failed to add SSL CA certificate to host trusted certificates"
 msgstr "SSL CA証明書をホストの信頼済み証明書に追加できませんでした"
 
@@ -1056,7 +1056,7 @@ msgstr "SSL CA証明書をホストの信頼済み証明書に追加できませ
 msgid "failed to extract payg data"
 msgstr "paygデータの抽出に失敗しました"
 
-#: mgradm/cmd/install/utils.go:140 mgradm/shared/podman/podman.go:829
+#: mgradm/cmd/install/utils.go:140 mgradm/shared/podman/podman.go:830
 #, javascript-format
 msgid "Skipped database container setup to use external database %s"
 msgstr "外部データベース %s を使用するためにデータベースコンテナのセットアップをスキップしました"
@@ -1289,8 +1289,8 @@ msgstr "サーバ証明書が必要です"
 msgid "Get the server status"
 msgstr "サーバステータスの取得"
 
-#: mgradm/cmd/status/status.go:46 mgradm/shared/podman/services.go:50
-#: mgradm/shared/podman/services.go:65
+#: mgradm/cmd/status/status.go:46 mgradm/shared/podman/services.go:49
+#: mgradm/shared/podman/services.go:64
 msgid "no installed server detected"
 msgstr "インストールされたサーバが検出されませんでした"
 
@@ -1538,7 +1538,7 @@ msgid "Not altering the confidential computing service"
 msgstr "コンフィデンシャルコンピューティングサービスを変更しない"
 
 #: mgradm/shared/coco/coco.go:72 mgradm/shared/hub/xmlrpcapi.go:44
-#: mgradm/shared/pgsql/pgsql.go:32 mgradm/shared/podman/podman.go:422
+#: mgradm/shared/pgsql/pgsql.go:32 mgradm/shared/podman/podman.go:423
 #: mgradm/shared/saline/saline.go:72 mgradm/shared/tftp/tftp.go:41
 msgid "failed to compute image URL"
 msgstr "イメージURLの計算に失敗しました"
@@ -1548,13 +1548,13 @@ msgid "Setting up confidential computing attestation service"
 msgstr "コンフィデンシャルコンピューティング検証サービスの設定"
 
 #: mgradm/shared/coco/coco.go:93 mgradm/shared/hub/xmlrpcapi.go:119
-#: mgradm/shared/pgsql/pgsql.go:148 mgradm/shared/podman/podman.go:250
+#: mgradm/shared/pgsql/pgsql.go:148 mgradm/shared/podman/podman.go:251
 #: mgradm/shared/saline/saline.go:92 mgradm/shared/tftp/tftp.go:95
 msgid "failed to generate systemd service unit file"
 msgstr "systemdサービスユニットファイルの生成に失敗しました"
 
 #: mgradm/shared/coco/coco.go:103 mgradm/shared/hub/xmlrpcapi.go:126
-#: mgradm/shared/podman/podman.go:292 mgradm/shared/saline/saline.go:100
+#: mgradm/shared/podman/podman.go:293 mgradm/shared/saline/saline.go:100
 #: mgradm/shared/tftp/tftp.go:102
 msgid "cannot generate systemd conf file"
 msgstr "systemd confファイルを生成できません"
@@ -1573,7 +1573,7 @@ msgstr "systemdサービスを生成できません"
 msgid "Multiple Hub XML-RPC container replicas are not currently supported, setting up only one."
 msgstr "現在、複数のHub XML-RPCコンテナレプリカはサポートされておらず、1つだけ設定できます。"
 
-#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:640
+#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:641
 #: mgradm/shared/saline/saline.go:142
 msgid "cannot enable service"
 msgstr "サービスを有効にできません"
@@ -1630,169 +1630,169 @@ msgstr "Saltを経由したminionトラストストアの照会に失敗しま�
 msgid "failed to parse the minions response: %s"
 msgstr "minion応答の解析に失敗しました: %s"
 
-#: mgradm/shared/podman/podman.go:67
+#: mgradm/shared/podman/podman.go:68
 msgid "Restarting the services to apply the new certificates"
 msgstr "新しい証明書を適用するためにサービスを再起動する"
 
-#: mgradm/shared/podman/podman.go:81 mgradm/shared/podman/podman.go:612
-#: mgradm/shared/podman/podman.go:648
+#: mgradm/shared/podman/podman.go:82 mgradm/shared/podman/podman.go:613
+#: mgradm/shared/podman/podman.go:649
 #, fuzzy
 #| msgid "cannot wait for the server container to start"
 msgid "server container failed to start"
 msgstr "サーバコンテナの起動を待機できません"
 
-#: mgradm/shared/podman/podman.go:100
+#: mgradm/shared/podman/podman.go:101
 #, javascript-format
 msgid "Running %s in the server container"
 msgstr "サーバコンテナで %s を実行中"
 
-#: mgradm/shared/podman/podman.go:102
+#: mgradm/shared/podman/podman.go:103
 #, javascript-format
 msgid "failed to run %s in the server container"
 msgstr "サーバコンテナで %s の実行に失敗しました"
 
-#: mgradm/shared/podman/podman.go:119 mgradm/shared/podman/podman.go:183
+#: mgradm/shared/podman/podman.go:120 mgradm/shared/podman/podman.go:184
 #, javascript-format
 msgid "failed to create %s folder"
 msgstr "%s フォルダの作成に失敗しました"
 
-#: mgradm/shared/podman/podman.go:136 mgradm/shared/podman/podman.go:186
+#: mgradm/shared/podman/podman.go:137 mgradm/shared/podman/podman.go:187
 msgid "failed to generate server environment file"
 msgstr "サーバ環境ファイルの生成に失敗しました"
 
-#: mgradm/shared/podman/podman.go:284
+#: mgradm/shared/podman/podman.go:285
 msgid "Enabling system service"
 msgstr "システムサービスの有効化"
 
-#: mgradm/shared/podman/podman.go:298 mgradm/shared/saline/saline.go:108
+#: mgradm/shared/podman/podman.go:299 mgradm/shared/saline/saline.go:108
 msgid "cannot generate systemd user configuration file"
 msgstr "systemdユーザ設定ファイルを生成できません"
 
-#: mgradm/shared/podman/podman.go:326
+#: mgradm/shared/podman/podman.go:327
 msgid "failed to generate SSL migration script"
 msgstr "SSL移行スクリプトの生成に失敗しました"
 
-#: mgradm/shared/podman/podman.go:346
+#: mgradm/shared/podman/podman.go:347
 #, javascript-format
 msgid "Migrating SSL certificates from the source server %s"
 msgstr "ソースサーバ %s からSSL証明書を移行しています"
 
-#: mgradm/shared/podman/podman.go:349
+#: mgradm/shared/podman/podman.go:350
 msgid "cannot run uyuni SSL migration container"
 msgstr "uyuni SSL移行コンテナを実行できません"
 
-#: mgradm/shared/podman/podman.go:360
+#: mgradm/shared/podman/podman.go:361
 #, javascript-format
 msgid "Failed to read file %s"
 msgstr "ファイル %s の読み込みに失敗しました"
 
-#: mgradm/shared/podman/podman.go:366
+#: mgradm/shared/podman/podman.go:367
 msgid "cannot read extracted data"
 msgstr "抽出されたデータを読み込めません"
 
-#: mgradm/shared/podman/podman.go:377
+#: mgradm/shared/podman/podman.go:378
 #, javascript-format
 msgid "cannot inspect volume %s"
 msgstr "ボリューム %s を検査できません"
 
-#: mgradm/shared/podman/podman.go:380
+#: mgradm/shared/podman/podman.go:381
 #, javascript-format
 msgid "cannot restore %s SELinux permissions"
 msgstr "%s SELinuxパーミッションを復元できません"
 
-#: mgradm/shared/podman/podman.go:430
+#: mgradm/shared/podman/podman.go:431
 #, javascript-format
 msgid "Using database upgrade image %s"
 msgstr "データベースのアップグレードイメージ %s を使用しています"
 
-#: mgradm/shared/podman/podman.go:492 mgradm/shared/podman/podman.go:500
+#: mgradm/shared/podman/podman.go:493 mgradm/shared/podman/podman.go:501
 msgid "cannot stop service"
 msgstr "サービスを停止できません"
 
-#: mgradm/shared/podman/podman.go:511
+#: mgradm/shared/podman/podman.go:512
 msgid "Initiating PostgreSQL upgrade from version %[1]d to %[2]d"
 msgstr "PostgreSQLのバージョン %[1]d から %[2]d へのアップグレードを開始しています"
 
-#: mgradm/shared/podman/podman.go:515
+#: mgradm/shared/podman/podman.go:516
 #, javascript-format
 msgid "cannot find volume %s"
 msgstr "ボリューム %s が見つかりません"
 
-#: mgradm/shared/podman/podman.go:530
+#: mgradm/shared/podman/podman.go:531
 #, javascript-format
 msgid "cannot move %s"
 msgstr "%s を移動できません"
 
-#: mgradm/shared/podman/podman.go:546
+#: mgradm/shared/podman/podman.go:547
 #, javascript-format
 msgid "cannot mkdir %s"
 msgstr "%s のディレクトリを作成できません"
 
-#: mgradm/shared/podman/podman.go:549
+#: mgradm/shared/podman/podman.go:550
 msgid "Data will be copied during this process. Please ensure sufficient disk space is available."
 msgstr "この処理の実行中にデータがコピーされます。十分な空きディスク容量があることを確認してください。"
 
-#: mgradm/shared/podman/podman.go:551
+#: mgradm/shared/podman/podman.go:552
 msgid "cannot run PostgreSQL version upgrade script"
 msgstr "PostgreSQLバージョンアップグレードスクリプトを実行できません"
 
-#: mgradm/shared/podman/podman.go:554
+#: mgradm/shared/podman/podman.go:555
 msgid "Upgrading without changing PostgreSQL version"
 msgstr "PostgreSQLバージョンを変更せずにアップグレードしています"
 
-#: mgradm/shared/podman/podman.go:557
+#: mgradm/shared/podman/podman.go:558
 msgid "trying to downgrade PostgreSQL from %[1]d to %[2]d"
 msgstr "PostgreSQLを %[1]d から %[2]d にダウングレードしようとしています"
 
-#: mgradm/shared/podman/podman.go:564
+#: mgradm/shared/podman/podman.go:565
 msgid "Configuring split PostgreSQL container"
 msgstr "分割されたPostgreSQLコンテナの設定"
 
-#: mgradm/shared/podman/podman.go:573
+#: mgradm/shared/podman/podman.go:574
 msgid "cannot configure db container"
 msgstr "dbコンテナを設定できません"
 
-#: mgradm/shared/podman/podman.go:607 mgradm/shared/podman/podman.go:643
+#: mgradm/shared/podman/podman.go:608 mgradm/shared/podman/podman.go:644
 msgid "cannot start service"
 msgstr "サービスを開始できません"
 
-#: mgradm/shared/podman/podman.go:627
+#: mgradm/shared/podman/podman.go:628
 msgid "Failed to read server service definition to look for TFTP port"
 msgstr "TFTPポートを検索するためのサーバサービス定義の読み込みに失敗しました"
 
-#: mgradm/shared/podman/podman.go:637
+#: mgradm/shared/podman/podman.go:638
 msgid "Waiting for the server to start…"
 msgstr "サーバが起動するのを待機中…"
 
-#: mgradm/shared/podman/podman.go:688
+#: mgradm/shared/podman/podman.go:689
 msgid "failed to generate postgresql migration script"
 msgstr "postgresql移行スクリプトの生成に失敗しました"
 
-#: mgradm/shared/podman/podman.go:708
+#: mgradm/shared/podman/podman.go:709
 msgid "The above error is only relevant if using a public cloud provider registry"
 msgstr "上記のエラーは、パブリッククラウドプロバイダのレジストリを使用している場合のみ関係します"
 
-#: mgradm/shared/podman/podman.go:738
+#: mgradm/shared/podman/podman.go:739
 msgid "SSH_AUTH_SOCK is not defined, start an SSH agent and try again"
 msgstr "SSH_AUTH_SOCKが定義されていません。SSHエージェントを起動して再試行してください"
 
-#: mgradm/shared/podman/podman.go:748
+#: mgradm/shared/podman/podman.go:749
 msgid "Failed to find home directory to look for SSH config"
 msgstr "SSH設定を検索するホームディレクトリが見つかりませんでした"
 
-#: mgradm/shared/podman/podman.go:770
+#: mgradm/shared/podman/podman.go:771
 msgid "cannot inspect podman values"
 msgstr "podman値を検査できません"
 
-#: mgradm/shared/podman/podman.go:806
+#: mgradm/shared/podman/podman.go:807
 msgid "PostgreSQL migration failure"
 msgstr "PostgreSQL移行の失敗"
 
-#: mgradm/shared/podman/podman.go:820
+#: mgradm/shared/podman/podman.go:821
 msgid "Secrets %[1]s and %[2]s, already exists"
 msgstr "シークレット %[1]s と %[2]s はすでに存在します"
 
-#: mgradm/shared/podman/services.go:85
+#: mgradm/shared/podman/services.go:84
 msgid "Server services are disabled and will not start automatically at boot"
 msgstr ""
 

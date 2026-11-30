@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-09-18 13:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrctl/ca/>\n"
@@ -132,7 +132,7 @@ msgstr "Eina per ajudar a gestionar els servidors d'Uyuni principalment a travé
 msgid "configuration file path"
 msgstr "camí del fitxer de configuració"
 
-#: mgrctl/cmd/cmd.go:49
+#: mgrctl/cmd/cmd.go:50
 #, javascript-format
 msgid "Starting %s"
 msgstr "S'està iniciant %s"

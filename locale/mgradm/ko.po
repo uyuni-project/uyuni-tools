@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-11-20 08:13+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/ko/>\n"
@@ -123,63 +123,63 @@ msgstr "일부 파일이 복원된 상태에서 복원 작업이 중단되었습
 msgid "Important data were restored successfully, but with warnings"
 msgstr "중요한 데이터가 성공적으로 복원되었지만, 경고가 발생했습니다."
 
-#: mgradm/cmd/backup/create/create.go:59
+#: mgradm/cmd/backup/create/create.go:60
 msgid "Stopping server service"
 msgstr "서버 서비스를 중지하는 중"
 
-#: mgradm/cmd/backup/create/create.go:82
+#: mgradm/cmd/backup/create/create.go:83
 msgid "Restarting server service"
 msgstr "서버 서비스를 다시 시작하는 중"
 
-#: mgradm/cmd/backup/create/create.go:86
+#: mgradm/cmd/backup/create/create.go:87
 #, javascript-format
 msgid "Backup finished into %s"
 msgstr "%s(으)로 백업 완료"
 
-#: mgradm/cmd/backup/create/create.go:105
+#: mgradm/cmd/backup/create/create.go:106
 #, javascript-format
 msgid "Would create '%s' directory"
 msgstr "'%s' 디렉토리 만들기"
 
-#: mgradm/cmd/backup/create/create.go:108
+#: mgradm/cmd/backup/create/create.go:109
 msgid "unable to create target output directory: %w"
 msgstr "대상 출력 디렉토리를 만들지 못함: %w"
 
-#: mgradm/cmd/backup/create/create.go:149
+#: mgradm/cmd/backup/create/create.go:150
 msgid "Backing up container volumes"
 msgstr "컨테이너 볼륨 백업 중"
 
-#: mgradm/cmd/backup/create/create.go:181
+#: mgradm/cmd/backup/create/create.go:182
 msgid "Backing up container images"
 msgstr "컨테이너 이미지 백업 중"
 
-#: mgradm/cmd/backup/create/create.go:186
+#: mgradm/cmd/backup/create/create.go:187
 #, javascript-format
 msgid "Not backing up image %s"
 msgstr "이미지 %s 백업 안 함"
 
-#: mgradm/cmd/backup/create/create.go:194
+#: mgradm/cmd/backup/create/create.go:195
 msgid "Systemd services and configuration was not backed up"
 msgstr "Systemd 서비스 및 구성이 백업되지 않음"
 
-#: mgradm/cmd/backup/create/create.go:195
+#: mgradm/cmd/backup/create/create.go:196
 msgid "Backing up Systemd services"
 msgstr "Systemd 서비스를 백업하는 중"
 
-#: mgradm/cmd/backup/create/create.go:212
+#: mgradm/cmd/backup/create/create.go:213
 msgid "Podman configuration was not backed up"
 msgstr "Podman 구성이 백업되지 않음"
 
-#: mgradm/cmd/backup/create/create.go:213
+#: mgradm/cmd/backup/create/create.go:214
 msgid "Backing up podman configuration"
 msgstr "podman 구성을 백업하는 중"
 
-#: mgradm/cmd/backup/create/create.go:235
+#: mgradm/cmd/backup/create/create.go:236
 #, javascript-format
 msgid "output directory %s already exists and is not empty"
 msgstr "출력 디렉토리 %s이(가) 이미 있으며 비어 있지 않음"
 
-#: mgradm/cmd/backup/create/create.go:245 mgradm/cmd/inspect/podman.go:37
+#: mgradm/cmd/backup/create/create.go:246 mgradm/cmd/inspect/podman.go:37
 msgid "server is not initialized."
 msgstr "서버가 초기화되지 않습니다."
 
@@ -214,7 +214,7 @@ msgid "Failed to read secrets data"
 msgstr "시크릿 데이터를 읽지 못함"
 
 #: mgradm/cmd/backup/create/podman_utils.go:128
-#: mgradm/cmd/backup/restore/podman_utils.go:152
+#: mgradm/cmd/backup/restore/podman_utils.go:151
 msgid "Unable to decode podman secrets"
 msgstr "podman 시크릿을 디코딩할 수 없음"
 
@@ -414,192 +414,192 @@ msgstr "archive_command 잘못 구성됨"
 msgid "archive volume is not configured correctly"
 msgstr "아카이브 볼륨이 올바르게 구성되지 않음"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:47
+#: mgradm/cmd/backup/restore/podman_utils.go:46
 #, javascript-format
 msgid "Ignoring unexpected file in the podman backup %s"
 msgstr "podman 백업 %s에서 예기치 않은 파일 무시"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:58
+#: mgradm/cmd/backup/restore/podman_utils.go:57
 msgid "Unable to decode network data backup"
 msgstr "네트워크 데이터 백업을 디코딩할 수 없음"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:62
+#: mgradm/cmd/backup/restore/podman_utils.go:61
 msgid "Incorrect network data backup"
 msgstr "잘못된 네트워크 데이터 백업"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:96
-#: mgradm/cmd/backup/restore/podman_utils.go:129
+#: mgradm/cmd/backup/restore/podman_utils.go:95
+#: mgradm/cmd/backup/restore/podman_utils.go:128
 msgid "podman network already exists"
 msgstr "podman 네트워크 이미 있음"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:101
+#: mgradm/cmd/backup/restore/podman_utils.go:100
 msgid "Unable to create podman network! Check the error and create network manually before starting the service"
 msgstr "podman 네트워크를 생성할 수 없습니다. 서비스를 시작하기 전에 오류를 확인하고 네트워크를 수동으로 생성하십시오."
 
-#: mgradm/cmd/backup/restore/podman_utils.go:109
+#: mgradm/cmd/backup/restore/podman_utils.go:108
 msgid "Would restore network configuration"
 msgstr "네트워크 구성 복원"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:114
+#: mgradm/cmd/backup/restore/podman_utils.go:113
 msgid "Failed to read backed up network configuration, trying default"
 msgstr "백업된 네트워크 구성을 읽지 못해 기본값을 시도합니다."
 
-#: mgradm/cmd/backup/restore/podman_utils.go:120
+#: mgradm/cmd/backup/restore/podman_utils.go:119
 msgid "Failed to decode backed up network configuration, trying default"
 msgstr "백업된 네트워크 구성을 디코딩하지 못해 기본값을 시도합니다."
 
-#: mgradm/cmd/backup/restore/podman_utils.go:128
+#: mgradm/cmd/backup/restore/podman_utils.go:127
 msgid "Podman network already exists, not restoring unless forced"
 msgstr "Podman 네트워크가 이미 있으며 강제하지 않는 한 복원되지 않음"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:141
+#: mgradm/cmd/backup/restore/podman_utils.go:140
 msgid "Restoring podman network"
 msgstr "podman 네트워크 복원"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:143
+#: mgradm/cmd/backup/restore/podman_utils.go:142
 msgid "Unable to create podman network"
 msgstr "podman 네트워크를 만들 수 없음"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:160
+#: mgradm/cmd/backup/restore/podman_utils.go:159
 #, javascript-format
 msgid "Unable to decode secret %s, using as is"
 msgstr "시크릿 %s을(를) 디코딩할 수 없어 그대로 사용함"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:173
+#: mgradm/cmd/backup/restore/podman_utils.go:172
 msgid "Would restore podman secrets"
 msgstr "podman 시크릿 복원"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:179
+#: mgradm/cmd/backup/restore/podman_utils.go:178
 msgid "Failed to read backed up podman secrets, no secrets were restored"
 msgstr "백업된 podman 시크릿을 읽지 못했으며, 시크릿이 복원되지 않았습니다."
 
-#: mgradm/cmd/backup/restore/podman_utils.go:184
+#: mgradm/cmd/backup/restore/podman_utils.go:183
 msgid "Failed to decode backed up podman secrets, no secrets were restored"
 msgstr "백업된 podman 시크릿을 디코딩하지 못했으며, 시크릿이 복원되지 않았습니다."
 
-#: mgradm/cmd/backup/restore/podman_utils.go:189
+#: mgradm/cmd/backup/restore/podman_utils.go:188
 msgid "Restoring podman secrets"
 msgstr "podman 시크릿 복원"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:196
+#: mgradm/cmd/backup/restore/podman_utils.go:195
 #, javascript-format
 msgid "Podman secret %s is already present, not restoring unless forced"
 msgstr "podman 시크릿 %s이(가) 이미 있으며 강제로 복원하지 않는 한 복원되지 않습니다."
 
-#: mgradm/cmd/backup/restore/podman_utils.go:202
+#: mgradm/cmd/backup/restore/podman_utils.go:201
 msgid "Unable to create podman secret"
 msgstr "podman 시크릿을 만들지 못함"
 
-#: mgradm/cmd/backup/restore/restore.go:106
+#: mgradm/cmd/backup/restore/restore.go:107
 #, javascript-format
 msgid "input directory %s does not exists"
 msgstr "입력 디렉토리 %s 없음"
 
-#: mgradm/cmd/backup/restore/restore.go:116
+#: mgradm/cmd/backup/restore/restore.go:117
 msgid "Restoring over already initialized server"
 msgstr "이미 초기화된 서버에 복원"
 
-#: mgradm/cmd/backup/restore/restore.go:118
+#: mgradm/cmd/backup/restore/restore.go:119
 msgid "server is already initialized. Use force to overwrite"
 msgstr "서버가 이미 초기화되어 있습니다. 강제 덮어쓰기를 사용하십시오."
 
-#: mgradm/cmd/backup/restore/restore.go:137
+#: mgradm/cmd/backup/restore/restore.go:138
 msgid "No volumes found in the backup"
 msgstr "백업에서 볼륨을 찾을 수 없음"
 
-#: mgradm/cmd/backup/restore/restore.go:142
+#: mgradm/cmd/backup/restore/restore.go:143
 msgid "Unable to read directory with the volumes"
 msgstr "볼륨이 있는 디렉토리를 읽을 수 없음"
 
-#: mgradm/cmd/backup/restore/restore.go:155
+#: mgradm/cmd/backup/restore/restore.go:156
 #, javascript-format
 msgid "Skipping volume %s"
 msgstr "볼륨 %s 건너뛰기"
 
-#: mgradm/cmd/backup/restore/restore.go:163
+#: mgradm/cmd/backup/restore/restore.go:164
 #, javascript-format
 msgid "Skipping database volume %s"
 msgstr "데이터베이스 볼륨 %s 건너뛰기"
 
-#: mgradm/cmd/backup/restore/restore.go:170
+#: mgradm/cmd/backup/restore/restore.go:171
 #, javascript-format
 msgid "Not restoring existing volume %s"
 msgstr "기존 볼륨 %s 복원 안 함"
 
-#: mgradm/cmd/backup/restore/restore.go:174
+#: mgradm/cmd/backup/restore/restore.go:175
 #, javascript-format
 msgid "Not restoring existing volume %s unless forced"
 msgstr "강제하지 않는 한 기존 볼륨 %s을(를) 복원하지 않음"
 
-#: mgradm/cmd/backup/restore/restore.go:176
+#: mgradm/cmd/backup/restore/restore.go:177
 #, javascript-format
 msgid "Volume %s will be overwriten"
 msgstr "%s 볼륨을 덮어씁니다."
 
-#: mgradm/cmd/backup/restore/restore.go:193
+#: mgradm/cmd/backup/restore/restore.go:194
 msgid "No images found in the backup"
 msgstr "백업에서 이미지를 찾을 수 없음"
 
-#: mgradm/cmd/backup/restore/restore.go:197
+#: mgradm/cmd/backup/restore/restore.go:198
 msgid "Unable to read directory with the images"
 msgstr "이미지가 포함된 디렉토리를 읽을 수 없음"
 
-#: mgradm/cmd/backup/restore/restore.go:234
+#: mgradm/cmd/backup/restore/restore.go:235
 msgid "podman config backup not found in the backup location, trying defaults"
 msgstr "podman 구성 백업을 백업 위치에서 찾을 수 없어 기본값을 시도합니다."
 
-#: mgradm/cmd/backup/restore/restore.go:240
+#: mgradm/cmd/backup/restore/restore.go:241
 msgid "Unable to validate podman backup file"
 msgstr "podman 백업 파일의 유효성을 검증할 수 없음"
 
-#: mgradm/cmd/backup/restore/restore.go:248
+#: mgradm/cmd/backup/restore/restore.go:249
 msgid "Restoring systemd configuration"
 msgstr "systemd 구성 복원"
 
-#: mgradm/cmd/backup/restore/restore.go:251
+#: mgradm/cmd/backup/restore/restore.go:252
 msgid "systemd backup not found in the backup location, generating defaults"
 msgstr "systemd 백업을 백업 위치에서 찾을 수 없어 기본값을 생성합니다."
 
-#: mgradm/cmd/backup/restore/restore.go:256
+#: mgradm/cmd/backup/restore/restore.go:257
 msgid "Unable to validate systemd backup file"
 msgstr "systemd 백업 파일의 유효성을 검증할 수 없음"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:42
+#: mgradm/cmd/backup/restore/systemd_utils.go:43
 #, javascript-format
 msgid "Would restore %s"
 msgstr "%s 복원"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:50
+#: mgradm/cmd/backup/restore/systemd_utils.go:51
 #, javascript-format
 msgid "Unable to create directory %s"
 msgstr "디렉토리 %s을(를) 만들 수 없음"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:60
+#: mgradm/cmd/backup/restore/systemd_utils.go:61
 #, javascript-format
 msgid "Unknown filetype of %s"
 msgstr "알 수 없는 %s 파일 유형"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:65
+#: mgradm/cmd/backup/restore/systemd_utils.go:66
 #, javascript-format
 msgid "Unable to restore file details for %s"
 msgstr "%s의 파일 세부 사항을 복원할 수 없음"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:75
+#: mgradm/cmd/backup/restore/systemd_utils.go:76
 #, javascript-format
 msgid "Unable to create directories for %s"
 msgstr "%s에 대한 디렉토리를 만들 수 없음"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:79
+#: mgradm/cmd/backup/restore/systemd_utils.go:80
 #, javascript-format
 msgid "Unable to create %s"
 msgstr "%s을(를) 만들 수 없음"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:83
+#: mgradm/cmd/backup/restore/systemd_utils.go:84
 #, javascript-format
 msgid "Unable to restore content of %s"
 msgstr "%s의 콘텐츠를 복원할 수 없음"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:102
+#: mgradm/cmd/backup/restore/systemd_utils.go:103
 msgid "Would generate default systemd services"
 msgstr "기본 systemd 서비스 생성"
 
@@ -637,16 +637,16 @@ msgstr "서버 관리:"
 msgid "Administrator tools:"
 msgstr "관리자 도구:"
 
-#: mgradm/cmd/cmd.go:69
+#: mgradm/cmd/cmd.go:68
 #, javascript-format
 msgid "Starting %s"
 msgstr "%s 시작"
 
-#: mgradm/cmd/cmd.go:70
+#: mgradm/cmd/cmd.go:69
 msgid "Use of this software implies acceptance of the End User License Agreement."
 msgstr "이 소프트웨어를 사용하면 최종 사용자 라이선스 계약에 동의하는 것으로 간주됩니다."
 
-#: mgradm/cmd/cmd.go:74
+#: mgradm/cmd/cmd.go:73
 msgid "configuration file path"
 msgstr "구성 파일 경로"
 
@@ -1027,12 +1027,12 @@ msgstr "서버가 이미 초기화되었습니다! 새 설치를 시도하기 �
 msgid "Setting up the server with the FQDN '%s'"
 msgstr "FQDN '%s'(으)로 서버 설정"
 
-#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:469
+#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:470
 msgid "cannot prepare images"
 msgstr "이미지를 준비할 수 없음"
 
-#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:266
-#: mgradm/shared/podman/podman.go:459
+#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:267
+#: mgradm/shared/podman/podman.go:460
 msgid "cannot setup network"
 msgstr "네트워크를 설정할 수 없음"
 
@@ -1040,15 +1040,15 @@ msgstr "네트워크를 설정할 수 없음"
 msgid "failed to generate server service"
 msgstr "서버 서비스를 생성하지 못함"
 
-#: mgradm/cmd/install/utils.go:95 mgradm/shared/podman/podman.go:602
+#: mgradm/cmd/install/utils.go:95 mgradm/shared/podman/podman.go:603
 msgid "Waiting for server to start. This include service setup operations and can take a very long time."
 msgstr "서버가 시작되기를 기다리고 있습니다. 여기에는 서비스 설정 작업이 포함되며, 시간이 상당히 오래 걸릴 수 있습니다."
 
-#: mgradm/cmd/install/utils.go:96 mgradm/shared/podman/podman.go:603
+#: mgradm/cmd/install/utils.go:96 mgradm/shared/podman/podman.go:604
 msgid "Use `journalctl -f -u uyuni-server` for tracking progress"
 msgstr "진행 상황을 확인하려면 \"journalctl -f -u uyuni-server\"를 사용하십시오."
 
-#: mgradm/cmd/install/utils.go:103 mgradm/shared/podman/podman.go:87
+#: mgradm/cmd/install/utils.go:103 mgradm/shared/podman/podman.go:88
 msgid "failed to add SSL CA certificate to host trusted certificates"
 msgstr "SSL CA 인증서를 호스트의 신뢰할 수 있는 인증서에 추가하지 못했습니다."
 
@@ -1056,7 +1056,7 @@ msgstr "SSL CA 인증서를 호스트의 신뢰할 수 있는 인증서에 추�
 msgid "failed to extract payg data"
 msgstr "payg 데이터를 추출하지 못함"
 
-#: mgradm/cmd/install/utils.go:140 mgradm/shared/podman/podman.go:829
+#: mgradm/cmd/install/utils.go:140 mgradm/shared/podman/podman.go:830
 #, javascript-format
 msgid "Skipped database container setup to use external database %s"
 msgstr "외부 데이터베이스 %s을(를) 사용하기 위해 데이터베이스 컨테이너 설정 건너뛰기"
@@ -1292,8 +1292,8 @@ msgstr "서버 인증서 필수"
 msgid "Get the server status"
 msgstr "서버 상태 가져오기"
 
-#: mgradm/cmd/status/status.go:46 mgradm/shared/podman/services.go:50
-#: mgradm/shared/podman/services.go:65
+#: mgradm/cmd/status/status.go:46 mgradm/shared/podman/services.go:49
+#: mgradm/shared/podman/services.go:64
 msgid "no installed server detected"
 msgstr "설치된 서버가 감지되지 않음"
 
@@ -1541,7 +1541,7 @@ msgid "Not altering the confidential computing service"
 msgstr "기밀 컴퓨팅 서비스를 변경하지 않음"
 
 #: mgradm/shared/coco/coco.go:72 mgradm/shared/hub/xmlrpcapi.go:44
-#: mgradm/shared/pgsql/pgsql.go:32 mgradm/shared/podman/podman.go:422
+#: mgradm/shared/pgsql/pgsql.go:32 mgradm/shared/podman/podman.go:423
 #: mgradm/shared/saline/saline.go:72 mgradm/shared/tftp/tftp.go:41
 msgid "failed to compute image URL"
 msgstr "이미지 URL을 계산하지 못함"
@@ -1551,13 +1551,13 @@ msgid "Setting up confidential computing attestation service"
 msgstr "기밀 컴퓨팅 증명 서비스 설정"
 
 #: mgradm/shared/coco/coco.go:93 mgradm/shared/hub/xmlrpcapi.go:119
-#: mgradm/shared/pgsql/pgsql.go:148 mgradm/shared/podman/podman.go:250
+#: mgradm/shared/pgsql/pgsql.go:148 mgradm/shared/podman/podman.go:251
 #: mgradm/shared/saline/saline.go:92 mgradm/shared/tftp/tftp.go:95
 msgid "failed to generate systemd service unit file"
 msgstr "systemd 서비스 단위 파일을 생성하지 못함"
 
 #: mgradm/shared/coco/coco.go:103 mgradm/shared/hub/xmlrpcapi.go:126
-#: mgradm/shared/podman/podman.go:292 mgradm/shared/saline/saline.go:100
+#: mgradm/shared/podman/podman.go:293 mgradm/shared/saline/saline.go:100
 #: mgradm/shared/tftp/tftp.go:102
 msgid "cannot generate systemd conf file"
 msgstr "systemd conf 파일을 생성할 수 없음"
@@ -1576,7 +1576,7 @@ msgstr "systemd 서비스를 생성할 수 없음"
 msgid "Multiple Hub XML-RPC container replicas are not currently supported, setting up only one."
 msgstr "다중 Hub XML-RPC 컨테이너 복제본은 현재 지원되지 않습니다. 하나만 설정하십시오."
 
-#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:640
+#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:641
 #: mgradm/shared/saline/saline.go:142
 msgid "cannot enable service"
 msgstr "서비스를 활성할 수 없음"
@@ -1633,169 +1633,169 @@ msgstr "Salt를 통해 미니언의 신뢰 저장소를 조회하지 못함"
 msgid "failed to parse the minions response: %s"
 msgstr "미니언 응답을 구문 분석할 수 없음: %s"
 
-#: mgradm/shared/podman/podman.go:67
+#: mgradm/shared/podman/podman.go:68
 msgid "Restarting the services to apply the new certificates"
 msgstr "새 인증서를 적용하기 위해 서비스를 다시 시작하는 중"
 
-#: mgradm/shared/podman/podman.go:81 mgradm/shared/podman/podman.go:612
-#: mgradm/shared/podman/podman.go:648
+#: mgradm/shared/podman/podman.go:82 mgradm/shared/podman/podman.go:613
+#: mgradm/shared/podman/podman.go:649
 #, fuzzy
 #| msgid "cannot wait for the server container to start"
 msgid "server container failed to start"
 msgstr "서버 컨테이너 시작을 기다릴 수 없음"
 
-#: mgradm/shared/podman/podman.go:100
+#: mgradm/shared/podman/podman.go:101
 #, javascript-format
 msgid "Running %s in the server container"
 msgstr "서버 컨테이너에서 %s 실행 중"
 
-#: mgradm/shared/podman/podman.go:102
+#: mgradm/shared/podman/podman.go:103
 #, javascript-format
 msgid "failed to run %s in the server container"
 msgstr "서버 컨테이너에서 %s을(를) 실행하지 못함"
 
-#: mgradm/shared/podman/podman.go:119 mgradm/shared/podman/podman.go:183
+#: mgradm/shared/podman/podman.go:120 mgradm/shared/podman/podman.go:184
 #, javascript-format
 msgid "failed to create %s folder"
 msgstr "%s 폴더를 생성하지 못함"
 
-#: mgradm/shared/podman/podman.go:136 mgradm/shared/podman/podman.go:186
+#: mgradm/shared/podman/podman.go:137 mgradm/shared/podman/podman.go:187
 msgid "failed to generate server environment file"
 msgstr "서버 환경 파일을 생성하지 못함"
 
-#: mgradm/shared/podman/podman.go:284
+#: mgradm/shared/podman/podman.go:285
 msgid "Enabling system service"
 msgstr "시스템 서비스 활성화"
 
-#: mgradm/shared/podman/podman.go:298 mgradm/shared/saline/saline.go:108
+#: mgradm/shared/podman/podman.go:299 mgradm/shared/saline/saline.go:108
 msgid "cannot generate systemd user configuration file"
 msgstr "systemd 사용자 구성 파일을 생성할 수 없음"
 
-#: mgradm/shared/podman/podman.go:326
+#: mgradm/shared/podman/podman.go:327
 msgid "failed to generate SSL migration script"
 msgstr "SSL 마이그레이션 스크립트를 생성하지 못함"
 
-#: mgradm/shared/podman/podman.go:346
+#: mgradm/shared/podman/podman.go:347
 #, javascript-format
 msgid "Migrating SSL certificates from the source server %s"
 msgstr "소스 서버 %s에서 SSL 인증서 마이그레이션"
 
-#: mgradm/shared/podman/podman.go:349
+#: mgradm/shared/podman/podman.go:350
 msgid "cannot run uyuni SSL migration container"
 msgstr "uyuni SSL 마이그레이션 컨테이너를 실행할 수 없음"
 
-#: mgradm/shared/podman/podman.go:360
+#: mgradm/shared/podman/podman.go:361
 #, javascript-format
 msgid "Failed to read file %s"
 msgstr "%s 파일 읽기 실패"
 
-#: mgradm/shared/podman/podman.go:366
+#: mgradm/shared/podman/podman.go:367
 msgid "cannot read extracted data"
 msgstr "추출된 데이터를 읽을 수 없음"
 
-#: mgradm/shared/podman/podman.go:377
+#: mgradm/shared/podman/podman.go:378
 #, javascript-format
 msgid "cannot inspect volume %s"
 msgstr "%s 볼륨을 검사할 수 없음"
 
-#: mgradm/shared/podman/podman.go:380
+#: mgradm/shared/podman/podman.go:381
 #, javascript-format
 msgid "cannot restore %s SELinux permissions"
 msgstr "%s SELinux 권한을 복원할 수 없음"
 
-#: mgradm/shared/podman/podman.go:430
+#: mgradm/shared/podman/podman.go:431
 #, javascript-format
 msgid "Using database upgrade image %s"
 msgstr "데이터베이스 업그레이드 이미지 %s 사용"
 
-#: mgradm/shared/podman/podman.go:492 mgradm/shared/podman/podman.go:500
+#: mgradm/shared/podman/podman.go:493 mgradm/shared/podman/podman.go:501
 msgid "cannot stop service"
 msgstr "서비스를 중지하지 못함"
 
-#: mgradm/shared/podman/podman.go:511
+#: mgradm/shared/podman/podman.go:512
 msgid "Initiating PostgreSQL upgrade from version %[1]d to %[2]d"
 msgstr "PostgreSQL을 버전 %[1]d에서 %[2]d(으)로 업그레이드 시작 중"
 
-#: mgradm/shared/podman/podman.go:515
+#: mgradm/shared/podman/podman.go:516
 #, javascript-format
 msgid "cannot find volume %s"
 msgstr "%s 볼륨을 찾을 수 없음"
 
-#: mgradm/shared/podman/podman.go:530
+#: mgradm/shared/podman/podman.go:531
 #, javascript-format
 msgid "cannot move %s"
 msgstr "%s을(를) 이동할 수 없음"
 
-#: mgradm/shared/podman/podman.go:546
+#: mgradm/shared/podman/podman.go:547
 #, javascript-format
 msgid "cannot mkdir %s"
 msgstr "mkdir %s을(를) 수행할 수 없음"
 
-#: mgradm/shared/podman/podman.go:549
+#: mgradm/shared/podman/podman.go:550
 msgid "Data will be copied during this process. Please ensure sufficient disk space is available."
 msgstr "이 프로세스 중에는 데이터가 복사됩니다. 디스크 여유 공간이 충분한지 확인하십시오."
 
-#: mgradm/shared/podman/podman.go:551
+#: mgradm/shared/podman/podman.go:552
 msgid "cannot run PostgreSQL version upgrade script"
 msgstr "PostgreSQL 버전 업그레이드 스크립트를 실행할 수 없음"
 
-#: mgradm/shared/podman/podman.go:554
+#: mgradm/shared/podman/podman.go:555
 msgid "Upgrading without changing PostgreSQL version"
 msgstr "PostgreSQL 버전을 변경하지 않고 업그레이드"
 
-#: mgradm/shared/podman/podman.go:557
+#: mgradm/shared/podman/podman.go:558
 msgid "trying to downgrade PostgreSQL from %[1]d to %[2]d"
 msgstr "PostgreSQL을 %[1]d에서 %[2]d(으)로 다운그레이드 시도 중"
 
-#: mgradm/shared/podman/podman.go:564
+#: mgradm/shared/podman/podman.go:565
 msgid "Configuring split PostgreSQL container"
 msgstr "PostgreSQL 컨테이너 분할 구성"
 
-#: mgradm/shared/podman/podman.go:573
+#: mgradm/shared/podman/podman.go:574
 msgid "cannot configure db container"
 msgstr "db 컨테이너를 구성할 수 없음"
 
-#: mgradm/shared/podman/podman.go:607 mgradm/shared/podman/podman.go:643
+#: mgradm/shared/podman/podman.go:608 mgradm/shared/podman/podman.go:644
 msgid "cannot start service"
 msgstr "서비스를 시작할 수 없음"
 
-#: mgradm/shared/podman/podman.go:627
+#: mgradm/shared/podman/podman.go:628
 msgid "Failed to read server service definition to look for TFTP port"
 msgstr "TFTP 포트를 확인하기 위한 서버 서비스 정의를 읽는 데 실패했습니다."
 
-#: mgradm/shared/podman/podman.go:637
+#: mgradm/shared/podman/podman.go:638
 msgid "Waiting for the server to start…"
 msgstr "서버가 시작되기를 기다리는 중…"
 
-#: mgradm/shared/podman/podman.go:688
+#: mgradm/shared/podman/podman.go:689
 msgid "failed to generate postgresql migration script"
 msgstr "postgresql 마이그레이션 스크립트를 생성하지 못함"
 
-#: mgradm/shared/podman/podman.go:708
+#: mgradm/shared/podman/podman.go:709
 msgid "The above error is only relevant if using a public cloud provider registry"
 msgstr "위 오류는 공용 클라우드 공급자 레지스트리를 사용하는 경우에만 해당됩니다."
 
-#: mgradm/shared/podman/podman.go:738
+#: mgradm/shared/podman/podman.go:739
 msgid "SSH_AUTH_SOCK is not defined, start an SSH agent and try again"
 msgstr "SSH_AUTH_SOCK이 정의되지 않았습니다. SSH 에이전트를 시작하고 다시 시도하십시오."
 
-#: mgradm/shared/podman/podman.go:748
+#: mgradm/shared/podman/podman.go:749
 msgid "Failed to find home directory to look for SSH config"
 msgstr "SSH 구성을 찾을 홈 디렉토리를 찾지 못했습니다."
 
-#: mgradm/shared/podman/podman.go:770
+#: mgradm/shared/podman/podman.go:771
 msgid "cannot inspect podman values"
 msgstr "podman 값을 검사할 수 없음"
 
-#: mgradm/shared/podman/podman.go:806
+#: mgradm/shared/podman/podman.go:807
 msgid "PostgreSQL migration failure"
 msgstr "PostgreSQL 마이그레이션 실패"
 
-#: mgradm/shared/podman/podman.go:820
+#: mgradm/shared/podman/podman.go:821
 msgid "Secrets %[1]s and %[2]s, already exists"
 msgstr "시크릿 %[1]s 및 %[2]s, 이미 있음"
 
-#: mgradm/shared/podman/services.go:85
+#: mgradm/shared/podman/services.go:84
 msgid "Server services are disabled and will not start automatically at boot"
 msgstr ""
 

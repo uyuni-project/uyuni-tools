@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-11-20 17:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/ca/>\n"
@@ -697,59 +697,59 @@ msgstr "No s'ha pogut suprimir el secret %s"
 msgid "failed to get the content of the %s secret"
 msgstr "No s'ha pogut obtenir el contingut del secret %s"
 
-#: shared/podman/support.go:26
+#: shared/podman/support.go:27
 msgid "No logs file on host to add to the archive"
 msgstr "No hi ha cap fitxer de registre a l'amfitrió per afegir a l'arxiu."
 
-#: shared/podman/support.go:33
+#: shared/podman/support.go:34
 msgid "No systemd file to add to the archive"
 msgstr "No hi ha cap fitxer «systemd» a afegir a l'arxiu"
 
-#: shared/podman/support.go:46 shared/podman/support.go:120
-#: shared/podman/support.go:150
+#: shared/podman/support.go:47 shared/podman/support.go:121
+#: shared/podman/support.go:151
 #, javascript-format
 msgid "failed to run podman inspect %s"
 msgstr "no s'ha pogut executar la podman inspect %s"
 
-#: shared/podman/support.go:52
+#: shared/podman/support.go:53
 #, javascript-format
 msgid "failed to fetch the config files bound to container %s"
 msgstr "no s'han pogut recuperar els fitxers de configuració lligats al contenidor %s"
 
-#: shared/podman/support.go:58
+#: shared/podman/support.go:59
 #, javascript-format
 msgid "failed to run podman logs %s"
 msgstr "no s'han pogut executar els registres podman %s"
 
-#: shared/podman/support.go:70 shared/podman/support.go:90
-#: shared/podman/support.go:115 shared/podman/support.go:138
+#: shared/podman/support.go:71 shared/podman/support.go:91
+#: shared/podman/support.go:116 shared/podman/support.go:139
 #, javascript-format
 msgid "failed to create %s file"
 msgstr "no s'ha pogut crear el fitxer %s"
 
-#: shared/podman/support.go:75
+#: shared/podman/support.go:76
 #, javascript-format
 msgid "failed to cat %s"
 msgstr "no s'ha pogut concatenar %s"
 
-#: shared/podman/support.go:95
+#: shared/podman/support.go:96
 msgid "failed to run systemctl cat uyuni-*"
 msgstr "no s'ha pogut executar systemctl cat uyuni-*"
 
-#: shared/podman/support.go:111
+#: shared/podman/support.go:112
 msgid "failed to close inspect dump file"
 msgstr "no s'ha pogut tancar el fitxer de bolcat d'inspeccions"
 
-#: shared/podman/support.go:134
+#: shared/podman/support.go:135
 msgid "failed to close bound files"
 msgstr "no s'han pogut tancar els fitxers lligats"
 
-#: shared/podman/support.go:172
+#: shared/podman/support.go:173
 #, javascript-format
 msgid "failed create %s file"
 msgstr "no s'ha pogut crear el fitxer %s"
 
-#: shared/podman/support.go:177
+#: shared/podman/support.go:178
 #, javascript-format
 msgid "failed to run journalctl -u %s"
 msgstr "no s'ha pogut executar journalctl -u %s"
@@ -1477,7 +1477,7 @@ msgstr "No s'ha pogut descodificar el missatge al registre."
 msgid "failed to encode log event"
 msgstr "no s'ha pogut codificar l'esdeveniment de registre"
 
-#: shared/utils/logUtils.go:108
+#: shared/utils/logUtils.go:109
 msgid "Couldn't open %[1]s file for writing, writing log to %[2]s"
 msgstr "No s'ha pogut obrir el fitxer %[1]s per a escriptura, s'està escrivint el registre a %[2]s"
 
@@ -1615,49 +1615,49 @@ msgstr "s'ha produït un error en baixar de %s"
 msgid "bad status: %s"
 msgstr "estat incorrecte: %s"
 
-#: shared/utils/utils.go:427
+#: shared/utils/utils.go:411
 msgid "failed to compute server FQDN"
 msgstr "no s'ha pogut calcular el servidor FQDN"
 
-#: shared/utils/utils.go:441
+#: shared/utils/utils.go:425
 #, javascript-format
 msgid "%s is not a valid FQDN"
 msgstr "%s no és un FQDN vàlid"
 
-#: shared/utils/utils.go:445
+#: shared/utils/utils.go:429
 #, javascript-format
 msgid "cannot resolve %s"
 msgstr "no es pot resoldre %s"
 
-#: shared/utils/utils.go:476
+#: shared/utils/utils.go:460
 #, javascript-format
 msgid "error creating file %s"
 msgstr "s'ha produït un error en crear el fitxer %s"
 
-#: shared/utils/utils.go:481
+#: shared/utils/utils.go:465
 #, javascript-format
 msgid "error writing file %s"
 msgstr "s'ha produït un error en escriure el fitxer %s"
 
-#: shared/utils/utils.go:493 shared/utils/utils.go:508
+#: shared/utils/utils.go:477 shared/utils/utils.go:492
 #, javascript-format
 msgid "Failed to calculate checksum of the file %s"
 msgstr "No s'ha pogut calcular la suma de verificació del fitxer %s"
 
-#: shared/utils/utils.go:498
+#: shared/utils/utils.go:482
 msgid "Failed to write checksum of the file %[1]s to the %[2]s"
 msgstr "No s'ha pogut escriure la suma de verificació del fitxer %[1]s a %[2]s"
 
-#: shared/utils/utils.go:515
+#: shared/utils/utils.go:499
 msgid "Failed to read checksum of the file %[1]s"
 msgstr "No s'ha pogut llegir la suma de verificació del fitxer %[1]s"
 
-#: shared/utils/utils.go:519
+#: shared/utils/utils.go:503
 #, javascript-format
 msgid "Checksum of %s does not match"
 msgstr "La suma de verificació de %s no coincideix"
 
-#: shared/utils/utils.go:527
+#: shared/utils/utils.go:511
 msgid "nBytes must be > 0"
 msgstr "nBytes ha de ser > 0"
 
