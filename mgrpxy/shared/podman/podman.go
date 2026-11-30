@@ -127,7 +127,7 @@ func GenerateSystemdService(
 		}
 		if additionSaltBrokerConfPath != "" {
 			additionSaltBrokerTuningSettings = fmt.Sprintf(
-				`Environment=SALT_BROKER_EXTRA_CONF=-v%s:/etc/salt/broker.d/50-tuning.yaml:ro`,
+				`Environment=SALT_BROKER_EXTRA_CONF=-v%s:/etc/salt/broker.d/50-tuning.conf:ro`,
 				additionSaltBrokerConfPath,
 			)
 		}
