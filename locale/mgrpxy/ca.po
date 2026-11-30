@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 08:46+0100\n"
-"PO-Revision-Date: 2026-09-18 13:13+0000\n"
+"PO-Revision-Date: 2026-11-30 12:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/ca/>\n"
 "Language: ca\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: mgrpxy/cmd/cache/clear.go:22 mgrpxy/cmd/cache/clear.go:23
 msgid "Clear the cache"
@@ -478,10 +478,8 @@ msgid "SSH server tuning configuration file"
 msgstr "Fitxer de configuració d'afinació del servidor SSH"
 
 #: mgrpxy/shared/utils/flags.go:89
-#, fuzzy
-#| msgid "SSH server tuning configuration file"
 msgid "Salt broker tuning configuration file"
-msgstr "Fitxer de configuració d'afinació del servidor SSH"
+msgstr "Fitxer de configuració per a l'ajust del broker de Salt"
 
 #~ msgid "Install a new proxy from scratch"
 #~ msgstr "Instal·la un servidor intermediari nou des de zero"
