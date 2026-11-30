@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-08-15 13:13+0000\n"
 "Last-Translator: Carina Hagl <vistatec_pm@sunflare.co.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrctl/ja/>\n"
@@ -132,7 +132,7 @@ msgstr "主にAPIを通じてUyuniサーバを管理するのに役立つツー�
 msgid "configuration file path"
 msgstr "設定ファイルパス"
 
-#: mgrctl/cmd/cmd.go:49
+#: mgrctl/cmd/cmd.go:50
 #, javascript-format
 msgid "Starting %s"
 msgstr "%s を開始しています"

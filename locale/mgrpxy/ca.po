@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-09-18 13:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/ca/>\n"
@@ -55,16 +55,16 @@ msgstr "Gestió del servidor:"
 msgid "Administrator tools:"
 msgstr "Eines de l'administrador:"
 
-#: mgrpxy/cmd/cmd.go:62
+#: mgrpxy/cmd/cmd.go:61
 #, javascript-format
 msgid "Starting %s"
 msgstr "S'està iniciant %s"
 
-#: mgrpxy/cmd/cmd.go:63
+#: mgrpxy/cmd/cmd.go:62
 msgid "Use of this software implies acceptance of the End User License Agreement."
 msgstr "L'ús d'aquest programari implica l'acceptació de l'acord de llicència d'usuari final."
 
-#: mgrpxy/cmd/cmd.go:67
+#: mgrpxy/cmd/cmd.go:66
 msgid "configuration file path"
 msgstr "camí del fitxer de configuració"
 
@@ -99,7 +99,7 @@ msgstr ""
 "NOTA: per ara no s'admet la instal·lació en un podman remot!\n"
 
 #: mgrpxy/cmd/install/utils.go:30 mgrpxy/cmd/support/ptf/utils.go:30
-#: mgrpxy/shared/podman/podman.go:321
+#: mgrpxy/shared/podman/podman.go:335
 msgid "install podman before running this command"
 msgstr "instal·la podman abans d'executar aquesta ordre"
 
@@ -107,7 +107,7 @@ msgstr "instal·la podman abans d'executar aquesta ordre"
 msgid "failed to retrieve proxy config files"
 msgstr "no s'han pogut recuperar els fitxers de configuració del servidor intermediari"
 
-#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:341
+#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:355
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr "No s'ha pogut obtenir l'ID del sistema actualitzat, se n'usa un del fitxer de configuració proporcionat."
 
@@ -116,7 +116,7 @@ msgid "cannot setup network"
 msgstr "no s'ha pogut configurar la xarxa"
 
 #: mgrpxy/cmd/install/utils.go:91 mgrpxy/cmd/support/ptf/utils.go:60
-#: mgrpxy/shared/podman/podman.go:374
+#: mgrpxy/shared/podman/podman.go:388
 msgid "Generating systemd services"
 msgstr "S'estan generant els serveis de systemd"
 
@@ -340,97 +340,97 @@ msgstr ""
 "\n"
 "NOTA: per ara no s'admet l'actualització en un podman remot!\n"
 
-#: mgrpxy/shared/podman/podman.go:204
+#: mgrpxy/shared/podman/podman.go:218
 #, javascript-format
 msgid "failed to generate systemd file '%s'"
 msgstr "no s'ha pogut generar el fitxer de systemd «%s»"
 
-#: mgrpxy/shared/podman/podman.go:212
+#: mgrpxy/shared/podman/podman.go:226
 msgid "cannot generate systemd conf file"
 msgstr "no s'ha pogut generar el fitxer conf del systemd"
 
-#: mgrpxy/shared/podman/podman.go:218
+#: mgrpxy/shared/podman/podman.go:232
 msgid "cannot generate systemd conf user configuration file"
 msgstr "no s'ha pogut generar el fitxer de configuració de l'usuari «systemd conf»"
 
-#: mgrpxy/shared/podman/podman.go:266
+#: mgrpxy/shared/podman/podman.go:280
 #, javascript-format
 msgid "Setting up proxy with configuration %s"
 msgstr "S'està configurant el servidor intermediari amb configuració %s"
 
-#: mgrpxy/shared/podman/podman.go:268
+#: mgrpxy/shared/podman/podman.go:282
 #, javascript-format
 msgid "failed to extract proxy config from %s file"
 msgstr "no s'ha pogut extreure la configuració del servidor intermediari del fitxer %s"
 
-#: mgrpxy/shared/podman/podman.go:271
+#: mgrpxy/shared/podman/podman.go:285
 msgid "No tarball provided. Will check existing configuration files."
 msgstr "No s'ha proporcionat cap tarball. Comprovarà els fitxers de configuració existents."
 
-#: mgrpxy/shared/podman/podman.go:285
+#: mgrpxy/shared/podman/podman.go:299
 #, javascript-format
 msgid "%s directory has no required permissions. Check your umask settings"
 msgstr "El directori %s no té permisos necessaris. Comproveu la configuració de l'umask"
 
-#: mgrpxy/shared/podman/podman.go:287
+#: mgrpxy/shared/podman/podman.go:301
 #, javascript-format
 msgid "%s file has no required permissions. Check your umask settings"
 msgstr "El fitxer %s no té permisos necessaris. Comproveu la configuració de l'umask"
 
-#: mgrpxy/shared/podman/podman.go:300
+#: mgrpxy/shared/podman/podman.go:314
 #, javascript-format
 msgid "missing required configuration file: %s"
 msgstr "falta el fitxer de configuració requerit: %s"
 
-#: mgrpxy/shared/podman/podman.go:353
+#: mgrpxy/shared/podman/podman.go:367
 msgid "cannot find httpd image: it will no be upgraded"
 msgstr "no es pot trobar la imatge httpd: no s'actualitzarà"
 
-#: mgrpxy/shared/podman/podman.go:357
+#: mgrpxy/shared/podman/podman.go:371
 msgid "cannot find salt-broker image: it will no be upgraded"
 msgstr "no es pot trobar la imatge salt-broker: no es millorarà"
 
-#: mgrpxy/shared/podman/podman.go:361
+#: mgrpxy/shared/podman/podman.go:375
 msgid "cannot find squid image: it will no be upgraded"
 msgstr "no s'ha pogut trobar la imatge del calamar: no s'actualitzarà"
 
-#: mgrpxy/shared/podman/podman.go:365
+#: mgrpxy/shared/podman/podman.go:379
 msgid "cannot find ssh image: it will no be upgraded"
 msgstr "no es pot trobar la imatge ssh: no s'actualitzarà"
 
-#: mgrpxy/shared/podman/podman.go:369
+#: mgrpxy/shared/podman/podman.go:383
 msgid "cannot find tftpd image: it will no be upgraded"
 msgstr "no es pot trobar la imatge tftpd: no s'actualitzarà"
 
-#: mgrpxy/shared/podman/podman.go:447
+#: mgrpxy/shared/podman/podman.go:461
 msgid "Not a system id event"
 msgstr "No és un esdeveniment d'ID del sistema"
 
-#: mgrpxy/shared/podman/podman.go:456
+#: mgrpxy/shared/podman/podman.go:470
 msgid "System id not found in returned event"
 msgstr "No s'ha trobat l'ID del sistema a l'esdeveniment retornat"
 
-#: mgrpxy/shared/podman/podman.go:541
+#: mgrpxy/shared/podman/podman.go:555
 #, javascript-format
 msgid "failed to read %s"
 msgstr "ha fallat llegir %s"
 
-#: mgrpxy/shared/podman/podman.go:545
+#: mgrpxy/shared/podman/podman.go:559
 #, javascript-format
 msgid "failed to unmarshal %s"
 msgstr "no s'ha pogut desestructurar %s"
 
-#: mgrpxy/shared/podman/podman.go:553
+#: mgrpxy/shared/podman/podman.go:567
 #, javascript-format
 msgid "failed to marshal %s"
 msgstr "no s'ha pogut estructurar %s"
 
-#: mgrpxy/shared/podman/podman.go:556
+#: mgrpxy/shared/podman/podman.go:570
 #, javascript-format
 msgid "failed to write %s"
 msgstr "ha fallat escriure %s"
 
-#: mgrpxy/shared/podman/podman.go:564
+#: mgrpxy/shared/podman/podman.go:578
 #, javascript-format
 msgid "failed to create %s secret"
 msgstr "no s'ha pogut crear el secret %s"
@@ -440,41 +440,47 @@ msgstr "no s'ha pogut crear el secret %s"
 msgid "argument is not an existing file: %s"
 msgstr "l'argument no és un fitxer existent: %s"
 
-#: mgrpxy/shared/utils/flags.go:51
+#: mgrpxy/shared/utils/flags.go:52
 #, javascript-format
 msgid "Invalid proxy container name: %s"
 msgstr "El nom del contenidor del servidor intermediari no és vàlid: %s"
 
-#: mgrpxy/shared/utils/flags.go:56
+#: mgrpxy/shared/utils/flags.go:57
 msgid "failed to compute image URL"
 msgstr "no s'ha pogut calcular l'URL de la imatge"
 
-#: mgrpxy/shared/utils/flags.go:64
+#: mgrpxy/shared/utils/flags.go:65
 msgid "SUSE Customer Center username. It will be used to pull images from SCC registry"
 msgstr "Nom d'usuari del Centre de clients de SUSE. S'usarà per obtenir imatges del registre SCC."
 
-#: mgrpxy/shared/utils/flags.go:67
+#: mgrpxy/shared/utils/flags.go:68
 msgid "SUSE Customer Center password. It will be used to pull images from SCC registry"
 msgstr "Contrasenya del Centre de clients de SUSE. S'usarà per extreure imatges del registre SCC."
 
-#: mgrpxy/shared/utils/flags.go:69
+#: mgrpxy/shared/utils/flags.go:70
 msgid "SUSE Customer Center Flags"
 msgstr "Banderes del Centre de Clients SUSE"
 
-#: mgrpxy/shared/utils/flags.go:76
+#: mgrpxy/shared/utils/flags.go:77
 msgid "image tag"
 msgstr "etiqueta de la imatge"
 
-#: mgrpxy/shared/utils/flags.go:85
+#: mgrpxy/shared/utils/flags.go:86
 msgid "HTTPD tuning configuration file"
 msgstr "Fitxer de configuració d'afinació HTTPD"
 
-#: mgrpxy/shared/utils/flags.go:86
+#: mgrpxy/shared/utils/flags.go:87
 msgid "Squid tuning configuration file"
 msgstr "Fitxer de configuració de l'afinació del calamar"
 
-#: mgrpxy/shared/utils/flags.go:87
+#: mgrpxy/shared/utils/flags.go:88
 msgid "SSH server tuning configuration file"
+msgstr "Fitxer de configuració d'afinació del servidor SSH"
+
+#: mgrpxy/shared/utils/flags.go:89
+#, fuzzy
+#| msgid "SSH server tuning configuration file"
+msgid "Salt broker tuning configuration file"
 msgstr "Fitxer de configuració d'afinació del servidor SSH"
 
 #~ msgid "Install a new proxy from scratch"

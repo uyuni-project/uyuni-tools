@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:29+0100\n"
+"POT-Creation-Date: 2026-11-30 08:46+0100\n"
 "PO-Revision-Date: 2026-08-16 11:13+0000\n"
 "Last-Translator: Carina Hagl <vistatec_pm@sunflare.co.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/ja/>\n"
@@ -710,59 +710,59 @@ msgstr "%s シークレットの削除に失敗しました"
 msgid "failed to get the content of the %s secret"
 msgstr "%s シークレットのコンテンツの取得に失敗しました"
 
-#: shared/podman/support.go:26
+#: shared/podman/support.go:27
 msgid "No logs file on host to add to the archive"
 msgstr "アーカイブに追加するログファイルがホストにありません"
 
-#: shared/podman/support.go:33
+#: shared/podman/support.go:34
 msgid "No systemd file to add to the archive"
 msgstr "アーカイブに追加するsystemdファイルはありません"
 
-#: shared/podman/support.go:46 shared/podman/support.go:120
-#: shared/podman/support.go:150
+#: shared/podman/support.go:47 shared/podman/support.go:121
+#: shared/podman/support.go:151
 #, javascript-format
 msgid "failed to run podman inspect %s"
 msgstr "podman inspect %s の実行に失敗しました"
 
-#: shared/podman/support.go:52
+#: shared/podman/support.go:53
 #, javascript-format
 msgid "failed to fetch the config files bound to container %s"
 msgstr "コンテナ %s にバインドされた設定ファイルのフェッチに失敗しました"
 
-#: shared/podman/support.go:58
+#: shared/podman/support.go:59
 #, javascript-format
 msgid "failed to run podman logs %s"
 msgstr "podman logs %sの実行に失敗しました"
 
-#: shared/podman/support.go:70 shared/podman/support.go:90
-#: shared/podman/support.go:115 shared/podman/support.go:138
+#: shared/podman/support.go:71 shared/podman/support.go:91
+#: shared/podman/support.go:116 shared/podman/support.go:139
 #, javascript-format
 msgid "failed to create %s file"
 msgstr "%s ファイルの作成に失敗しました"
 
-#: shared/podman/support.go:75
+#: shared/podman/support.go:76
 #, javascript-format
 msgid "failed to cat %s"
 msgstr "%s のcatに失敗しました"
 
-#: shared/podman/support.go:95
+#: shared/podman/support.go:96
 msgid "failed to run systemctl cat uyuni-*"
 msgstr "systemctl cat uyuni-*の実行に失敗しました"
 
-#: shared/podman/support.go:111
+#: shared/podman/support.go:112
 msgid "failed to close inspect dump file"
 msgstr "検査ダンプファイルを閉じることができませんでした"
 
-#: shared/podman/support.go:134
+#: shared/podman/support.go:135
 msgid "failed to close bound files"
 msgstr "バンドルファイルを閉じることができませんでした"
 
-#: shared/podman/support.go:172
+#: shared/podman/support.go:173
 #, javascript-format
 msgid "failed create %s file"
 msgstr "%s ファイルの作成に失敗しました"
 
-#: shared/podman/support.go:177
+#: shared/podman/support.go:178
 #, javascript-format
 msgid "failed to run journalctl -u %s"
 msgstr "ournalctl -u %sの実行に失敗しました"
@@ -1491,7 +1491,7 @@ msgstr "ログへのメッセージのデコードに失敗しました"
 msgid "failed to encode log event"
 msgstr "ログイベントのエンコードに失敗しました"
 
-#: shared/utils/logUtils.go:108
+#: shared/utils/logUtils.go:109
 msgid "Couldn't open %[1]s file for writing, writing log to %[2]s"
 msgstr "%[1]s ファイルを書き込み用に開けませんでした。ログを %[2]s に書き込みます"
 
@@ -1632,49 +1632,49 @@ msgstr "%s からのダウンロードでエラーが発生しました"
 msgid "bad status: %s"
 msgstr "不良ステータス: %s"
 
-#: shared/utils/utils.go:427
+#: shared/utils/utils.go:411
 msgid "failed to compute server FQDN"
 msgstr "サーバFQDNの計算に失敗しました"
 
-#: shared/utils/utils.go:441
+#: shared/utils/utils.go:425
 #, javascript-format
 msgid "%s is not a valid FQDN"
 msgstr "%s は有効なFQDNではありません"
 
-#: shared/utils/utils.go:445
+#: shared/utils/utils.go:429
 #, javascript-format
 msgid "cannot resolve %s"
 msgstr "%s を解決できません"
 
-#: shared/utils/utils.go:476
+#: shared/utils/utils.go:460
 #, javascript-format
 msgid "error creating file %s"
 msgstr "ファイル %s の作成中にエラーが発生しました"
 
-#: shared/utils/utils.go:481
+#: shared/utils/utils.go:465
 #, javascript-format
 msgid "error writing file %s"
 msgstr "ファイル %s の書き込み中にエラーが発生しました"
 
-#: shared/utils/utils.go:493 shared/utils/utils.go:508
+#: shared/utils/utils.go:477 shared/utils/utils.go:492
 #, javascript-format
 msgid "Failed to calculate checksum of the file %s"
 msgstr "ファイル %s のチェックサムの計算に失敗しました"
 
-#: shared/utils/utils.go:498
+#: shared/utils/utils.go:482
 msgid "Failed to write checksum of the file %[1]s to the %[2]s"
 msgstr "ファイル %[1]s のチェックサムを %[2]s に書き込めませんでした"
 
-#: shared/utils/utils.go:515
+#: shared/utils/utils.go:499
 msgid "Failed to read checksum of the file %[1]s"
 msgstr "ファイル %[1]s のチェックサムの読み込みに失敗しました"
 
-#: shared/utils/utils.go:519
+#: shared/utils/utils.go:503
 #, javascript-format
 msgid "Checksum of %s does not match"
 msgstr "%s のチェックサムが一致しません"
 
-#: shared/utils/utils.go:527
+#: shared/utils/utils.go:511
 msgid "nBytes must be > 0"
 msgstr "nBytesは0より大きくなければなりません"
 
