@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:46+0100\n"
+"POT-Creation-Date: 2026-12-03 16:08+0100\n"
 "PO-Revision-Date: 2026-05-16 14:19+0000\n"
 "Last-Translator: Michael Calmer <mc@suse.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/it/>\n"
@@ -1069,30 +1069,65 @@ msgstr "Configurazione del contenitore del database saltata per utilizzare del d
 msgid "Restart the server"
 msgstr "riavviare il server"
 
-#: mgradm/cmd/scale/podman.go:34
+#: mgradm/cmd/scale/podman.go:43
 msgid "Multiple container replicas are not currently supported."
 msgstr "Al momento non sono supportate repliche multiple di contenitori."
 
-#: mgradm/cmd/scale/podman.go:38
+#: mgradm/cmd/scale/podman.go:47
 #, javascript-format
 msgid "service not allowing to be scaled: %s"
 msgstr "servizio che non consente la scalabilità: %s"
 
-#: mgradm/cmd/scale/scale.go:19
+#: mgradm/cmd/scale/scale.go:25
 msgid "How many replicas of a service should be started."
 msgstr "Quante repliche di un servizio devono essere avviate."
 
-#: mgradm/cmd/scale/scale.go:26
+#: mgradm/cmd/scale/scale.go:30 mgradm/shared/utils/cmd_utils.go:134
+#: mgradm/shared/utils/cmd_utils.go:143
+msgid "Confidential Computing Flags"
+msgstr "Bandiere informatiche riservate"
+
+#: mgradm/cmd/scale/scale.go:31 mgradm/shared/utils/cmd_utils.go:135
+#: mgradm/shared/utils/cmd_utils.go:144
+msgid "Confidential computing attestation"
+msgstr "Attestazione informatica riservata"
+
+#: mgradm/cmd/scale/scale.go:33 mgradm/cmd/scale/scale.go:34
+#: mgradm/shared/utils/cmd_utils.go:153 mgradm/shared/utils/cmd_utils.go:154
+#: mgradm/shared/utils/cmd_utils.go:163 mgradm/shared/utils/cmd_utils.go:164
+msgid "Hub XML-RPC API"
+msgstr "API Hub XML-RPC"
+
+#: mgradm/cmd/scale/scale.go:35 mgradm/shared/utils/cmd_utils.go:173
+#: mgradm/shared/utils/cmd_utils.go:184
+msgid "Saline Flags"
+msgstr "Saline Flags"
+
+#: mgradm/cmd/scale/scale.go:36 mgradm/shared/utils/cmd_utils.go:174
+#: mgradm/shared/utils/cmd_utils.go:185
+msgid "Saline"
+msgstr "salino"
+
+#: mgradm/cmd/scale/scale.go:43
 msgid "Adjust the replicas for services supporting it."
 msgstr "Adattare le repliche ai servizi che lo supportano."
 
-#: mgradm/cmd/scale/scale.go:27
+#: mgradm/cmd/scale/scale.go:44
+#, fuzzy
+#| msgid ""
+#| "Adjust the replicas for services supporting it.\n"
+#| "Supported services:\n"
+#| "  - uyuni-hub-xmlrpc\n"
+#| "  - uyuni-saline\n"
+#| "  - uyuni-server-attestation\n"
 msgid ""
 "Adjust the replicas for services supporting it.\n"
 "Supported services:\n"
 "  - uyuni-hub-xmlrpc\n"
 "  - uyuni-saline\n"
 "  - uyuni-server-attestation\n"
+"\n"
+"The current image of the service is kept, unless its image or tag flag is passed.\n"
 msgstr ""
 "Adattare le repliche ai servizi che lo supportano.\n"
 "Servizi supportati:\n"
@@ -2114,14 +2149,6 @@ msgstr "Bandiere di immagini per l'aggiornamento del database"
 msgid "Path to mirrored packages mounted on the host"
 msgstr "Percorso ai pacchetti specchiati montati sull'host"
 
-#: mgradm/shared/utils/cmd_utils.go:134 mgradm/shared/utils/cmd_utils.go:143
-msgid "Confidential Computing Flags"
-msgstr "Bandiere informatiche riservate"
-
-#: mgradm/shared/utils/cmd_utils.go:135 mgradm/shared/utils/cmd_utils.go:144
-msgid "Confidential computing attestation"
-msgstr "Attestazione informatica riservata"
-
 #: mgradm/shared/utils/cmd_utils.go:137
 msgid "How many replicas of the confidential computing container should be started"
 msgstr "Quante repliche del contenitore di elaborazione confidenziale devono essere avviate"
@@ -2134,11 +2161,6 @@ msgstr ""
 "Quante repliche del contenitore di elaborazione confidenziale devono essere avviate.\n"
 "Lascialo non impostato se vuoi mantenere il numero precedente di repliche."
 
-#: mgradm/shared/utils/cmd_utils.go:153 mgradm/shared/utils/cmd_utils.go:154
-#: mgradm/shared/utils/cmd_utils.go:163 mgradm/shared/utils/cmd_utils.go:164
-msgid "Hub XML-RPC API"
-msgstr "API Hub XML-RPC"
-
 #: mgradm/shared/utils/cmd_utils.go:156
 msgid "How many replicas of the Hub XML-RPC API service container should be started."
 msgstr "Quante repliche del contenitore del servizio API Hub XML-RPC devono essere avviate."
@@ -2150,14 +2172,6 @@ msgid ""
 msgstr ""
 "Quante repliche del contenitore del servizio API Hub XML-RPC devono essere avviate.\n"
 "Lascialo non impostato se vuoi mantenere il numero precedente di repliche."
-
-#: mgradm/shared/utils/cmd_utils.go:173 mgradm/shared/utils/cmd_utils.go:184
-msgid "Saline Flags"
-msgstr "Saline Flags"
-
-#: mgradm/shared/utils/cmd_utils.go:174 mgradm/shared/utils/cmd_utils.go:185
-msgid "Saline"
-msgstr "salino"
 
 #: mgradm/shared/utils/cmd_utils.go:175
 msgid ""
