@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:46+0100\n"
+"POT-Creation-Date: 2026-12-03 16:08+0100\n"
 "PO-Revision-Date: 2026-11-18 12:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/zh_CN/>\n"
@@ -1065,30 +1065,65 @@ msgstr "已跳过数据库容器设置步骤，将使用外部数据库 %s"
 msgid "Restart the server"
 msgstr "重启服务器"
 
-#: mgradm/cmd/scale/podman.go:34
+#: mgradm/cmd/scale/podman.go:43
 msgid "Multiple container replicas are not currently supported."
 msgstr "目前不支持多个容器复本。"
 
-#: mgradm/cmd/scale/podman.go:38
+#: mgradm/cmd/scale/podman.go:47
 #, javascript-format
 msgid "service not allowing to be scaled: %s"
 msgstr "不允许扩缩服务：%s"
 
-#: mgradm/cmd/scale/scale.go:19
+#: mgradm/cmd/scale/scale.go:25
 msgid "How many replicas of a service should be started."
 msgstr "应启动服务的多少复本。"
 
-#: mgradm/cmd/scale/scale.go:26
+#: mgradm/cmd/scale/scale.go:30 mgradm/shared/utils/cmd_utils.go:134
+#: mgradm/shared/utils/cmd_utils.go:143
+msgid "Confidential Computing Flags"
+msgstr "机密计算标志"
+
+#: mgradm/cmd/scale/scale.go:31 mgradm/shared/utils/cmd_utils.go:135
+#: mgradm/shared/utils/cmd_utils.go:144
+msgid "Confidential computing attestation"
+msgstr "机密计算认证"
+
+#: mgradm/cmd/scale/scale.go:33 mgradm/cmd/scale/scale.go:34
+#: mgradm/shared/utils/cmd_utils.go:153 mgradm/shared/utils/cmd_utils.go:154
+#: mgradm/shared/utils/cmd_utils.go:163 mgradm/shared/utils/cmd_utils.go:164
+msgid "Hub XML-RPC API"
+msgstr "Hub XML-RPC API"
+
+#: mgradm/cmd/scale/scale.go:35 mgradm/shared/utils/cmd_utils.go:173
+#: mgradm/shared/utils/cmd_utils.go:184
+msgid "Saline Flags"
+msgstr "Saline 标志"
+
+#: mgradm/cmd/scale/scale.go:36 mgradm/shared/utils/cmd_utils.go:174
+#: mgradm/shared/utils/cmd_utils.go:185
+msgid "Saline"
+msgstr "Saline"
+
+#: mgradm/cmd/scale/scale.go:43
 msgid "Adjust the replicas for services supporting it."
 msgstr "调整支持该功能的服务的复本数。"
 
-#: mgradm/cmd/scale/scale.go:27
+#: mgradm/cmd/scale/scale.go:44
+#, fuzzy
+#| msgid ""
+#| "Adjust the replicas for services supporting it.\n"
+#| "Supported services:\n"
+#| "  - uyuni-hub-xmlrpc\n"
+#| "  - uyuni-saline\n"
+#| "  - uyuni-server-attestation\n"
 msgid ""
 "Adjust the replicas for services supporting it.\n"
 "Supported services:\n"
 "  - uyuni-hub-xmlrpc\n"
 "  - uyuni-saline\n"
 "  - uyuni-server-attestation\n"
+"\n"
+"The current image of the service is kept, unless its image or tag flag is passed.\n"
 msgstr ""
 "调整支持该功能的服务的复本数。\n"
 "支持的服务：\n"
@@ -2073,14 +2108,6 @@ msgstr "数据库升级映像标志"
 msgid "Path to mirrored packages mounted on the host"
 msgstr "主机上所挂载的已镜像软件包的路径"
 
-#: mgradm/shared/utils/cmd_utils.go:134 mgradm/shared/utils/cmd_utils.go:143
-msgid "Confidential Computing Flags"
-msgstr "机密计算标志"
-
-#: mgradm/shared/utils/cmd_utils.go:135 mgradm/shared/utils/cmd_utils.go:144
-msgid "Confidential computing attestation"
-msgstr "机密计算认证"
-
 #: mgradm/shared/utils/cmd_utils.go:137
 msgid "How many replicas of the confidential computing container should be started"
 msgstr "应启动机密计算容器的多少复本"
@@ -2093,11 +2120,6 @@ msgstr ""
 "应启动机密计算容器的多少复本。\n"
 "如果您希望保留之前的复本数，请勿设置该项。"
 
-#: mgradm/shared/utils/cmd_utils.go:153 mgradm/shared/utils/cmd_utils.go:154
-#: mgradm/shared/utils/cmd_utils.go:163 mgradm/shared/utils/cmd_utils.go:164
-msgid "Hub XML-RPC API"
-msgstr "Hub XML-RPC API"
-
 #: mgradm/shared/utils/cmd_utils.go:156
 msgid "How many replicas of the Hub XML-RPC API service container should be started."
 msgstr "应启动 Hub XML-RPC API 服务容器的多少复本。"
@@ -2109,14 +2131,6 @@ msgid ""
 msgstr ""
 "应启动 Hub XML-RPC API 服务容器的多少复本。\n"
 "如果您希望保留之前的复本数，请勿设置该项。"
-
-#: mgradm/shared/utils/cmd_utils.go:173 mgradm/shared/utils/cmd_utils.go:184
-msgid "Saline Flags"
-msgstr "Saline 标志"
-
-#: mgradm/shared/utils/cmd_utils.go:174 mgradm/shared/utils/cmd_utils.go:185
-msgid "Saline"
-msgstr "Saline"
 
 #: mgradm/shared/utils/cmd_utils.go:175
 msgid ""

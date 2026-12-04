@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:46+0100\n"
+"POT-Creation-Date: 2026-12-03 16:08+0100\n"
 "PO-Revision-Date: 2025-11-26 10:59+0000\n"
 "Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Spanish <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/es/>\n"
@@ -1007,30 +1007,58 @@ msgstr ""
 msgid "Restart the server"
 msgstr ""
 
-#: mgradm/cmd/scale/podman.go:34
+#: mgradm/cmd/scale/podman.go:43
 msgid "Multiple container replicas are not currently supported."
 msgstr ""
 
-#: mgradm/cmd/scale/podman.go:38
+#: mgradm/cmd/scale/podman.go:47
 #, javascript-format
 msgid "service not allowing to be scaled: %s"
 msgstr ""
 
-#: mgradm/cmd/scale/scale.go:19
+#: mgradm/cmd/scale/scale.go:25
 msgid "How many replicas of a service should be started."
 msgstr ""
 
-#: mgradm/cmd/scale/scale.go:26
+#: mgradm/cmd/scale/scale.go:30 mgradm/shared/utils/cmd_utils.go:134
+#: mgradm/shared/utils/cmd_utils.go:143
+msgid "Confidential Computing Flags"
+msgstr ""
+
+#: mgradm/cmd/scale/scale.go:31 mgradm/shared/utils/cmd_utils.go:135
+#: mgradm/shared/utils/cmd_utils.go:144
+msgid "Confidential computing attestation"
+msgstr ""
+
+#: mgradm/cmd/scale/scale.go:33 mgradm/cmd/scale/scale.go:34
+#: mgradm/shared/utils/cmd_utils.go:153 mgradm/shared/utils/cmd_utils.go:154
+#: mgradm/shared/utils/cmd_utils.go:163 mgradm/shared/utils/cmd_utils.go:164
+msgid "Hub XML-RPC API"
+msgstr ""
+
+#: mgradm/cmd/scale/scale.go:35 mgradm/shared/utils/cmd_utils.go:173
+#: mgradm/shared/utils/cmd_utils.go:184
+msgid "Saline Flags"
+msgstr ""
+
+#: mgradm/cmd/scale/scale.go:36 mgradm/shared/utils/cmd_utils.go:174
+#: mgradm/shared/utils/cmd_utils.go:185
+msgid "Saline"
+msgstr ""
+
+#: mgradm/cmd/scale/scale.go:43
 msgid "Adjust the replicas for services supporting it."
 msgstr ""
 
-#: mgradm/cmd/scale/scale.go:27
+#: mgradm/cmd/scale/scale.go:44
 msgid ""
 "Adjust the replicas for services supporting it.\n"
 "Supported services:\n"
 "  - uyuni-hub-xmlrpc\n"
 "  - uyuni-saline\n"
 "  - uyuni-server-attestation\n"
+"\n"
+"The current image of the service is kept, unless its image or tag flag is passed.\n"
 msgstr ""
 
 #: mgradm/cmd/server/rename/podman.go:33
@@ -1960,14 +1988,6 @@ msgstr ""
 msgid "Path to mirrored packages mounted on the host"
 msgstr ""
 
-#: mgradm/shared/utils/cmd_utils.go:134 mgradm/shared/utils/cmd_utils.go:143
-msgid "Confidential Computing Flags"
-msgstr ""
-
-#: mgradm/shared/utils/cmd_utils.go:135 mgradm/shared/utils/cmd_utils.go:144
-msgid "Confidential computing attestation"
-msgstr ""
-
 #: mgradm/shared/utils/cmd_utils.go:137
 msgid "How many replicas of the confidential computing container should be started"
 msgstr ""
@@ -1978,11 +1998,6 @@ msgid ""
 "Leave it unset if you want to keep the previous number of replicas."
 msgstr ""
 
-#: mgradm/shared/utils/cmd_utils.go:153 mgradm/shared/utils/cmd_utils.go:154
-#: mgradm/shared/utils/cmd_utils.go:163 mgradm/shared/utils/cmd_utils.go:164
-msgid "Hub XML-RPC API"
-msgstr ""
-
 #: mgradm/shared/utils/cmd_utils.go:156
 msgid "How many replicas of the Hub XML-RPC API service container should be started."
 msgstr ""
@@ -1991,14 +2006,6 @@ msgstr ""
 msgid ""
 "How many replicas of the Hub XML-RPC API service container should be started.\n"
 "Leave it unset if you want to keep the previous number of replicas."
-msgstr ""
-
-#: mgradm/shared/utils/cmd_utils.go:173 mgradm/shared/utils/cmd_utils.go:184
-msgid "Saline Flags"
-msgstr ""
-
-#: mgradm/shared/utils/cmd_utils.go:174 mgradm/shared/utils/cmd_utils.go:185
-msgid "Saline"
 msgstr ""
 
 #: mgradm/shared/utils/cmd_utils.go:175
