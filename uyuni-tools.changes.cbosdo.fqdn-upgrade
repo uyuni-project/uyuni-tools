@@ -1,0 +1,1 @@
+- Take the FQDN from rhn.conf during upgrade (bsc#1262113)

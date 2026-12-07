@@ -5,6 +5,7 @@
 package podman
 
 import (
+	"errors"
 	"path/filepath"
 	"testing"
 
@@ -166,6 +167,46 @@ func TestRunPgsqlVersionUpgrade(t *testing.T) {
 				return nil
 			}
 			_ = RunPgsqlVersionUpgrade(expectedAuthfile, testCase.image, testCase.upgradeImage, []types.VolumeMount{})
+		})
+	}
+}
+
+func TestGetUpgradeFQDN(t *testing.T) {
+	origValidator := isValidFQDN
+	defer func() { isValidFQDN = origValidator }()
+
+	cases := []struct {
+		name        string
+		fqdn        string
+		validateErr error
+	}{
+		{name: "valid FQDN from rhn.conf", fqdn: "uyuni.example.com"},
+		{name: "empty FQDN", fqdn: "", validateErr: errors.New("not a valid FQDN")},
+		{name: "unresolvable FQDN", fqdn: "unknown.example.com", validateErr: errors.New("cannot resolve")},
+	}
+
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			validated := ""
+			isValidFQDN = func(fqdn string) error {
+				validated = fqdn
+				return testCase.validateErr
+			}
+
+			inspected := &utils.InspectData{}
+			inspected.Fqdn = testCase.fqdn
+			fqdn, err := getUpgradeFQDN(inspected)
+
+			// The FQDN to validate and return is the one from the inspected data, not the host's.
+			testutils.AssertEquals(t, "wrong FQDN validated", testCase.fqdn, validated)
+
+			if testCase.validateErr != nil {
+				testutils.AssertTrue(t, "expected an error", err != nil)
+				testutils.AssertEquals(t, "no FQDN should be returned on error", "", fqdn)
+			} else {
+				testutils.AssertTrue(t, "unexpected error", err == nil)
+				testutils.AssertEquals(t, "wrong FQDN returned", testCase.fqdn, fqdn)
+			}
 		})
 	}
 }

@@ -460,17 +460,17 @@ func Upgrade(
 		return utils.Errorf(err, L("cannot setup network"))
 	}
 
-	fqdn, err := utils.GetFqdn([]string{})
-	if err != nil {
-		return err
-	}
-
 	preparedServerImage, preparedPgsqlImage, err := podman.PrepareImages(authFile, image, pgsqlFlags)
 	if err != nil {
 		return utils.Errorf(err, L("cannot prepare images"))
 	}
 
 	inspectedValues, err := prepareHost(preparedServerImage, preparedPgsqlImage)
+	if err != nil {
+		return err
+	}
+
+	fqdn, err := getUpgradeFQDN(inspectedValues)
 	if err != nil {
 		return err
 	}
@@ -620,6 +620,17 @@ func Upgrade(
 		tftp.Upgrade(systemd, authFile, image, tftpdFlags, fqdn, hasTFTP),
 		systemd.ReloadDaemon(false),
 	)
+}
+
+var isValidFQDN = utils.IsValidFQDN
+
+// getUpgradeFQDN returns the FQDN read from the existing installation (rhn.conf) after checking it is valid.
+func getUpgradeFQDN(inspectedValues *utils.InspectData) (string, error) {
+	fqdn := inspectedValues.Fqdn
+	if err := isValidFQDN(fqdn); err != nil {
+		return "", err
+	}
+	return fqdn, nil
 }
 
 func serverExposesTFTP(systemd podman.Systemd) bool {
