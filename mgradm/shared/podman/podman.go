@@ -625,11 +625,10 @@ func Upgrade(
 
 // getUpgradeFqdn returns the FQDN the server was installed with, as found in its rhn.conf.
 //
-// The host FQDN is only used as a fallback since it may differ from the one the server is configured with.
+// The host FQDN is not used since it may differ from the one the server is configured with.
 func getUpgradeFqdn(inspectedFqdn string) (string, error) {
 	if inspectedFqdn == "" {
-		log.Warn().Msg(L("Cannot find the FQDN configured in the server, using the host one"))
-		return getFqdn([]string{})
+		return "", errors.New(L("cannot find the FQDN configured in the server"))
 	}
 	return getFqdn([]string{inspectedFqdn})
 }

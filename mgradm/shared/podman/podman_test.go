@@ -6,7 +6,6 @@ package podman
 
 import (
 	"errors"
-	"fmt"
 	"path/filepath"
 	"testing"
 
@@ -174,14 +173,27 @@ func TestRunPgsqlVersionUpgrade(t *testing.T) {
 
 func TestGetUpgradeFqdn(t *testing.T) {
 	cases := []struct {
+		name          string
 		inspectedFqdn string
-		expectedArgs  []string
+		validateErr   error
 		expectedFqdn  string
+		err           string
 	}{
-		// The FQDN configured in the server has to be used rather than the host one
-		{"server.example.com", []string{"server.example.com"}, "server.example.com"},
-		// Fall back to the host FQDN if it could not be found in the server
-		{"", []string{}, "host.example.com"},
+		{
+			name:          "FQDN configured in the server",
+			inspectedFqdn: "server.example.com",
+			expectedFqdn:  "server.example.com",
+		},
+		{
+			name: "no FQDN configured in the server",
+			err:  "cannot find the FQDN configured in the server",
+		},
+		{
+			name:          "invalid FQDN configured in the server",
+			inspectedFqdn: "server.example.com",
+			validateErr:   errors.New("invalid FQDN"),
+			err:           "invalid FQDN",
+		},
 	}
 
 	oldGetFqdn := getFqdn
@@ -189,22 +201,20 @@ func TestGetUpgradeFqdn(t *testing.T) {
 		getFqdn = oldGetFqdn
 	})
 
-	for i, testCase := range cases {
-		getFqdn = func(args []string) (string, error) {
-			testutils.AssertEquals(t, fmt.Sprintf("case %d: wrong arguments", i), testCase.expectedArgs, args)
-			if len(args) == 1 {
-				return args[0], nil
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			getFqdn = func(args []string) (string, error) {
+				// The host FQDN must never be computed
+				testutils.AssertEquals(t, "wrong arguments", []string{testCase.inspectedFqdn}, args)
+				if testCase.validateErr != nil {
+					return "", testCase.validateErr
+				}
+				return testCase.inspectedFqdn, nil
 			}
-			return "host.example.com", nil
-		}
-		fqdn, err := getUpgradeFqdn(testCase.inspectedFqdn)
-		testutils.AssertNoError(t, fmt.Sprintf("case %d: unexpected error: ", i), err)
-		testutils.AssertEquals(t, fmt.Sprintf("case %d: wrong FQDN", i), testCase.expectedFqdn, fqdn)
-	}
 
-	getFqdn = func(_ []string) (string, error) {
-		return "", errors.New("invalid FQDN")
+			fqdn, err := getUpgradeFqdn(testCase.inspectedFqdn)
+			testutils.AssertError(t, testCase.err, err)
+			testutils.AssertEquals(t, "wrong FQDN", testCase.expectedFqdn, fqdn)
+		})
 	}
-	_, err := getUpgradeFqdn("server.example.com")
-	testutils.AssertError(t, "invalid FQDN", err)
 }
