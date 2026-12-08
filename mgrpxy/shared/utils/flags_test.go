@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -7,6 +7,7 @@ package utils
 import (
 	"testing"
 
+	"github.com/uyuni-project/uyuni-tools/shared/testutils"
 	"github.com/uyuni-project/uyuni-tools/shared/types"
 )
 
@@ -19,7 +20,7 @@ func TestGetContainerImage(t *testing.T) {
 		expectedResult string
 		description    string
 	}{
-		// Defaults and overiding values
+		// Defaults and overriding values
 		{
 			name: "no image details",
 			proxyFlags: ProxyImageFlags{
@@ -98,10 +99,7 @@ func TestGetContainerImage(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			actual := tt.proxyFlags.GetContainerImage("httpd")
-
-			if actual != tt.expectedResult {
-				t.Errorf("GetContainerImage('httpd') = %s, expected: %s", actual, tt.expectedResult)
-			}
+			testutils.AssertEquals(t, "GetContainerImage('httpd')", tt.expectedResult, actual)
 		})
 	}
 }

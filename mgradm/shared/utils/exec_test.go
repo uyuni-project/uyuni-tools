@@ -5,8 +5,6 @@
 package utils
 
 import (
-	"fmt"
-	"strings"
 	"testing"
 
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
@@ -15,6 +13,7 @@ import (
 
 func TestSanityCheck(t *testing.T) {
 	type dataType struct {
+		name            string
 		oldUyuniRelease string
 		oldSumaRelease  string
 		oldPgsqlVersion string
@@ -24,57 +23,90 @@ func TestSanityCheck(t *testing.T) {
 		errorPart       string
 	}
 	data := []dataType{
-		{"2024.07", "", "16", "2024.13", "", "17", ""},
-		{"", "5.0.1", "16", "", "5.1.0", "17", ""},
 		{
-			"2024.13", "", "17", "2024.07", "", "16",
-			"cannot downgrade",
+			name:            "valid Uyuni upgrade",
+			oldUyuniRelease: "2024.07",
+			oldSumaRelease:  "",
+			oldPgsqlVersion: "16",
+			newUyuniRelease: "2024.13",
+			newSumaRelease:  "",
+			newPgsqlVersion: "17",
+			errorPart:       "",
 		},
 		{
-			"", "5.1.0", "17", "", "5.0.1", "16",
-			"cannot downgrade",
+			name:            "valid SUSE Multi-Linux Manager upgrade",
+			oldUyuniRelease: "",
+			oldSumaRelease:  "5.0.1",
+			oldPgsqlVersion: "16",
+			newUyuniRelease: "",
+			newSumaRelease:  "5.1.0",
+			newPgsqlVersion: "17",
+			errorPart:       "",
 		},
 		{
-			"2024.07", "", "16", "", "5.1.0", "17",
-			"Upgrade is not supported",
+			name:            "Uyuni downgrade error",
+			oldUyuniRelease: "2024.13",
+			oldSumaRelease:  "",
+			oldPgsqlVersion: "17",
+			newUyuniRelease: "2024.07",
+			newSumaRelease:  "",
+			newPgsqlVersion: "16",
+			errorPart:       "cannot downgrade",
 		},
 		{
-			"", "5.1.0", "17", "2024.07", "", "16",
-			"Upgrade is not supported",
+			name:            "SUSE Multi-Linux Manager downgrade error",
+			oldUyuniRelease: "",
+			oldSumaRelease:  "5.1.0",
+			oldPgsqlVersion: "17",
+			newUyuniRelease: "",
+			newSumaRelease:  "5.0.1",
+			newPgsqlVersion: "16",
+			errorPart:       "cannot downgrade",
+		},
+		{
+			name:            "upgrade from Uyuni to SUSE Multi-Linux Manager unsupported",
+			oldUyuniRelease: "2024.07",
+			oldSumaRelease:  "",
+			oldPgsqlVersion: "16",
+			newUyuniRelease: "",
+			newSumaRelease:  "5.1.0",
+			newPgsqlVersion: "17",
+			errorPart:       "Upgrade is not supported",
+		},
+		{
+			name:            "upgrade from SUSE Multi-Linux Manager to Uyuni unsupported",
+			oldUyuniRelease: "",
+			oldSumaRelease:  "5.1.0",
+			oldPgsqlVersion: "17",
+			newUyuniRelease: "2024.07",
+			newSumaRelease:  "",
+			newPgsqlVersion: "16",
+			errorPart:       "Upgrade is not supported",
 		},
 	}
 
-	for i, test := range data {
-		// newValues represents the data inspected from the new image/server
-		newValues := utils.InspectData{
-			ServerInspectData: utils.ServerInspectData{
-				UyuniRelease:       test.newUyuniRelease,
-				SuseManagerRelease: test.newSumaRelease,
-			},
-			DBInspectData: utils.DBInspectData{
-				PgVersion: test.newPgsqlVersion,
-			},
-			ContainerInspectData: utils.ContainerInspectData{
-				UyuniRelease:       test.oldUyuniRelease,
-				SuseManagerRelease: test.oldSumaRelease,
-				PgVersion:          test.oldPgsqlVersion,
-			},
-		}
-
-		// Ensure SanityCheck signature accepts (*ContainerInspectData, *InspectData)
-		err := SanityCheck(&newValues)
-
-		if test.errorPart != "" {
-			if err != nil {
-				testutils.AssertTrue(
-					t, fmt.Sprintf("test %d: Unexpected error message: %s", i+1, err),
-					strings.Contains(err.Error(), test.errorPart),
-				)
-			} else {
-				t.Errorf("test %d: expected an error, got none", i+1)
+	for _, test := range data {
+		t.Run(test.name, func(t *testing.T) {
+			// newValues represents the data inspected from the new image/server
+			newValues := utils.InspectData{
+				ServerInspectData: utils.ServerInspectData{
+					UyuniRelease:       test.newUyuniRelease,
+					SuseManagerRelease: test.newSumaRelease,
+				},
+				DBInspectData: utils.DBInspectData{
+					PgVersion: test.newPgsqlVersion,
+				},
+				ContainerInspectData: utils.ContainerInspectData{
+					UyuniRelease:       test.oldUyuniRelease,
+					SuseManagerRelease: test.oldSumaRelease,
+					PgVersion:          test.oldPgsqlVersion,
+				},
 			}
-		} else {
-			testutils.AssertEquals(t, fmt.Sprintf("test %d: unexpected error", i+1), nil, err)
-		}
+
+			// Ensure SanityCheck signature accepts (*ContainerInspectData, *InspectData)
+			err := SanityCheck(&newValues)
+
+			testutils.AssertError(t, test.errorPart, err)
+		})
 	}
 }

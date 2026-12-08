@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-14 11:22+0200\n"
-"PO-Revision-Date: 2026-01-19 09:04+0000\n"
+"POT-Creation-Date: 2026-12-03 16:08+0100\n"
+"PO-Revision-Date: 2026-11-18 04:13+0000\n"
 "Last-Translator: Carina Hagl <vistatec_pm@sunflare.co.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/ja/>\n"
 "Language: ja\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: mgradm/cmd/backup/backup.go:29
 msgid "Create backup"
@@ -123,63 +123,63 @@ msgstr "復元が中止され、一部のファイルが復元されました。
 msgid "Important data were restored successfully, but with warnings"
 msgstr "重要なデータは正常に復元されましたが、警告が発生しました"
 
-#: mgradm/cmd/backup/create/create.go:59
+#: mgradm/cmd/backup/create/create.go:60
 msgid "Stopping server service"
 msgstr "サーバサービスの停止"
 
-#: mgradm/cmd/backup/create/create.go:82
+#: mgradm/cmd/backup/create/create.go:83
 msgid "Restarting server service"
 msgstr "サーバサービスの再起動"
 
-#: mgradm/cmd/backup/create/create.go:86
+#: mgradm/cmd/backup/create/create.go:87
 #, javascript-format
 msgid "Backup finished into %s"
 msgstr "%s へのバックアップが完了しました"
 
-#: mgradm/cmd/backup/create/create.go:105
+#: mgradm/cmd/backup/create/create.go:106
 #, javascript-format
 msgid "Would create '%s' directory"
 msgstr "「%s」ディレクトリを作成します"
 
-#: mgradm/cmd/backup/create/create.go:108
+#: mgradm/cmd/backup/create/create.go:109
 msgid "unable to create target output directory: %w"
 msgstr "ターゲット出力ディレクトリを作成できません: %w"
 
-#: mgradm/cmd/backup/create/create.go:149
+#: mgradm/cmd/backup/create/create.go:150
 msgid "Backing up container volumes"
 msgstr "コンテナボリュームのバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:181
+#: mgradm/cmd/backup/create/create.go:182
 msgid "Backing up container images"
 msgstr "コンテナイメージのバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:186
+#: mgradm/cmd/backup/create/create.go:187
 #, javascript-format
 msgid "Not backing up image %s"
 msgstr "イメージ %s をバックアップしていません"
 
-#: mgradm/cmd/backup/create/create.go:194
+#: mgradm/cmd/backup/create/create.go:195
 msgid "Systemd services and configuration was not backed up"
 msgstr "Systemdのサービスと設定がバックアップされませんでした"
 
-#: mgradm/cmd/backup/create/create.go:195
+#: mgradm/cmd/backup/create/create.go:196
 msgid "Backing up Systemd services"
 msgstr "Systemdサービスのバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:212
+#: mgradm/cmd/backup/create/create.go:213
 msgid "Podman configuration was not backed up"
 msgstr "podmanの設定がバックアップされませんでした"
 
-#: mgradm/cmd/backup/create/create.go:213
+#: mgradm/cmd/backup/create/create.go:214
 msgid "Backing up podman configuration"
 msgstr "podman設定のバックアップ"
 
-#: mgradm/cmd/backup/create/create.go:235
+#: mgradm/cmd/backup/create/create.go:236
 #, javascript-format
 msgid "output directory %s already exists and is not empty"
 msgstr "出力ディレクトリ %s はすでに存在し、空ではありません"
 
-#: mgradm/cmd/backup/create/create.go:245
+#: mgradm/cmd/backup/create/create.go:246 mgradm/cmd/inspect/podman.go:37
 msgid "server is not initialized."
 msgstr "サーバが初期化されていません。"
 
@@ -214,7 +214,7 @@ msgid "Failed to read secrets data"
 msgstr "シークレットデータの読み込みに失敗しました"
 
 #: mgradm/cmd/backup/create/podman_utils.go:128
-#: mgradm/cmd/backup/restore/podman_utils.go:152
+#: mgradm/cmd/backup/restore/podman_utils.go:151
 msgid "Unable to decode podman secrets"
 msgstr "podmanのシークレットをデコードできません"
 
@@ -222,418 +222,384 @@ msgstr "podmanのシークレットをデコードできません"
 msgid "Unable to encode secrets backup"
 msgstr "シークレットのバックアップをエンコードできません"
 
-#: mgradm/cmd/backup/create/systemd_utils.go:29
+#: mgradm/cmd/backup/create/systemd_utils.go:30
 #, javascript-format
 msgid "Would backup %s"
 msgstr "%s をバックアップします"
 
-#: mgradm/cmd/backup/create/systemd_utils.go:35
+#: mgradm/cmd/backup/create/systemd_utils.go:36
 msgid "failed to create Systemd backup tarball: %w"
 msgstr "Systemdのバックアップtarballの作成に失敗しました: %w"
 
 #: mgradm/cmd/backup/db/cmd.go:19
-#, fuzzy
-#| msgid "Database name"
 msgid "Database backup management"
-msgstr "データベース名"
+msgstr "データベースバックアップ管理"
 
 #: mgradm/cmd/backup/db/cmd.go:20
-#, fuzzy
-#| msgid "Tools for local backup management"
 msgid "Tools for online database backup management"
-msgstr "ローカルバックアップ管理用ツール"
+msgstr "オンラインデータベースバックアップ管理用ツール"
 
 #: mgradm/cmd/backup/db/cmd.go:34
 msgid "Enable continuous archiving backup"
-msgstr ""
+msgstr "継続的アーカイブバックアップの有効化"
 
 #: mgradm/cmd/backup/db/cmd.go:39
 msgid "Reconfigure already configured backup"
-msgstr ""
+msgstr "すでに設定されているバックアップを再設定する"
 
 #: mgradm/cmd/backup/db/cmd.go:48
 msgid "Rebase continuous archiving backup"
-msgstr ""
+msgstr "継続的アーカイブバックアップのリベース"
 
 #: mgradm/cmd/backup/db/cmd.go:61
 msgid "Disable continuous archiving backup"
-msgstr ""
+msgstr "継続的アーカイブバックアップの無効化"
 
 #: mgradm/cmd/backup/db/cmd.go:66
 msgid "Don't ask for confirmation when purging volume"
-msgstr ""
+msgstr "ボリュームを消去する際に確認を求めない"
 
 #: mgradm/cmd/backup/db/cmd.go:67
-#, fuzzy
-#| msgid "Failed to remove volume %s"
 msgid "Also remove the volume"
-msgstr "ボリューム %s の削除に失敗しました"
+msgstr "ボリュームも削除する"
 
 #: mgradm/cmd/backup/db/cmd.go:76
 msgid "Check WAL based database backup status"
-msgstr ""
+msgstr "WALベースのデータベースバックアップステータスを確認する"
 
 #: mgradm/cmd/backup/db/cmd.go:88
-#, fuzzy
-#| msgid "Report database name"
 msgid "Restore database backup"
-msgstr "レポートデータベース名"
+msgstr "データベースバックアップの復元"
 
 #: mgradm/cmd/backup/db/cmd.go:93
-#, fuzzy
-#| msgid "Import without asking confirmation"
 msgid "Don't ask for confirmation"
-msgstr "確認を求めずにインポートする"
+msgstr "確認を求めない"
 
-#: mgradm/cmd/backup/db/disable.go:17
+#: mgradm/cmd/backup/db/disable.go:19
 msgid "Disabling DB backup"
-msgstr ""
+msgstr "DBバックアップの無効化"
 
-#: mgradm/cmd/backup/db/disable.go:24 mgradm/cmd/backup/db/enable.go:34
-msgid "Database service needs to be restarted to reload backup configurations, continue"
-msgstr ""
-
-#: mgradm/cmd/backup/db/disable.go:26
+#: mgradm/cmd/backup/db/disable.go:25 mgradm/cmd/backup/db/enable.go:35
 #, fuzzy
-#| msgid "Backing up podman configuration"
+#| msgid "Database service needs to be restarted to reload backup configurations, continue"
+msgid "Database service needs to be restarted to reload backup configurations, continue?"
+msgstr "バックアップ設定を再読み込みするには、データベースサービスを再起動する必要があります。続行しますか"
+
+#: mgradm/cmd/backup/db/disable.go:27
 msgid "Backup reconfiguration aborted"
-msgstr "podman設定のバックアップ"
+msgstr "バックアップの再設定が中止されました"
 
-#: mgradm/cmd/backup/db/disable.go:45
+#: mgradm/cmd/backup/db/disable.go:46
 msgid "Backup volume will be removed, continue?"
-msgstr ""
+msgstr "バックアップボリュームが削除されます。続行しますか?"
 
-#: mgradm/cmd/backup/db/disable.go:47
+#: mgradm/cmd/backup/db/disable.go:48
 msgid "Aborting volume purge"
-msgstr ""
+msgstr "ボリューム消去を中止しています"
 
-#: mgradm/cmd/backup/db/disable.go:54
+#: mgradm/cmd/backup/db/disable.go:55
 #, javascript-format
 msgid "Backup volume '%s' removed"
-msgstr ""
+msgstr "バックアップボリューム「%s」が削除されました"
 
-#: mgradm/cmd/backup/db/disable.go:58 mgradm/cmd/backup/db/enable.go:66
-#: mgradm/cmd/backup/db/rebase.go:28
-#, fuzzy
-#| msgid "Starting %s"
+#: mgradm/cmd/backup/db/disable.go:59 mgradm/cmd/backup/db/enable.go:62
+#: mgradm/cmd/backup/db/rebase.go:29
 msgid "Starting database…"
-msgstr "%s を開始しています"
+msgstr "データベースを開始しています…"
 
-#: mgradm/cmd/backup/db/enable.go:22
-#, fuzzy
-#| msgid "Create backup"
+#: mgradm/cmd/backup/db/enable.go:23
 msgid "Enable DB backup"
-msgstr "バックアップの作成"
+msgstr "DBバックアップの有効化"
 
-#: mgradm/cmd/backup/db/enable.go:25
-#, fuzzy
-#| msgid "server is already initialized. Use force to overwrite"
+#: mgradm/cmd/backup/db/enable.go:26
 msgid "backup is already configured. Use --force to reconfigure"
-msgstr "サーバはすでに初期化されています。強制的に上書きしてください"
+msgstr "バックアップはすでに設定されています。--forceを使用して再設定してください"
 
-#: mgradm/cmd/backup/db/enable.go:36
-#, fuzzy
-#| msgid "Backing up podman configuration"
+#: mgradm/cmd/backup/db/enable.go:37
 msgid "Backup configuration aborted"
-msgstr "podman設定のバックアップ"
+msgstr "バックアップ設定が中止されました"
 
-#: mgradm/cmd/backup/db/enable.go:85
+#: mgradm/cmd/backup/db/enable.go:88
 #, javascript-format
 msgid "Continuous Archiving backup configured. Backup target volume is '%s'"
-msgstr ""
+msgstr "継続的アーカイブバックアップが設定されました。バックアップターゲットボリュームは「%s」です"
 
-#: mgradm/cmd/backup/db/enable.go:98
-#, fuzzy
-#| msgid "failed to generate postgresql migration script"
+#: mgradm/cmd/backup/db/enable.go:101
 msgid "failed to generate postgresql backup script"
-msgstr "postgresql移行スクリプトの生成に失敗しました"
+msgstr "postgresqlバックアップスクリプトの生成に失敗しました"
 
-#: mgradm/cmd/backup/db/rebase.go:17
+#: mgradm/cmd/backup/db/rebase.go:18
 msgid "Rebasing postgres WAL backup to new basebackup"
-msgstr ""
+msgstr "postgres WALバックアップを新しいベースバックアップにリベースしています"
 
-#: mgradm/cmd/backup/db/rebase.go:20
+#: mgradm/cmd/backup/db/rebase.go:21
 msgid "database backup is not correctly configured: %w"
-msgstr ""
+msgstr "データベースバックアップが正しく設定されていません: %w"
 
-#: mgradm/cmd/backup/db/rebase.go:42
-#, fuzzy
-#| msgid "Skipping database volume %s"
+#: mgradm/cmd/backup/db/rebase.go:45
 msgid "Stopping database…"
-msgstr "データベースボリューム %s をスキップしています"
+msgstr "データベースを停止しています…"
 
 #: mgradm/cmd/backup/db/restore.go:25
 msgid "Restoring DB backup"
-msgstr ""
+msgstr "DBバックアップを復元しています"
 
 #: mgradm/cmd/backup/db/restore.go:28
-msgid "Restoring from backup is a destructive operation. Proceed"
-msgstr ""
+#, fuzzy
+#| msgid "Restoring from backup is a destructive operation. Proceed"
+msgid "Restoring from backup is a destructive operation. Proceed?"
+msgstr "バックアップからの復元は、データを破壊する操作です。続行しますか"
 
 #: mgradm/cmd/backup/db/restore.go:29
 msgid "Aborting"
-msgstr ""
+msgstr "中止しています"
 
 #: mgradm/cmd/backup/db/restore.go:33
-#, fuzzy
-#| msgid "Stopping server service"
 msgid "Stopping database service…"
-msgstr "サーバサービスの停止"
+msgstr "データベースサービスを停止しています…"
 
 #: mgradm/cmd/backup/db/restore.go:40
-#, fuzzy
-#| msgid "failed to determine server image"
 msgid "failed to determine database image"
-msgstr "サーバイメージの決定に失敗しました"
+msgstr "データベースイメージの決定に失敗しました"
 
 #: mgradm/cmd/backup/db/restore.go:56
-#, fuzzy
-#| msgid "failed to generate postgresql migration script"
 msgid "failed to generate postgresql restore script"
-msgstr "postgresql移行スクリプトの生成に失敗しました"
+msgstr "postgresql復元スクリプトの生成に失敗しました"
 
 #: mgradm/cmd/backup/db/restore.go:59
 msgid "Restoring base backup…"
-msgstr ""
+msgstr "ベースバックアップを復元しています…"
 
 #: mgradm/cmd/backup/db/restore.go:73
-#, fuzzy
-#| msgid "Generating the database certificate…"
 msgid "Starting database service…"
-msgstr "データベース証明書を生成しています…"
+msgstr "データベースサービスを開始しています…"
 
 #: mgradm/cmd/backup/db/restore.go:78
 msgid "Base backup restore complete. Database is recovering."
-msgstr ""
+msgstr "ベースバックアップの復元が完了しました。データベースを復旧中です。"
 
 #: mgradm/cmd/backup/db/restore.go:88 mgradm/cmd/backup/db/restore.go:101
-#, fuzzy
-#| msgid "Database user"
 msgid "Database is restored."
-msgstr "データベースユーザ"
+msgstr "データベースが復元されました。"
 
 #: mgradm/cmd/backup/db/restore.go:91
-#, fuzzy
-#| msgid "failed to inspect database container image"
 msgid "failed to check database recovery status"
-msgstr "データベースコンテナイメージの検査に失敗しました"
+msgstr "データベース復旧ステータスの確認に失敗しました"
 
 #: mgradm/cmd/backup/db/restore.go:95
 msgid " Database is recovering… (use Ctrl-C to interrupt waiting)"
-msgstr ""
+msgstr " データベースを復旧中です…(待機を中断するにはCtrl+Cを使用します)"
 
 #: mgradm/cmd/backup/db/restore.go:104
 msgid "error while waiting for database recovery to complete, check database logs"
-msgstr ""
+msgstr "データベースの復旧完了を待機中にエラーが発生しました。データベースログを確認してください"
 
 #: mgradm/cmd/backup/db/status.go:24
 msgid "Checking DB backup status"
-msgstr ""
+msgstr "DBバックアップのステータスを確認しています"
 
 #: mgradm/cmd/backup/db/status.go:40
 msgid "Database continuous backup is %[1]s. Backup volume is %[2]s"
-msgstr ""
+msgstr "データベースの継続的バックアップは %[1]s です。バックアップボリュームは %[2]s です"
 
 #: mgradm/cmd/backup/db/types.go:24
 msgid "archive_mode is off"
-msgstr ""
+msgstr "archive_modeはオフです"
 
 #: mgradm/cmd/backup/db/types.go:25
 msgid "archive_command is misconfigured"
-msgstr ""
+msgstr "archive_commandの設定が間違っています"
 
 #: mgradm/cmd/backup/db/types.go:26
 msgid "archive volume is not configured correctly"
-msgstr ""
+msgstr "アーカイブボリュームが正しく設定されていません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:47
+#: mgradm/cmd/backup/restore/podman_utils.go:46
 #, javascript-format
 msgid "Ignoring unexpected file in the podman backup %s"
 msgstr "podmanのバックアップ %s 内の予期しないファイルを無視します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:58
+#: mgradm/cmd/backup/restore/podman_utils.go:57
 msgid "Unable to decode network data backup"
 msgstr "ネットワークデータのバックアップをデコードできません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:62
+#: mgradm/cmd/backup/restore/podman_utils.go:61
 msgid "Incorrect network data backup"
 msgstr "ネットワークデータのバックアップが正しくありません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:96
-#: mgradm/cmd/backup/restore/podman_utils.go:129
+#: mgradm/cmd/backup/restore/podman_utils.go:95
+#: mgradm/cmd/backup/restore/podman_utils.go:128
 msgid "podman network already exists"
 msgstr "podmanのネットワークはすでに存在します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:101
+#: mgradm/cmd/backup/restore/podman_utils.go:100
 msgid "Unable to create podman network! Check the error and create network manually before starting the service"
 msgstr "podmanのネットワークを作成できません。エラーを確認し、サービスを開始する前に手動でネットワークを作成してください"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:109
+#: mgradm/cmd/backup/restore/podman_utils.go:108
 msgid "Would restore network configuration"
 msgstr "ネットワーク設定を復元します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:114
+#: mgradm/cmd/backup/restore/podman_utils.go:113
 msgid "Failed to read backed up network configuration, trying default"
 msgstr "バックアップされたネットワーク設定の読み込みに失敗しました。デフォルトを試行しています"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:120
+#: mgradm/cmd/backup/restore/podman_utils.go:119
 msgid "Failed to decode backed up network configuration, trying default"
 msgstr "バックアップされたネットワーク設定のデコードに失敗しました。デフォルトを試行しています"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:128
+#: mgradm/cmd/backup/restore/podman_utils.go:127
 msgid "Podman network already exists, not restoring unless forced"
 msgstr "podmanのネットワークはすでに存在しており、強制されない限り復元されません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:141
+#: mgradm/cmd/backup/restore/podman_utils.go:140
 msgid "Restoring podman network"
 msgstr "podmanネットワークの復元"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:143
-#, fuzzy
-#| msgid "Unlable to create podman network"
+#: mgradm/cmd/backup/restore/podman_utils.go:142
 msgid "Unable to create podman network"
 msgstr "podmanのネットワークを作成できません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:160
+#: mgradm/cmd/backup/restore/podman_utils.go:159
 #, javascript-format
 msgid "Unable to decode secret %s, using as is"
 msgstr "シークレット %s をデコードできません。そのまま使用します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:173
+#: mgradm/cmd/backup/restore/podman_utils.go:172
 msgid "Would restore podman secrets"
 msgstr "podmanのシークレットを復元します"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:179
+#: mgradm/cmd/backup/restore/podman_utils.go:178
 msgid "Failed to read backed up podman secrets, no secrets were restored"
 msgstr "バックアップされたpodmanのシークレットの読み込みに失敗しました。シークレットは復元されませんでした"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:184
+#: mgradm/cmd/backup/restore/podman_utils.go:183
 msgid "Failed to decode backed up podman secrets, no secrets were restored"
 msgstr "バックアップされたpodmanのシークレットのデコードに失敗しました。シークレットは復元されませんでした"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:189
+#: mgradm/cmd/backup/restore/podman_utils.go:188
 msgid "Restoring podman secrets"
 msgstr "podmanのシークレットの復元"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:196
+#: mgradm/cmd/backup/restore/podman_utils.go:195
 #, javascript-format
 msgid "Podman secret %s is already present, not restoring unless forced"
 msgstr "podmanのシークレット %s はすでに存在しており、強制されない限り復元されません"
 
-#: mgradm/cmd/backup/restore/podman_utils.go:202
+#: mgradm/cmd/backup/restore/podman_utils.go:201
 msgid "Unable to create podman secret"
 msgstr "podmanのシークレットを作成できません"
 
-#: mgradm/cmd/backup/restore/restore.go:106
+#: mgradm/cmd/backup/restore/restore.go:107
 #, javascript-format
 msgid "input directory %s does not exists"
 msgstr "入力ディレクトリ %s が存在しません"
 
-#: mgradm/cmd/backup/restore/restore.go:116
+#: mgradm/cmd/backup/restore/restore.go:117
 msgid "Restoring over already initialized server"
 msgstr "すでに初期化されたサーバの復元"
 
-#: mgradm/cmd/backup/restore/restore.go:118
+#: mgradm/cmd/backup/restore/restore.go:119
 msgid "server is already initialized. Use force to overwrite"
 msgstr "サーバはすでに初期化されています。強制的に上書きしてください"
 
-#: mgradm/cmd/backup/restore/restore.go:137
+#: mgradm/cmd/backup/restore/restore.go:138
 msgid "No volumes found in the backup"
 msgstr "バックアップにボリュームが見つかりません"
 
-#: mgradm/cmd/backup/restore/restore.go:142
+#: mgradm/cmd/backup/restore/restore.go:143
 msgid "Unable to read directory with the volumes"
 msgstr "ボリュームのあるディレクトリを読み込むことができません"
 
-#: mgradm/cmd/backup/restore/restore.go:155
+#: mgradm/cmd/backup/restore/restore.go:156
 #, javascript-format
 msgid "Skipping volume %s"
 msgstr "ボリューム %s をスキップしています"
 
-#: mgradm/cmd/backup/restore/restore.go:163
+#: mgradm/cmd/backup/restore/restore.go:164
 #, javascript-format
 msgid "Skipping database volume %s"
 msgstr "データベースボリューム %s をスキップしています"
 
-#: mgradm/cmd/backup/restore/restore.go:170
+#: mgradm/cmd/backup/restore/restore.go:171
 #, javascript-format
 msgid "Not restoring existing volume %s"
 msgstr "既存のボリューム %s を復元しません"
 
-#: mgradm/cmd/backup/restore/restore.go:174
+#: mgradm/cmd/backup/restore/restore.go:175
 #, javascript-format
 msgid "Not restoring existing volume %s unless forced"
 msgstr "強制されない限り、既存のボリューム %s を復元しません"
 
-#: mgradm/cmd/backup/restore/restore.go:176
+#: mgradm/cmd/backup/restore/restore.go:177
 #, javascript-format
 msgid "Volume %s will be overwriten"
 msgstr "ボリューム %s は上書きされます"
 
-#: mgradm/cmd/backup/restore/restore.go:193
+#: mgradm/cmd/backup/restore/restore.go:194
 msgid "No images found in the backup"
 msgstr "バックアップにイメージが見つかりません"
 
-#: mgradm/cmd/backup/restore/restore.go:197
+#: mgradm/cmd/backup/restore/restore.go:198
 msgid "Unable to read directory with the images"
 msgstr "イメージのあるディレクトリを読み込むことができません"
 
-#: mgradm/cmd/backup/restore/restore.go:234
+#: mgradm/cmd/backup/restore/restore.go:235
 msgid "podman config backup not found in the backup location, trying defaults"
 msgstr "podmanのconfigバックアップがバックアップ場所に見つかりません。デフォルトを試しています"
 
-#: mgradm/cmd/backup/restore/restore.go:240
+#: mgradm/cmd/backup/restore/restore.go:241
 msgid "Unable to validate podman backup file"
 msgstr "podmanのバックアップファイルを検証できません"
 
-#: mgradm/cmd/backup/restore/restore.go:248
+#: mgradm/cmd/backup/restore/restore.go:249
 msgid "Restoring systemd configuration"
 msgstr "systemd設定の復元"
 
-#: mgradm/cmd/backup/restore/restore.go:251
+#: mgradm/cmd/backup/restore/restore.go:252
 msgid "systemd backup not found in the backup location, generating defaults"
 msgstr "systemdのバックアップがバックアップ場所に見つかりません。デフォルトが生成されます"
 
-#: mgradm/cmd/backup/restore/restore.go:256
+#: mgradm/cmd/backup/restore/restore.go:257
 msgid "Unable to validate systemd backup file"
 msgstr "systemdのバックアップファイルを検証できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:42
+#: mgradm/cmd/backup/restore/systemd_utils.go:43
 #, javascript-format
 msgid "Would restore %s"
 msgstr "%s を復元します"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:50
+#: mgradm/cmd/backup/restore/systemd_utils.go:51
 #, javascript-format
 msgid "Unable to create directory %s"
 msgstr "ディレクトリ %s を作成できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:60
+#: mgradm/cmd/backup/restore/systemd_utils.go:61
 #, javascript-format
 msgid "Unknown filetype of %s"
 msgstr "%s のファイルタイプが不明です"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:65
+#: mgradm/cmd/backup/restore/systemd_utils.go:66
 #, javascript-format
 msgid "Unable to restore file details for %s"
 msgstr "%s のファイルの詳細を復元できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:75
+#: mgradm/cmd/backup/restore/systemd_utils.go:76
 #, javascript-format
 msgid "Unable to create directories for %s"
 msgstr "ディレクトリ %s を作成できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:79
+#: mgradm/cmd/backup/restore/systemd_utils.go:80
 #, javascript-format
 msgid "Unable to create %s"
 msgstr "%s を作成できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:83
+#: mgradm/cmd/backup/restore/systemd_utils.go:84
 #, javascript-format
 msgid "Unable to restore content of %s"
 msgstr "%s のコンテンツを復元できません"
 
-#: mgradm/cmd/backup/restore/systemd_utils.go:102
+#: mgradm/cmd/backup/restore/systemd_utils.go:103
 msgid "Would generate default systemd services"
 msgstr "デフォルトのsystemdサービスを生成します"
 
@@ -647,42 +613,52 @@ msgid "insufficient space on target device"
 msgstr "ターゲットデバイスの空き容量が不足しています"
 
 #: mgradm/cmd/backup/shared/utils.go:68 mgradm/cmd/install/utils.go:43
-#: mgradm/cmd/upgrade/utils.go:34
+#: mgradm/cmd/upgrade/utils.go:73
 msgid "install podman before running this command"
 msgstr "このコマンドを実行する前にpodmanをインストールする"
 
-#: mgradm/cmd/cmd.go:40
+#: mgradm/cmd/cmd.go:43
 msgid "Uyuni administration tool"
 msgstr "Uyuni管理ツール"
 
-#: mgradm/cmd/cmd.go:41
+#: mgradm/cmd/cmd.go:44
 msgid "Tool to help administering Uyuni servers in containers"
 msgstr "Uyuniサーバのコンテナ管理を支援するツール"
 
-#: mgradm/cmd/cmd.go:48
+#: mgradm/cmd/cmd.go:51
 msgid "Server Deployment:"
 msgstr "サーバ配備:"
 
-#: mgradm/cmd/cmd.go:52
+#: mgradm/cmd/cmd.go:55
 msgid "Server Management:"
 msgstr "サーバ管理:"
 
-#: mgradm/cmd/cmd.go:56
+#: mgradm/cmd/cmd.go:59
 msgid "Administrator tools:"
 msgstr "管理者ツール:"
 
-#: mgradm/cmd/cmd.go:66
+#: mgradm/cmd/cmd.go:68
 #, javascript-format
 msgid "Starting %s"
 msgstr "%s を開始しています"
 
-#: mgradm/cmd/cmd.go:67
+#: mgradm/cmd/cmd.go:69
 msgid "Use of this software implies acceptance of the End User License Agreement."
 msgstr "このソフトウェアを使用すると、エンドユーザライセンス契約に同意したことになります。"
 
-#: mgradm/cmd/cmd.go:71
+#: mgradm/cmd/cmd.go:73
 msgid "configuration file path"
 msgstr "設定ファイルパス"
+
+#: mgradm/cmd/disable/disable.go:34
+#, fuzzy
+#| msgid "Restarting server service"
+msgid "Disable server services at boot"
+msgstr "サーバサービスの再起動"
+
+#: mgradm/cmd/disable/disable.go:35
+msgid "Disable server services at boot without stopping them"
+msgstr ""
 
 #: mgradm/cmd/distro/cp.go:38
 #, javascript-format
@@ -881,58 +857,70 @@ msgstr "ディストリビューション製品マップを表示する"
 msgid "failed to compute config help command"
 msgstr "config helpコマンドの計算に失敗しました"
 
+#: mgradm/cmd/enable/enable.go:34
+#, fuzzy
+#| msgid "Stopping server service"
+msgid "Enable server services at boot"
+msgstr "サーバサービスの停止"
+
+#: mgradm/cmd/enable/enable.go:35
+msgid "Enable server services at boot without starting them"
+msgstr ""
+
 #: mgradm/cmd/gpg/add/gpg.go:36
 msgid "Add GPG keys for 3rd party repositories"
 msgstr "サードパーティリポジトリ用のGPGキーを追加する"
 
-#: mgradm/cmd/gpg/add/gpg.go:44
+#: mgradm/cmd/gpg/add/gpg.go:45
 msgid "Import without asking confirmation"
 msgstr "確認を求めずにインポートする"
 
-#: mgradm/cmd/gpg/add/gpg.go:60
+#: mgradm/cmd/gpg/add/gpg.go:61
 #, javascript-format
 msgid "failed to create folder %s"
 msgstr "フォルダ %s の作成に失敗しました"
 
-#: mgradm/cmd/gpg/add/gpg.go:65
+#: mgradm/cmd/gpg/add/gpg.go:66
 #, javascript-format
 msgid "failed to create keyring %s"
 msgstr "キーリング %s の作成に失敗しました"
 
-#: mgradm/cmd/gpg/add/gpg.go:89
+#: mgradm/cmd/gpg/add/gpg.go:90
 #, javascript-format
 msgid "failed to parse %s"
 msgstr "%s の解析に失敗しました"
 
-#: mgradm/cmd/gpg/add/gpg.go:96
+#: mgradm/cmd/gpg/add/gpg.go:97
 #, javascript-format
 msgid "failed to download %s"
 msgstr "%s のダウンロードに失敗しました"
 
-#: mgradm/cmd/gpg/add/gpg.go:102
+#: mgradm/cmd/gpg/add/gpg.go:103
 #, javascript-format
 msgid "failed to show key %s"
 msgstr "キー %s の表示に失敗しました"
 
-#: mgradm/cmd/gpg/add/gpg.go:106
-msgid "Do you really want to trust this key"
+#: mgradm/cmd/gpg/add/gpg.go:107
+#, fuzzy
+#| msgid "Do you really want to trust this key"
+msgid "Do you really want to trust this key?"
 msgstr "このキーを本当に信頼しますか"
 
-#: mgradm/cmd/gpg/add/gpg.go:118
+#: mgradm/cmd/gpg/add/gpg.go:119
 msgid "failed to copy %[1]s to %[2]s"
 msgstr "%[1]s を %[2]s にコピーできませんでした"
 
-#: mgradm/cmd/gpg/add/gpg.go:128 mgradm/cmd/gpg/add/gpg.go:135
-#: mgradm/cmd/gpg/list/gpg.go:62 mgradm/cmd/support/sql/sql.go:188
+#: mgradm/cmd/gpg/add/gpg.go:129 mgradm/cmd/gpg/add/gpg.go:136
+#: mgradm/cmd/gpg/list/gpg.go:63 mgradm/cmd/support/sql/sql.go:188
 #, javascript-format
 msgid "Running %s"
 msgstr "%s を実行中"
 
-#: mgradm/cmd/gpg/add/gpg.go:130
+#: mgradm/cmd/gpg/add/gpg.go:131
 msgid "failed to run import key"
 msgstr "インポートキーの実行に失敗しました"
 
-#: mgradm/cmd/gpg/add/gpg.go:137
+#: mgradm/cmd/gpg/add/gpg.go:138
 msgid "failed to restart uyuni-update-config"
 msgstr "uyuni-update-configの再起動に失敗しました"
 
@@ -948,11 +936,11 @@ msgstr "GPGキーを一覧にする"
 msgid "List GPG keys from custom keyring (default) or system keyring"
 msgstr "カスタムキーリング(デフォルト)またはシステムキーリングからのGPGキーを一覧にする"
 
-#: mgradm/cmd/gpg/list/gpg.go:41
+#: mgradm/cmd/gpg/list/gpg.go:42
 msgid "List keys from system keyring"
 msgstr "システムキーリングからのキーを一覧にする"
 
-#: mgradm/cmd/gpg/list/gpg.go:66
+#: mgradm/cmd/gpg/list/gpg.go:67
 msgid "failed to list keys in selected keyring"
 msgstr "選択したキーリングのキーを一覧にできませんでした"
 
@@ -964,55 +952,51 @@ msgstr "検査"
 msgid "Extract information from image and deployment"
 msgstr "イメージと配備から情報を抽出する"
 
-#: mgradm/cmd/inspect/podman.go:41
+#: mgradm/cmd/inspect/podman.go:52
 msgid "inspect command failed"
 msgstr "検査コマンドが失敗しました"
 
-#: mgradm/cmd/inspect/podman.go:45
+#: mgradm/cmd/inspect/podman.go:56
 msgid "cannot print inspect result"
 msgstr "検査結果を出力できません"
 
 #: mgradm/cmd/install/flags.go:16
-msgid "Time zone to set on the server. Defaults to the host timezone"
-msgstr "サーバに設定するタイムゾーン。デフォルトはホストのタイムゾーンです"
-
-#: mgradm/cmd/install/flags.go:17
 msgid "Administrator e-mail"
 msgstr "管理者の電子メール"
 
-#: mgradm/cmd/install/flags.go:18
+#: mgradm/cmd/install/flags.go:17
 msgid "E-Mail sending the notifications"
 msgstr "通知を送信する電子メール"
 
-#: mgradm/cmd/install/flags.go:19
+#: mgradm/cmd/install/flags.go:18
 msgid "InterServerSync v1 parent FQDN"
 msgstr "InterServerSync v1の親FQDN"
 
-#: mgradm/cmd/install/flags.go:29 mgradm/cmd/upgrade/flags.go:22
+#: mgradm/cmd/install/flags.go:28 mgradm/cmd/upgrade/flags.go:24
 msgid "TFTPD Flags"
-msgstr ""
+msgstr "TFTPDフラグ"
 
-#: mgradm/cmd/install/flags.go:32
+#: mgradm/cmd/install/flags.go:31
 msgid "Administrator user name"
 msgstr "管理者ユーザ名"
 
-#: mgradm/cmd/install/flags.go:33
+#: mgradm/cmd/install/flags.go:32
 msgid "Administrator password"
 msgstr "管理者パスワード"
 
-#: mgradm/cmd/install/flags.go:34
+#: mgradm/cmd/install/flags.go:33
 msgid "First name of the administrator"
 msgstr "管理者の名"
 
-#: mgradm/cmd/install/flags.go:35
+#: mgradm/cmd/install/flags.go:34
 msgid "Last name of the administrator"
 msgstr "管理者の姓"
 
-#: mgradm/cmd/install/flags.go:36
+#: mgradm/cmd/install/flags.go:35
 msgid "First organization name"
 msgstr "最初の組織名"
 
-#: mgradm/cmd/install/flags.go:38
+#: mgradm/cmd/install/flags.go:37
 msgid "First User Flags"
 msgstr "最初のユーザのフラグ"
 
@@ -1021,13 +1005,6 @@ msgid "Install a new server on podman"
 msgstr "podmanに新しいサーバをインストールする"
 
 #: mgradm/cmd/install/install.go:28
-#, fuzzy
-#| msgid ""
-#| "Install a new server on podman\n"
-#| "\n"
-#| "The install podman command assumes podman is installed locally.\n"
-#| "\n"
-#| "NOTE: installing on a remote podman is not supported yet!\n"
 msgid ""
 "Install a new server on podman\n"
 "\n"
@@ -1037,7 +1014,7 @@ msgid ""
 msgstr ""
 "podmanに新しいサーバをインストールする\n"
 "\n"
-"install podmanコマンドはpodman がローカルにインストールされていることを前提としています。\n"
+"コマンドはpodmanがローカルにインストールされていることを前提としています。\n"
 "\n"
 "メモ: リモートのpodmanへのインストールはまだサポートされていません。\n"
 
@@ -1050,34 +1027,36 @@ msgstr "サーバはすでに初期化されています。新規インストー
 msgid "Setting up the server with the FQDN '%s'"
 msgstr "FQDN「%s」を使用してサーバを設定しています"
 
-#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:353
+#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:470
 msgid "cannot prepare images"
 msgstr "イメージを準備できません"
 
-#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:145
-#: mgradm/shared/podman/podman.go:343
+#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:267
+#: mgradm/shared/podman/podman.go:460
 msgid "cannot setup network"
 msgstr "ネットワークを設定できません"
 
-#: mgradm/cmd/install/utils.go:90
-#, fuzzy
-#| msgid "failed to delete server resources"
+#: mgradm/cmd/install/utils.go:92
 msgid "failed to generate server service"
-msgstr "サーバリソースの削除に失敗しました"
+msgstr "サーバサービスの生成に失敗しました"
 
-#: mgradm/cmd/install/utils.go:95
-msgid "cannot wait for system start"
-msgstr "システムの起動を待機できません"
+#: mgradm/cmd/install/utils.go:95 mgradm/shared/podman/podman.go:603
+msgid "Waiting for server to start. This include service setup operations and can take a very long time."
+msgstr "サーバの起動を待機しています。これにはサービスのセットアップ操作が含まれるため、非常に時間がかかることがあります。"
 
-#: mgradm/cmd/install/utils.go:98
+#: mgradm/cmd/install/utils.go:96 mgradm/shared/podman/podman.go:604
+msgid "Use `journalctl -f -u uyuni-server` for tracking progress"
+msgstr "進捗状況を追跡するには、「journalctl -f -u uyuni-server」を使用します"
+
+#: mgradm/cmd/install/utils.go:103 mgradm/shared/podman/podman.go:88
 msgid "failed to add SSL CA certificate to host trusted certificates"
 msgstr "SSL CA証明書をホストの信頼済み証明書に追加できませんでした"
 
-#: mgradm/cmd/install/utils.go:105
+#: mgradm/cmd/install/utils.go:110
 msgid "failed to extract payg data"
 msgstr "paygデータの抽出に失敗しました"
 
-#: mgradm/cmd/install/utils.go:135 mgradm/shared/podman/podman.go:718
+#: mgradm/cmd/install/utils.go:140 mgradm/shared/podman/podman.go:830
 #, javascript-format
 msgid "Skipped database container setup to use external database %s"
 msgstr "外部データベース %s を使用するためにデータベースコンテナのセットアップをスキップしました"
@@ -1086,30 +1065,65 @@ msgstr "外部データベース %s を使用するためにデータベース�
 msgid "Restart the server"
 msgstr "サーバの再起動"
 
-#: mgradm/cmd/scale/podman.go:34
+#: mgradm/cmd/scale/podman.go:43
 msgid "Multiple container replicas are not currently supported."
 msgstr "現在、複数のコンテナレプリカはサポートされていません。"
 
-#: mgradm/cmd/scale/podman.go:38
+#: mgradm/cmd/scale/podman.go:47
 #, javascript-format
 msgid "service not allowing to be scaled: %s"
 msgstr "サービスのスケーリングが許可されていません: %s"
 
-#: mgradm/cmd/scale/scale.go:19
+#: mgradm/cmd/scale/scale.go:25
 msgid "How many replicas of a service should be started."
 msgstr "サービスのいくつのレプリカを起動する必要があるか。"
 
-#: mgradm/cmd/scale/scale.go:26
+#: mgradm/cmd/scale/scale.go:30 mgradm/shared/utils/cmd_utils.go:134
+#: mgradm/shared/utils/cmd_utils.go:143
+msgid "Confidential Computing Flags"
+msgstr "コンフィデンシャルコンピューティングのフラグ"
+
+#: mgradm/cmd/scale/scale.go:31 mgradm/shared/utils/cmd_utils.go:135
+#: mgradm/shared/utils/cmd_utils.go:144
+msgid "Confidential computing attestation"
+msgstr "コンフィデンシャルコンピューティング認証"
+
+#: mgradm/cmd/scale/scale.go:33 mgradm/cmd/scale/scale.go:34
+#: mgradm/shared/utils/cmd_utils.go:153 mgradm/shared/utils/cmd_utils.go:154
+#: mgradm/shared/utils/cmd_utils.go:163 mgradm/shared/utils/cmd_utils.go:164
+msgid "Hub XML-RPC API"
+msgstr "Hub XML-RPC API"
+
+#: mgradm/cmd/scale/scale.go:35 mgradm/shared/utils/cmd_utils.go:173
+#: mgradm/shared/utils/cmd_utils.go:184
+msgid "Saline Flags"
+msgstr "Salineフラグ"
+
+#: mgradm/cmd/scale/scale.go:36 mgradm/shared/utils/cmd_utils.go:174
+#: mgradm/shared/utils/cmd_utils.go:185
+msgid "Saline"
+msgstr "Saline"
+
+#: mgradm/cmd/scale/scale.go:43
 msgid "Adjust the replicas for services supporting it."
 msgstr "サポートしているサービス用にレプリカを調整します。"
 
-#: mgradm/cmd/scale/scale.go:27
+#: mgradm/cmd/scale/scale.go:44
+#, fuzzy
+#| msgid ""
+#| "Adjust the replicas for services supporting it.\n"
+#| "Supported services:\n"
+#| "  - uyuni-hub-xmlrpc\n"
+#| "  - uyuni-saline\n"
+#| "  - uyuni-server-attestation\n"
 msgid ""
 "Adjust the replicas for services supporting it.\n"
 "Supported services:\n"
 "  - uyuni-hub-xmlrpc\n"
 "  - uyuni-saline\n"
 "  - uyuni-server-attestation\n"
+"\n"
+"The current image of the service is kept, unless its image or tag flag is passed.\n"
 msgstr ""
 "サポートしているサービス用にレプリカを調整します。\n"
 "サポート対象サービス:\n"
@@ -1117,24 +1131,24 @@ msgstr ""
 "  - uyuni-saline\n"
 "  - uyuni-server-attestation\n"
 
-#: mgradm/cmd/server/rename/podman.go:35
+#: mgradm/cmd/server/rename/podman.go:33
 msgid "Preparing SSL certificates to match the new hostname"
 msgstr "新しいホスト名に一致するSSL証明書を準備しています"
 
-#: mgradm/cmd/server/rename/podman.go:40
+#: mgradm/cmd/server/rename/podman.go:38
 msgid "Stopping the server container"
 msgstr "サーバコンテナを停止しています"
 
-#: mgradm/cmd/server/rename/podman.go:45
+#: mgradm/cmd/server/rename/podman.go:43
 #, javascript-format
 msgid "Changing the UYUNI_HOSTNAME to %s"
 msgstr "UYUNI_HOSTNAMEを %s に変更しています"
 
-#: mgradm/cmd/server/rename/podman.go:56
+#: mgradm/cmd/server/rename/podman.go:54
 msgid "Starting the server container"
 msgstr "サーバコンテナを起動しています"
 
-#: mgradm/cmd/server/rename/podman.go:62
+#: mgradm/cmd/server/rename/podman.go:60
 msgid ""
 "The renaming continues inside the server container.\n"
 "The logs can be found in journalctl -u uyuni-config-update.service output."
@@ -1142,11 +1156,11 @@ msgstr ""
 "サーバコンテナ内で名前変更が継続されます。\n"
 "ログはjournalctl -u uyuni-config-update.serviceの出力で確認できます。"
 
-#: mgradm/cmd/server/rename/podman.go:109
+#: mgradm/cmd/server/rename/podman.go:82
 msgid "failed to write custom.conf with the new hostname"
 msgstr "新しいホスト名でcustom.confを書き込めませんでした"
 
-#: mgradm/cmd/server/rename/podman.go:120
+#: mgradm/cmd/server/rename/podman.go:93
 msgid "failed to read the custom.conf file"
 msgstr "custom.confファイルの読み込みに失敗しました"
 
@@ -1172,7 +1186,8 @@ msgstr ""
 "名前変更中にuyuni-serverコンテナは停止され、\n"
 "各登録済みシステムのピラー更新がトリガされます。\n"
 
-#: mgradm/cmd/server/rename/rename.go:46 mgradm/shared/utils/cmd_utils.go:225
+#: mgradm/cmd/server/rename/rename.go:46 mgradm/cmd/ssl/addca/addca.go:37
+#: mgradm/shared/utils/cmd_utils.go:212
 msgid "Password for the CA key to generate"
 msgstr "生成するCAキーのパスワード"
 
@@ -1180,15 +1195,137 @@ msgstr "生成するCAキーのパスワード"
 msgid "Server management utilities"
 msgstr "サーバ管理ユーティリティ"
 
+#: mgradm/cmd/ssl/addca/addca.go:26
+msgid "Add a new root CA (phase 1 of an SSL CA rotation)"
+msgstr "新しいルートCAを追加する(SSL CAローテーションの第1フェーズ)"
+
+#: mgradm/cmd/ssl/addca/addca.go:27
+msgid "Add a new root CA to the trusted CA bundle without switching the server certificate."
+msgstr "サーバ証明書を切り替えずに、新しいルートCAを信頼されたCAバンドルに追加します。"
+
+#: mgradm/cmd/ssl/addca/podman.go:28
+msgid "a password for the new CA key is required"
+msgstr "新しいCAキーのパスワードが必要です"
+
+#: mgradm/cmd/ssl/addca/podman.go:44
+msgid "Could not read the new CA fingerprint"
+msgstr "新しいCAフィンガープリントを読み込めませんでした"
+
+#: mgradm/cmd/ssl/addca/podman.go:46
+#, javascript-format
+msgid "The new root CA (SHA-256 fingerprint %s) has been added to the trusted bundle."
+msgstr "新しいルートCA (SHA-256フィンガープリント %s)が、信頼されたバンドルに追加されました。"
+
+#: mgradm/cmd/ssl/rotate/podman.go:54
+msgid "--check-only is ignored with --emergency! Proceeding with the emergency rotation"
+msgstr "--emergencyが指定されたため、--check-only は無視されます。緊急ローテーションに進みます"
+
+#: mgradm/cmd/ssl/rotate/podman.go:66
+msgid "the server certificate, key and root CA need to be all provided"
+msgstr "サーバ証明書、キー、ルートCAをすべて提供する必要があります"
+
+#: mgradm/cmd/ssl/rotate/podman.go:68
+msgid "Installing the provided 3rd party server certificate"
+msgstr "提供されたサードパーティのサーバ証明書をインストールする"
+
+#: mgradm/cmd/ssl/rotate/podman.go:74
+msgid "the CA key password is required"
+msgstr "CAキーパスワードが必要です"
+
+#: mgradm/cmd/ssl/rotate/podman.go:80
+msgid "Generating a new CA and server certificate"
+msgstr "新しいCAとサーバ証明書を生成する"
+
+#: mgradm/cmd/ssl/rotate/podman.go:83
+msgid "Generating a new server certificate signed by the new CA"
+msgstr "新しいCAで署名された新しいサーバ証明書を生成する"
+
+#: mgradm/cmd/ssl/rotate/podman.go:89
+msgid "Skipping the client CA trust check as --force was set"
+msgstr "--forceが設定されたため、クライアントCAの信頼チェックをスキップします"
+
+#: mgradm/cmd/ssl/rotate/podman.go:95
+msgid "failed to verify client readiness, rerun with --force to rotate without checking"
+msgstr "クライアントの準備状況の確認に失敗しました。チェックを行わずにローテーションするには--forceを指定して再実行します"
+
+#: mgradm/cmd/ssl/rotate/podman.go:101
+msgid "some clients do not trust the new CA yet! Distribute it and retry, or use --force to skip this check"
+msgstr "一部のクライアントが新しいCAをまだ信頼していません。CAを配布して再試行するか、--forceを使用してこのチェックをスキップしてください"
+
+#: mgradm/cmd/ssl/rotate/podman.go:108
+#, javascript-format
+msgid "Clients trusting the new CA: %d"
+msgstr "新しいCAを信頼しているクライアント: %d"
+
+#: mgradm/cmd/ssl/rotate/podman.go:110
+msgid "Clients not yet trusting the new CA (%[1]d): %[2]s"
+msgstr "新しいCAをまだ信頼していないクライアント (%[1]d): %[2]s"
+
+#: mgradm/cmd/ssl/rotate/podman.go:114
+msgid "Unreachable minions (%[1]d): %[2]s"
+msgstr "到達不能なminion (%[1]d): %[2]s"
+
+#: mgradm/cmd/ssl/rotate/podman.go:117
+msgid "Only Salt-managed clients are checked! Non-managed systems and proxy configurations are not verified and must be handled manually."
+msgstr "Saltで管理されているクライアントのみがチェックされます。管理対象外のシステムやプロキシ設定は検証されないため、手動で処理する必要があります。"
+
+#: mgradm/cmd/ssl/rotate/rotate.go:26
+msgid "Switch to a server certificate signed by the new CA, then drop the old CA"
+msgstr "新しいCAによって署名されたサーバ証明書に切り替えてから、古いCAを削除する"
+
+#: mgradm/cmd/ssl/rotate/rotate.go:27
+msgid ""
+"Second phase of an SSL CA rotation, to run after 'mgradm ssl addca' has added the new CA and the\n"
+"clients trust it: issue a new server (and database) certificate signed by the new CA, switch the\n"
+"services to it, and drop the old CA from the trusted bundle so only the new CA is left."
+msgstr "SSL CAローテーションの第2フェーズで、「mgradm ssl addca」で新しいCAを追加してクライアントがそれを信頼した後に実行する処理として、新しいCAで署名された新しいサーバ(およびデータベース)証明書の発行、サービスのその新しい証明書への切り替え、および信頼されたバンドルからの古いCAの削除(新しいCAのみが残る)を行います。"
+
+#: mgradm/cmd/ssl/rotate/rotate.go:40
+msgid "Password for the CA key"
+msgstr "CAキーのパスワード"
+
+#: mgradm/cmd/ssl/rotate/rotate.go:42
+msgid "Rotate even if some clients do not trust the new CA yet"
+msgstr "一部のクライアントがまだ新しCAを信頼していない場合でもローテーションする"
+
+#: mgradm/cmd/ssl/rotate/rotate.go:43
+msgid "Only report client readiness, without rotating"
+msgstr "ローテーションせずに、クライアントの準備状況のみを報告する"
+
+#: mgradm/cmd/ssl/rotate/rotate.go:45
+msgid "Generate a new CA and drop the old one immediately without an overlap period (e.g. for compromised CAs)"
+msgstr "新しいCAを生成し、古いCAを(CAの侵害などの理由により)重複期間を設けずに直ちに破棄する"
+
+#: mgradm/cmd/ssl/ssl.go:20
+msgid "Rotate the server SSL CA and certificates"
+msgstr "サーバSSL CAと証明書のローテーション"
+
+#: mgradm/cmd/ssl/ssl.go:21
+msgid "Rotate the server and database SSL CA and certificates."
+msgstr "サーバおよびデータベースのSSL CAと証明書をローテンションします。"
+
 #: mgradm/cmd/start/start.go:21 mgradm/cmd/start/start.go:22
 msgid "Start the server"
 msgstr "サーバの起動"
+
+#: mgradm/cmd/status/podman.go:26
+#, fuzzy
+#| msgid "Server SSL certificate generated"
+msgid "Server services are enabled"
+msgstr "サーバSSL証明書が生成されました"
+
+#: mgradm/cmd/status/podman.go:28
+#, fuzzy
+#| msgid "server certificate is required"
+msgid "Server services are disabled"
+msgstr "サーバ証明書が必要です"
 
 #: mgradm/cmd/status/status.go:24 mgradm/cmd/status/status.go:25
 msgid "Get the server status"
 msgstr "サーバステータスの取得"
 
-#: mgradm/cmd/status/status.go:46
+#: mgradm/cmd/status/status.go:46 mgradm/shared/podman/services.go:49
+#: mgradm/shared/podman/services.go:64
 msgid "no installed server detected"
 msgstr "インストールされたサーバが検出されませんでした"
 
@@ -1237,37 +1374,35 @@ msgstr ""
 "\n"
 "メモ: 現時点では、リモートpodmanへのインストールはサポートされていません。\n"
 
-#: mgradm/cmd/support/ptf/utils.go:74
+#: mgradm/cmd/support/ptf/utils.go:65
 msgid "ptf and test flags cannot be set simultaneously "
 msgstr "ptfとtestフラグを同時に設定することはできません "
 
-#: mgradm/cmd/support/ptf/utils.go:77
+#: mgradm/cmd/support/ptf/utils.go:68
 msgid "ptf and test flags cannot be empty simultaneously "
 msgstr "ptfとtestフラグを同時に空にすることはできません "
 
-#: mgradm/cmd/support/ptf/utils.go:80
+#: mgradm/cmd/support/ptf/utils.go:71
 msgid "user flag cannot be empty"
 msgstr "ユーザフラグは空にできません"
 
-#: mgradm/cmd/support/ptf/utils.go:92
+#: mgradm/cmd/support/ptf/utils.go:83
 msgid "failed to find server image"
 msgstr "サーバイメージが見つかりませんでした"
 
-#: mgradm/cmd/support/ptf/utils.go:101
-#, fuzzy, javascript-format
-#| msgid "The computed image is %s"
+#: mgradm/cmd/support/ptf/utils.go:92
+#, javascript-format
 msgid "The computed PTF image is %s"
-msgstr "計算されたイメージは %s です"
+msgstr "計算されたPTFイメージは %s です"
 
-#: mgradm/cmd/support/ptf/utils.go:122 mgradm/cmd/support/ptf/utils.go:126
+#: mgradm/cmd/support/ptf/utils.go:113 mgradm/cmd/support/ptf/utils.go:117
 msgid "The %[1]s service image is %[2]s"
 msgstr "%[1]s サービスイメージは %[2]s です"
 
-#: mgradm/cmd/support/ptf/utils.go:124
-#, fuzzy, javascript-format
-#| msgid "cannot inspect volume %s"
+#: mgradm/cmd/support/ptf/utils.go:115
+#, javascript-format
 msgid "Cannot find PTF for %s"
-msgstr "ボリューム %s を検査できません"
+msgstr "%s のPTFが見つかりません"
 
 #: mgradm/cmd/support/sql/sql.go:50
 msgid "unable to cleanup source file"
@@ -1382,11 +1517,11 @@ msgstr "イメージ %s を削除できません"
 msgid "All images have been removed"
 msgstr "すべてのイメージが削除されました"
 
-#: mgradm/cmd/uninstall/podman.go:98
+#: mgradm/cmd/uninstall/podman.go:100
 msgid "Nothing has been uninstalled, run with --force and --purge-volumes to actually uninstall and clear data"
 msgstr "何もアンインストールされていません。--forceと--purge-volumesを指定して実行して、データがアンインストールされてクリアされるようにしてください"
 
-#: mgradm/cmd/uninstall/podman.go:101
+#: mgradm/cmd/uninstall/podman.go:103
 msgid "Data have been kept, use podman volume commands to clear the volumes"
 msgstr "データが保管されています。podmanボリュームコマンドを使用して、ボリュームをクリアしてください"
 
@@ -1406,38 +1541,55 @@ msgstr ""
 msgid "Upgrade a local server on podman"
 msgstr "podman上のローカルサーバをアップグレードする"
 
-#: mgradm/cmd/upgrade/upgrade.go:53
+#: mgradm/cmd/upgrade/upgrade.go:52
 msgid "List available tags for an image"
 msgstr "イメージに使用可能なタグを一覧にする"
 
-#: mgradm/cmd/upgrade/upgrade.go:65
+#: mgradm/cmd/upgrade/upgrade.go:64
 msgid "failed to unmarshall configuration"
 msgstr "設定のアンマーシャルに失敗しました"
 
-#: mgradm/shared/coco/coco.go:28
-#, fuzzy
-#| msgid "error upgrading confidential computing service."
-msgid "Not altering the confidential computing service"
-msgstr "コンフィデンシャルコンピューティングサービスのアップグレード時のエラー"
+#: mgradm/cmd/upgrade/utils.go:32
+#, javascript-format
+msgid "failed to read %s"
+msgstr "%s の読み込みに失敗しました"
 
-#: mgradm/shared/coco/coco.go:78 mgradm/shared/hub/xmlrpcapi.go:44
-#: mgradm/shared/pgsql/pgsql.go:30 mgradm/shared/podman/podman.go:301
+#: mgradm/cmd/upgrade/utils.go:45
+#, javascript-format
+msgid "failed to change permissions for %s"
+msgstr "%s のパーミッションの変更に失敗しました"
+
+#: mgradm/cmd/upgrade/utils.go:49
+#, javascript-format
+msgid "failed to write %s"
+msgstr "%s の書き込みに失敗しました"
+
+#: mgradm/cmd/upgrade/utils.go:52
+msgid "Legacy dual-stack IPv6 port bindings have been removed from uyuni-server.service. Please reboot the host and then run the upgrade command again"
+msgstr "レガシのデュアルスタックIPv6ポートバインディングがuyuni-server.serviceから削除されました。ホストを再起動してから、アップグレードコマンドを再度実行してください"
+
+#: mgradm/shared/coco/coco.go:27
+msgid "Not altering the confidential computing service"
+msgstr "コンフィデンシャルコンピューティングサービスを変更しない"
+
+#: mgradm/shared/coco/coco.go:72 mgradm/shared/hub/xmlrpcapi.go:44
+#: mgradm/shared/pgsql/pgsql.go:32 mgradm/shared/podman/podman.go:423
 #: mgradm/shared/saline/saline.go:72 mgradm/shared/tftp/tftp.go:41
 msgid "failed to compute image URL"
 msgstr "イメージURLの計算に失敗しました"
 
-#: mgradm/shared/coco/coco.go:95
+#: mgradm/shared/coco/coco.go:89
 msgid "Setting up confidential computing attestation service"
 msgstr "コンフィデンシャルコンピューティング検証サービスの設定"
 
-#: mgradm/shared/coco/coco.go:99 mgradm/shared/hub/xmlrpcapi.go:115
-#: mgradm/shared/pgsql/pgsql.go:118 mgradm/shared/podman/podman.go:129
+#: mgradm/shared/coco/coco.go:93 mgradm/shared/hub/xmlrpcapi.go:119
+#: mgradm/shared/pgsql/pgsql.go:148 mgradm/shared/podman/podman.go:251
 #: mgradm/shared/saline/saline.go:92 mgradm/shared/tftp/tftp.go:95
 msgid "failed to generate systemd service unit file"
 msgstr "systemdサービスユニットファイルの生成に失敗しました"
 
-#: mgradm/shared/coco/coco.go:109 mgradm/shared/hub/xmlrpcapi.go:122
-#: mgradm/shared/podman/podman.go:156 mgradm/shared/saline/saline.go:100
+#: mgradm/shared/coco/coco.go:103 mgradm/shared/hub/xmlrpcapi.go:126
+#: mgradm/shared/podman/podman.go:293 mgradm/shared/saline/saline.go:100
 #: mgradm/shared/tftp/tftp.go:102
 msgid "cannot generate systemd conf file"
 msgstr "systemd confファイルを生成できません"
@@ -1447,8 +1599,8 @@ msgstr "systemd confファイルを生成できません"
 msgid "No changes requested for hub. Keep %d replicas."
 msgstr "ハブに対する変更は要求されていません。%d レプリカを維持します。"
 
-#: mgradm/shared/hub/xmlrpcapi.go:53 mgradm/shared/pgsql/pgsql.go:46
-#: mgradm/shared/pgsql/pgsql.go:69 mgradm/shared/tftp/tftp.go:50
+#: mgradm/shared/hub/xmlrpcapi.go:53 mgradm/shared/pgsql/pgsql.go:68
+#: mgradm/shared/pgsql/pgsql.go:97 mgradm/shared/tftp/tftp.go:50
 msgid "cannot generate systemd service"
 msgstr "systemdサービスを生成できません"
 
@@ -1456,293 +1608,374 @@ msgstr "systemdサービスを生成できません"
 msgid "Multiple Hub XML-RPC container replicas are not currently supported, setting up only one."
 msgstr "現在、複数のHub XML-RPCコンテナレプリカはサポートされておらず、1つだけ設定できます。"
 
-#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:524
+#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:641
 #: mgradm/shared/saline/saline.go:142
 msgid "cannot enable service"
 msgstr "サービスを有効にできません"
 
 #: mgradm/shared/hub/xmlrpcapi.go:87
-#, fuzzy
-#| msgid "Not starting Hub XML-RPC API service"
 msgid "Not altering the hub XML-RPC API service"
-msgstr "Hub XML-RPC APIサービスが起動しません"
+msgstr "hub XML-RPC APIサービスを変更しない"
 
-#: mgradm/shared/pgsql/pgsql.go:57 mgradm/shared/pgsql/pgsql.go:86
-#, javascript-format
-msgid "%s fails healtcheck"
-msgstr "%s はヘルスチェックに失敗しました"
+#: mgradm/shared/pgsql/pgsql.go:51
+msgid "cannot generate systemd custom configuration file"
+msgstr "systemdカスタム設定ファイルを生成できません"
 
-#: mgradm/shared/pgsql/pgsql.go:124 mgradm/shared/pgsql/pgsql.go:141
+#: mgradm/shared/pgsql/pgsql.go:81 mgradm/shared/pgsql/pgsql.go:116
+#, fuzzy
+#| msgid "cannot wait for the server container to start"
+msgid "database container failed to start"
+msgstr "サーバコンテナの起動を待機できません"
+
+#: mgradm/shared/pgsql/pgsql.go:154 mgradm/shared/pgsql/pgsql.go:171
 msgid "cannot generate systemd configuration file"
 msgstr "systemd設定ファイルを生成できません"
 
-#: mgradm/shared/podman/podman.go:47
-#, fuzzy, javascript-format
-#| msgid "failed to create folder %s"
-msgid "failed to create %s folder"
-msgstr "フォルダ %s の作成に失敗しました"
+#: mgradm/shared/podman/clients.go:26
+msgid "failed to read the CA bundle secret"
+msgstr "CAバンドルシークレットの読み込みに失敗しました"
 
-#: mgradm/shared/podman/podman.go:64 mgradm/shared/podman/podman.go:80
+#: mgradm/shared/podman/clients.go:31
+msgid "failed to compute the CA fingerprints"
+msgstr "CAフィンガープリントの計算に失敗しました"
+
+#: mgradm/shared/podman/clients.go:36
+msgid "no newly added CA found in the CA bundle; run 'mgradm ssl addca' first"
+msgstr "CAバンドルに新しく追加されたCAが見つかりませんでした。最初に「mgradm ssl addca」を実行してください"
+
+#: mgradm/shared/podman/clients.go:66
+msgid "Checking whether the clients trust the new CA over Salt; this can take a moment…"
+msgstr "クライアントがSaltよりも新しいCAを信頼しているか確認しています。これには少し時間がかかる場合があります…"
+
+#: mgradm/shared/podman/clients.go:75
+msgid "failed to list the minions status; is Salt available on the server?"
+msgstr "minionの状態を一覧表示できませんでした。サーバでSaltは利用可能ですか?"
+
+#: mgradm/shared/podman/clients.go:82
+#, javascript-format
+msgid "failed to parse the minions status: %s"
+msgstr "minionの状態の解析に失敗しました: %s"
+
+#: mgradm/shared/podman/clients.go:99
+msgid "failed to query the minions trust stores over Salt"
+msgstr "Saltを経由したminionトラストストアの照会に失敗しました"
+
+#: mgradm/shared/podman/clients.go:114
+#, javascript-format
+msgid "failed to parse the minions response: %s"
+msgstr "minion応答の解析に失敗しました: %s"
+
+#: mgradm/shared/podman/podman.go:68
+msgid "Restarting the services to apply the new certificates"
+msgstr "新しい証明書を適用するためにサービスを再起動する"
+
+#: mgradm/shared/podman/podman.go:82 mgradm/shared/podman/podman.go:613
+#: mgradm/shared/podman/podman.go:649
 #, fuzzy
-#| msgid "failed to generate systemd service unit file"
-msgid "failed to generate server environment file"
-msgstr "systemdサービスユニットファイルの生成に失敗しました"
+#| msgid "cannot wait for the server container to start"
+msgid "server container failed to start"
+msgstr "サーバコンテナの起動を待機できません"
 
-#: mgradm/shared/podman/podman.go:148
+#: mgradm/shared/podman/podman.go:101
+#, javascript-format
+msgid "Running %s in the server container"
+msgstr "サーバコンテナで %s を実行中"
+
+#: mgradm/shared/podman/podman.go:103
+#, javascript-format
+msgid "failed to run %s in the server container"
+msgstr "サーバコンテナで %s の実行に失敗しました"
+
+#: mgradm/shared/podman/podman.go:120 mgradm/shared/podman/podman.go:184
+#, javascript-format
+msgid "failed to create %s folder"
+msgstr "%s フォルダの作成に失敗しました"
+
+#: mgradm/shared/podman/podman.go:137 mgradm/shared/podman/podman.go:187
+msgid "failed to generate server environment file"
+msgstr "サーバ環境ファイルの生成に失敗しました"
+
+#: mgradm/shared/podman/podman.go:285
 msgid "Enabling system service"
 msgstr "システムサービスの有効化"
 
-#: mgradm/shared/podman/podman.go:177 mgradm/shared/saline/saline.go:108
+#: mgradm/shared/podman/podman.go:299 mgradm/shared/saline/saline.go:108
 msgid "cannot generate systemd user configuration file"
 msgstr "systemdユーザ設定ファイルを生成できません"
 
-#: mgradm/shared/podman/podman.go:205
+#: mgradm/shared/podman/podman.go:327
 msgid "failed to generate SSL migration script"
 msgstr "SSL移行スクリプトの生成に失敗しました"
 
-#: mgradm/shared/podman/podman.go:225
+#: mgradm/shared/podman/podman.go:347
 #, javascript-format
 msgid "Migrating SSL certificates from the source server %s"
 msgstr "ソースサーバ %s からSSL証明書を移行しています"
 
-#: mgradm/shared/podman/podman.go:228
+#: mgradm/shared/podman/podman.go:350
 msgid "cannot run uyuni SSL migration container"
 msgstr "uyuni SSL移行コンテナを実行できません"
 
-#: mgradm/shared/podman/podman.go:239
+#: mgradm/shared/podman/podman.go:361
 #, javascript-format
 msgid "Failed to read file %s"
 msgstr "ファイル %s の読み込みに失敗しました"
 
-#: mgradm/shared/podman/podman.go:245
+#: mgradm/shared/podman/podman.go:367
 msgid "cannot read extracted data"
 msgstr "抽出されたデータを読み込めません"
 
-#: mgradm/shared/podman/podman.go:256
+#: mgradm/shared/podman/podman.go:378
 #, javascript-format
 msgid "cannot inspect volume %s"
 msgstr "ボリューム %s を検査できません"
 
-#: mgradm/shared/podman/podman.go:259
+#: mgradm/shared/podman/podman.go:381
 #, javascript-format
 msgid "cannot restore %s SELinux permissions"
 msgstr "%s SELinuxパーミッションを復元できません"
 
-#: mgradm/shared/podman/podman.go:309
+#: mgradm/shared/podman/podman.go:431
 #, javascript-format
 msgid "Using database upgrade image %s"
 msgstr "データベースのアップグレードイメージ %s を使用しています"
 
-#: mgradm/shared/podman/podman.go:367 mgradm/shared/podman/podman.go:375
+#: mgradm/shared/podman/podman.go:493 mgradm/shared/podman/podman.go:501
 msgid "cannot stop service"
 msgstr "サービスを停止できません"
 
-#: mgradm/shared/podman/podman.go:386
-#, fuzzy
-#| msgid "cannot downgrade from version %[1]s to %[2]s"
+#: mgradm/shared/podman/podman.go:512
 msgid "Initiating PostgreSQL upgrade from version %[1]d to %[2]d"
-msgstr "バージョン %[1]s から %[2]s にダウングレードできません"
+msgstr "PostgreSQLのバージョン %[1]d から %[2]d へのアップグレードを開始しています"
 
-#: mgradm/shared/podman/podman.go:390
-#, fuzzy, javascript-format
-#| msgid "cannot inspect volume %s"
+#: mgradm/shared/podman/podman.go:516
+#, javascript-format
 msgid "cannot find volume %s"
-msgstr "ボリューム %s を検査できません"
+msgstr "ボリューム %s が見つかりません"
 
-#: mgradm/shared/podman/podman.go:405
-#, fuzzy, javascript-format
-#| msgid "cannot copy %s"
+#: mgradm/shared/podman/podman.go:531
+#, javascript-format
 msgid "cannot move %s"
-msgstr "%s をコピーできません"
+msgstr "%s を移動できません"
 
-#: mgradm/shared/podman/podman.go:421
-#, fuzzy, javascript-format
-#| msgid "cannot delete %s"
+#: mgradm/shared/podman/podman.go:547
+#, javascript-format
 msgid "cannot mkdir %s"
-msgstr "%s を削除できません"
+msgstr "%s のディレクトリを作成できません"
 
-#: mgradm/shared/podman/podman.go:424
+#: mgradm/shared/podman/podman.go:550
 msgid "Data will be copied during this process. Please ensure sufficient disk space is available."
-msgstr ""
+msgstr "この処理の実行中にデータがコピーされます。十分な空きディスク容量があることを確認してください。"
 
-#: mgradm/shared/podman/podman.go:426
+#: mgradm/shared/podman/podman.go:552
 msgid "cannot run PostgreSQL version upgrade script"
 msgstr "PostgreSQLバージョンアップグレードスクリプトを実行できません"
 
-#: mgradm/shared/podman/podman.go:429
+#: mgradm/shared/podman/podman.go:555
 msgid "Upgrading without changing PostgreSQL version"
 msgstr "PostgreSQLバージョンを変更せずにアップグレードしています"
 
-#: mgradm/shared/podman/podman.go:432
-#, fuzzy
-#| msgid "trying to downgrade PostgreSQL from %[1]s to %[2]s"
+#: mgradm/shared/podman/podman.go:558
 msgid "trying to downgrade PostgreSQL from %[1]d to %[2]d"
-msgstr "PostgreSQLを %[1]s から %[2]s にダウングレードしようとしています"
+msgstr "PostgreSQLを %[1]d から %[2]d にダウングレードしようとしています"
 
-#: mgradm/shared/podman/podman.go:439
+#: mgradm/shared/podman/podman.go:565
 msgid "Configuring split PostgreSQL container"
-msgstr ""
+msgstr "分割されたPostgreSQLコンテナの設定"
 
-#: mgradm/shared/podman/podman.go:448
+#: mgradm/shared/podman/podman.go:574
 msgid "cannot configure db container"
 msgstr "dbコンテナを設定できません"
 
-#: mgradm/shared/podman/podman.go:482 mgradm/shared/podman/podman.go:522
-msgid "Waiting for the server to start…"
-msgstr "サーバが起動するのを待機中…"
-
-#: mgradm/shared/podman/podman.go:485 mgradm/shared/podman/podman.go:527
+#: mgradm/shared/podman/podman.go:608 mgradm/shared/podman/podman.go:644
 msgid "cannot start service"
 msgstr "サービスを開始できません"
 
-#: mgradm/shared/podman/podman.go:512
+#: mgradm/shared/podman/podman.go:628
 msgid "Failed to read server service definition to look for TFTP port"
-msgstr ""
+msgstr "TFTPポートを検索するためのサーバサービス定義の読み込みに失敗しました"
 
-#: mgradm/shared/podman/podman.go:568
+#: mgradm/shared/podman/podman.go:638
+msgid "Waiting for the server to start…"
+msgstr "サーバが起動するのを待機中…"
+
+#: mgradm/shared/podman/podman.go:689
 msgid "failed to generate postgresql migration script"
 msgstr "postgresql移行スクリプトの生成に失敗しました"
 
-#: mgradm/shared/podman/podman.go:604
+#: mgradm/shared/podman/podman.go:709
 msgid "The above error is only relevant if using a public cloud provider registry"
 msgstr "上記のエラーは、パブリッククラウドプロバイダのレジストリを使用している場合のみ関係します"
 
-#: mgradm/shared/podman/podman.go:634
+#: mgradm/shared/podman/podman.go:739
 msgid "SSH_AUTH_SOCK is not defined, start an SSH agent and try again"
 msgstr "SSH_AUTH_SOCKが定義されていません。SSHエージェントを起動して再試行してください"
 
-#: mgradm/shared/podman/podman.go:644
+#: mgradm/shared/podman/podman.go:749
 msgid "Failed to find home directory to look for SSH config"
 msgstr "SSH設定を検索するホームディレクトリが見つかりませんでした"
 
-#: mgradm/shared/podman/podman.go:666
+#: mgradm/shared/podman/podman.go:771
 msgid "cannot inspect podman values"
 msgstr "podman値を検査できません"
 
-#: mgradm/shared/podman/podman.go:680
+#: mgradm/shared/podman/podman.go:807
 msgid "PostgreSQL migration failure"
 msgstr "PostgreSQL移行の失敗"
 
-#: mgradm/shared/podman/podman.go:709
+#: mgradm/shared/podman/podman.go:821
 msgid "Secrets %[1]s and %[2]s, already exists"
+msgstr "シークレット %[1]s と %[2]s はすでに存在します"
+
+#: mgradm/shared/podman/services.go:84
+msgid "Server services are disabled and will not start automatically at boot"
 msgstr ""
 
-#: mgradm/shared/podman/ssl.go:87
+#: mgradm/shared/podman/ssl.go:88
 msgid "Using provided 3rd party server certificates"
 msgstr "提供されたサードパーティのサーバ証明書を使用する"
 
-#: mgradm/shared/podman/ssl.go:97
+#: mgradm/shared/podman/ssl.go:98
 msgid "Using provided 3rd party database certificates"
 msgstr "提供されたサードパーティのデータベース証明書を使用する"
 
-#: mgradm/shared/podman/ssl.go:120
+#: mgradm/shared/podman/ssl.go:117 mgradm/shared/podman/ssl.go:266
 msgid "Failed to create secrets from the provided SSL arguments"
 msgstr "指定されたSSL引数からシークレットを作成できませんでした"
 
-#: mgradm/shared/podman/ssl.go:143
+#: mgradm/shared/podman/ssl.go:120
+msgid "No third-party certificate provided to import"
+msgstr "インポートするためのサードパーティ証明書が提供されていません"
+
+#: mgradm/shared/podman/ssl.go:137
+msgid "Adding the provided 3rd party root CA"
+msgstr "提供されたサードパーティのルートCAを追加する"
+
+#: mgradm/shared/podman/ssl.go:140
+#, javascript-format
+msgid "failed to read the provided root CA %s"
+msgstr "提供されたルートCA %s の読み込みに失敗しました"
+
+#: mgradm/shared/podman/ssl.go:147
+msgid "Cannot generate a new CA without a CA password. Please check the input parameters."
+msgstr "CAパスワードがないと新しいCAを生成できません。入力パラメータを確認してください。"
+
+#: mgradm/shared/podman/ssl.go:149 mgradm/shared/podman/ssl.go:240
+msgid "Generating a new self-signed root CA"
+msgstr "新しい自己署名ルートCAの生成"
+
+#: mgradm/shared/podman/ssl.go:161 mgradm/shared/podman/ssl.go:251
+msgid "Failed to generate the new SSL CA. Please check the input parameters."
+msgstr "新しいSSL CAの生成に失敗しました。入力パラメータを確認してください。"
+
+#: mgradm/shared/podman/ssl.go:174
+msgid "Adding the provided 3rd party database root CA"
+msgstr "提供されたサードパーティデータベースのルートCAを追加する"
+
+#: mgradm/shared/podman/ssl.go:177
+#, javascript-format
+msgid "failed to read the provided database root CA %s"
+msgstr "提供されたデータベースのルートCA %s の読み込みに失敗しました"
+
+#: mgradm/shared/podman/ssl.go:205
+#, javascript-format
+msgid "The new CA is already present in the %s secret"
+msgstr "新しいCAはすでに %s シークレットに存在します"
+
+#: mgradm/shared/podman/ssl.go:231
+msgid "Cannot generate a new CA without a CA password. Please check input options"
+msgstr "CAパスワードがないと新しいCAを生成できません。入力オプションを確認してください"
+
+#: mgradm/shared/podman/ssl.go:289
 msgid "Reusing the existing server and database certificates"
 msgstr "既存のサーバ証明書とデータベース証明書を再利用する"
 
-#: mgradm/shared/podman/ssl.go:147
+#: mgradm/shared/podman/ssl.go:293
 msgid "Generating both the server and database certificates since one is missing"
 msgstr "サーバ証明書とデータベース証明書の両方を生成する(いずれかが不足しているため)"
 
-#: mgradm/shared/podman/ssl.go:157
+#: mgradm/shared/podman/ssl.go:303
 msgid "Cannot generate certificates as the SSL CA key cannot be found. Please set up third-party certificates."
 msgstr "SSL CAキーが見つからないため、証明書を生成できません。サードパーティ証明書を設定してください。"
 
-#: mgradm/shared/podman/ssl.go:173
+#: mgradm/shared/podman/ssl.go:316
 msgid "Verifying the CA key password…"
 msgstr "CAキーのパスワードを検証中…"
 
-#: mgradm/shared/podman/ssl.go:184
+#: mgradm/shared/podman/ssl.go:327
 msgid "Failed to verify the CA key password!"
 msgstr "CAキーのパスワードの検証に失敗しました。"
 
-#: mgradm/shared/podman/ssl.go:202
+#: mgradm/shared/podman/ssl.go:345
 msgid "Reusing the existing server certificate secrets"
 msgstr "既存のサーバ証明書のシークレットを再利用する"
 
-#: mgradm/shared/podman/ssl.go:207
+#: mgradm/shared/podman/ssl.go:349
 msgid "Reusing the existing database certificate secrets"
 msgstr "既存のデータベース証明書のシークレットを再利用する"
 
-#: mgradm/shared/podman/ssl.go:259
+#: mgradm/shared/podman/ssl.go:401
 msgid "Missing SANs or subjects in certificate of secret %[1]: %[2]s"
 msgstr "シークレットの証明書 %[1] にSANまたはサブジェクトがありません: %[2]s"
 
-#: mgradm/shared/podman/ssl.go:293
+#: mgradm/shared/podman/ssl.go:435
 msgid "Reusing the existing server certificate files"
 msgstr "既存のサーバ証明書ファイルを再利用する"
 
-#: mgradm/shared/podman/ssl.go:305
+#: mgradm/shared/podman/ssl.go:447
 msgid "Reusing the existing database certificate files"
 msgstr "既存のデータベース証明書ファイルを再利用する"
 
-#: mgradm/shared/podman/ssl.go:314
+#: mgradm/shared/podman/ssl.go:456
 #, javascript-format
 msgid "CA file %s not found."
 msgstr "CAファイル %s が見つかりません。"
 
-#: mgradm/shared/podman/ssl.go:319
+#: mgradm/shared/podman/ssl.go:461
 msgid "cannot write existing CA certificate"
 msgstr "既存のCA証明書を書き込めません"
 
-#: mgradm/shared/podman/ssl.go:326
+#: mgradm/shared/podman/ssl.go:468
 #, javascript-format
 msgid "Certificate file %s not found."
 msgstr "証明書ファイル %s が見つかりません。"
 
-#: mgradm/shared/podman/ssl.go:330
+#: mgradm/shared/podman/ssl.go:472
 msgid "cannot write existing server certificate"
 msgstr "既存のサーバ証明書を書き込めません"
 
-#: mgradm/shared/podman/ssl.go:335
+#: mgradm/shared/podman/ssl.go:477
 msgid "Certificate file %[1]s doesn't match %[2]s FQDN."
 msgstr "証明書ファイル %[1]s が %[2]s のFQDNと一致しません。"
 
-#: mgradm/shared/podman/ssl.go:343
+#: mgradm/shared/podman/ssl.go:485
 #, javascript-format
 msgid "Certificate key file %s not found."
 msgstr "証明書キーファイル %s が見つかりません。"
 
-#: mgradm/shared/podman/ssl.go:347
+#: mgradm/shared/podman/ssl.go:489
 msgid "cannot write existing server key"
 msgstr "既存のサーバキーを書き込めません"
 
-#: mgradm/shared/podman/ssl.go:398
+#: mgradm/shared/podman/ssl.go:544
 msgid "Cannot generate new certificates without a CA password. Please check input options"
 msgstr "CAパスワードがないと新しい証明書を生成できません。入力オプションを確認してください"
 
-#: mgradm/shared/podman/ssl.go:400
+#: mgradm/shared/podman/ssl.go:546
 msgid "Generating the server certificate…"
 msgstr "サーバ証明書を生成しています…"
 
-#: mgradm/shared/podman/ssl.go:420
+#: mgradm/shared/podman/ssl.go:566
 msgid "Failed to generate server SSL certificate. Please check the input parameters."
 msgstr "サーバSSL証明書の生成に失敗しました。入力パラメータを確認してください。"
 
-#: mgradm/shared/podman/ssl.go:423
+#: mgradm/shared/podman/ssl.go:569
 msgid "Server SSL certificate generated"
 msgstr "サーバSSL証明書が生成されました"
 
-#: mgradm/shared/podman/ssl.go:434
-msgid "Generating the database certificate…"
-msgstr "データベース証明書を生成しています…"
-
-#: mgradm/shared/podman/ssl.go:453
-msgid "Failed to generate database SSL certificate"
-msgstr "データベースSSL証明書を生成できませんでした"
-
-#: mgradm/shared/podman/ssl.go:456
-msgid "Database SSL certificate generated"
-msgstr "データベースSSL証明書が生成されました"
-
 #: mgradm/shared/saline/saline.go:50
-#, fuzzy
-#| msgid "Setting up Saline service"
 msgid "Not altering the Saline service"
-msgstr "Salineサービスを設定しています"
+msgstr "Salineサービスを変更しない"
 
 #: mgradm/shared/saline/saline.go:66 mgradm/shared/saline/saline.go:136
 msgid "Multiple Saline container replicas are not currently supported, setting up only one."
@@ -1756,79 +1989,75 @@ msgstr "Salineサービスを設定しています"
 msgid "Server certificate, key and root CA need to be all provided"
 msgstr "サーバ証明書、キー、ルートCAをすべて提供する必要があります"
 
-#: mgradm/shared/utils/cmd_utils.go:44 mgradm/shared/utils/cmd_utils.go:58
+#: mgradm/shared/utils/cmd_utils.go:44
 msgid "Database certificate and key need to be provided"
 msgstr "データベース証明書とキーを提供する必要があります"
 
-#: mgradm/shared/utils/cmd_utils.go:54
-msgid "DB certificate, key and root CA need to be all provided"
-msgstr "DB証明書、キー、ルートCAをすべて提供する必要があります"
-
-#: mgradm/shared/utils/cmd_utils.go:64
+#: mgradm/shared/utils/cmd_utils.go:50
 msgid "Report database name"
 msgstr "レポートデータベース名"
 
-#: mgradm/shared/utils/cmd_utils.go:65
+#: mgradm/shared/utils/cmd_utils.go:51
 msgid "Report database host"
 msgstr "レポートデータベースホスト"
 
-#: mgradm/shared/utils/cmd_utils.go:66
+#: mgradm/shared/utils/cmd_utils.go:52
 msgid "Report database port"
 msgstr "レポートデータベースポート"
 
-#: mgradm/shared/utils/cmd_utils.go:67
+#: mgradm/shared/utils/cmd_utils.go:53
 msgid "Report Database username"
 msgstr "レポートデータベースユーザ名"
 
-#: mgradm/shared/utils/cmd_utils.go:68
+#: mgradm/shared/utils/cmd_utils.go:54
 msgid "Report database password. Randomly generated by default"
 msgstr "レポートデータベースパスワード。デフォルトでランダムに生成されます"
 
-#: mgradm/shared/utils/cmd_utils.go:70
+#: mgradm/shared/utils/cmd_utils.go:56
 msgid "Report DB Flags"
 msgstr "レポートDBフラグ"
 
-#: mgradm/shared/utils/cmd_utils.go:80
+#: mgradm/shared/utils/cmd_utils.go:66
 msgid "Database user"
 msgstr "データベースユーザ"
 
-#: mgradm/shared/utils/cmd_utils.go:81
+#: mgradm/shared/utils/cmd_utils.go:67
 msgid "Database password. Randomly generated by default"
 msgstr "データベースのパスワード。デフォルトでランダムに生成されます"
 
-#: mgradm/shared/utils/cmd_utils.go:82
+#: mgradm/shared/utils/cmd_utils.go:68
 msgid "Database name"
 msgstr "データベース名"
 
-#: mgradm/shared/utils/cmd_utils.go:83
+#: mgradm/shared/utils/cmd_utils.go:69
 msgid "Database host"
 msgstr "データベースホスト"
 
-#: mgradm/shared/utils/cmd_utils.go:84
+#: mgradm/shared/utils/cmd_utils.go:70
 msgid "Database port"
 msgstr "データベースポート"
 
-#: mgradm/shared/utils/cmd_utils.go:85
+#: mgradm/shared/utils/cmd_utils.go:71
 msgid "Database admin user name"
 msgstr "データベース管理者のユーザ名"
 
-#: mgradm/shared/utils/cmd_utils.go:86
+#: mgradm/shared/utils/cmd_utils.go:72
 msgid "Database admin password"
 msgstr "データベース管理者のパスワード"
 
-#: mgradm/shared/utils/cmd_utils.go:87
+#: mgradm/shared/utils/cmd_utils.go:73
 msgid "External database provider. Possible values 'aws'"
 msgstr "外部データベースプロバイダ。指定可能な値「 aws」"
 
-#: mgradm/shared/utils/cmd_utils.go:89
+#: mgradm/shared/utils/cmd_utils.go:75
 msgid "Setup continuous WAL backup"
-msgstr ""
+msgstr "継続的なWALバックアップを設定する"
 
-#: mgradm/shared/utils/cmd_utils.go:91
+#: mgradm/shared/utils/cmd_utils.go:77
 msgid "Database Flags"
 msgstr "データベースフラグ"
 
-#: mgradm/shared/utils/cmd_utils.go:105
+#: mgradm/shared/utils/cmd_utils.go:91
 msgid ""
 "SUSE Customer Center username.\n"
 "It will be used as SCC credentials for products synchronization and to pull images from SCC registry"
@@ -1836,7 +2065,7 @@ msgstr ""
 "SUSEカスタマーセンターのユーザ名。 \n"
 "これは、製品の同期とSCCレジストリからのイメージの取得のためにSCC資格情報として使用されます"
 
-#: mgradm/shared/utils/cmd_utils.go:107
+#: mgradm/shared/utils/cmd_utils.go:93
 msgid ""
 "SUSE Customer Center password.\n"
 "It will be used as SCC credentials for products synchronization and to pull images from SCC registry"
@@ -1844,51 +2073,43 @@ msgstr ""
 "SUSEカスタマーセンターのパスワード。 \n"
 "これは、製品の同期とSCCレジストリからのイメージの取得のためにSCC資格情報として使用されます"
 
-#: mgradm/shared/utils/cmd_utils.go:109
+#: mgradm/shared/utils/cmd_utils.go:95
 msgid "SUSE Customer Center Flags"
 msgstr "SUSEカスタマーセンターのフラグ"
 
-#: mgradm/shared/utils/cmd_utils.go:116
+#: mgradm/shared/utils/cmd_utils.go:102
 msgid "Image"
 msgstr "イメージ"
 
-#: mgradm/shared/utils/cmd_utils.go:117
+#: mgradm/shared/utils/cmd_utils.go:103
 msgid "Tag Image"
 msgstr "タグイメージ"
 
-#: mgradm/shared/utils/cmd_utils.go:122
+#: mgradm/shared/utils/cmd_utils.go:108
 msgid "Image Flags"
 msgstr "イメージフラグ"
 
-#: mgradm/shared/utils/cmd_utils.go:133
+#: mgradm/shared/utils/cmd_utils.go:119
 msgid "Database upgrade image"
 msgstr "データベースのアップグレードイメージ"
 
-#: mgradm/shared/utils/cmd_utils.go:134
+#: mgradm/shared/utils/cmd_utils.go:120
 msgid "Database upgrade image tag, overrides the default value if set"
 msgstr "データベースアップグレードイメージタグ。設定されている場合はデフォルト値を上書きします"
 
-#: mgradm/shared/utils/cmd_utils.go:136
+#: mgradm/shared/utils/cmd_utils.go:122
 msgid "Database Upgrade Image Flags"
 msgstr "データベースアップグレードイメージのフラグ"
 
-#: mgradm/shared/utils/cmd_utils.go:143
+#: mgradm/shared/utils/cmd_utils.go:129
 msgid "Path to mirrored packages mounted on the host"
 msgstr "ホストにマウントされたミラーパッケージへのパス"
 
-#: mgradm/shared/utils/cmd_utils.go:148 mgradm/shared/utils/cmd_utils.go:157
-msgid "Confidential Computing Flags"
-msgstr "コンフィデンシャルコンピューティングのフラグ"
-
-#: mgradm/shared/utils/cmd_utils.go:149 mgradm/shared/utils/cmd_utils.go:158
-msgid "Confidential computing attestation"
-msgstr "コンフィデンシャルコンピューティング認証"
-
-#: mgradm/shared/utils/cmd_utils.go:151
+#: mgradm/shared/utils/cmd_utils.go:137
 msgid "How many replicas of the confidential computing container should be started"
 msgstr "コンフィデンシャルコンピューティングコンテナのレプリカをいくつ起動する必要があるか"
 
-#: mgradm/shared/utils/cmd_utils.go:160
+#: mgradm/shared/utils/cmd_utils.go:146
 msgid ""
 "How many replicas of the confidential computing container should be started.\n"
 "Leave it unset if you want to keep the previous number of replicas."
@@ -1896,16 +2117,11 @@ msgstr ""
 "コンフィデンシャルコンピューティングコンテナのレプリカをいくつ起動する必要があるか。\n"
 "以前のレプリカ数を維持する場合は、未設定のままにしておきます。"
 
-#: mgradm/shared/utils/cmd_utils.go:167 mgradm/shared/utils/cmd_utils.go:168
-#: mgradm/shared/utils/cmd_utils.go:177 mgradm/shared/utils/cmd_utils.go:178
-msgid "Hub XML-RPC API"
-msgstr "Hub XML-RPC API"
-
-#: mgradm/shared/utils/cmd_utils.go:170
+#: mgradm/shared/utils/cmd_utils.go:156
 msgid "How many replicas of the Hub XML-RPC API service container should be started."
 msgstr "Hub XML-RPC APIサービスコンテナのレプリカをいくつ起動する必要があるか。"
 
-#: mgradm/shared/utils/cmd_utils.go:180
+#: mgradm/shared/utils/cmd_utils.go:166
 msgid ""
 "How many replicas of the Hub XML-RPC API service container should be started.\n"
 "Leave it unset if you want to keep the previous number of replicas."
@@ -1913,15 +2129,7 @@ msgstr ""
 "Hub XML-RPC APIサービスコンテナのレプリカをいくつ起動する必要があるか。\n"
 "以前のレプリカ数を維持する場合は、未設定のままにしておきます。"
 
-#: mgradm/shared/utils/cmd_utils.go:187 mgradm/shared/utils/cmd_utils.go:198
-msgid "Saline Flags"
-msgstr "Salineフラグ"
-
-#: mgradm/shared/utils/cmd_utils.go:188 mgradm/shared/utils/cmd_utils.go:199
-msgid "Saline"
-msgstr "Saline"
-
-#: mgradm/shared/utils/cmd_utils.go:189
+#: mgradm/shared/utils/cmd_utils.go:175
 msgid ""
 "How many replicas of the Saline container should be started\n"
 "(only 0 or 1 supported for now)"
@@ -1929,11 +2137,11 @@ msgstr ""
 "Salineコンテナのレプリカをいくつ起動する必要があるか\n"
 "(現時点では0または1のみサポート)"
 
-#: mgradm/shared/utils/cmd_utils.go:191 mgradm/shared/utils/cmd_utils.go:203
+#: mgradm/shared/utils/cmd_utils.go:177 mgradm/shared/utils/cmd_utils.go:189
 msgid "Saline port"
 msgstr "Salineポート"
 
-#: mgradm/shared/utils/cmd_utils.go:200
+#: mgradm/shared/utils/cmd_utils.go:186
 msgid ""
 "How many replicas of the Saline container should be started.\n"
 "Leave it unset if you want to keep the previous number of replicas.\n"
@@ -1943,15 +2151,19 @@ msgstr ""
 "以前のレプリカ数を維持する場合は、未設定のままにしておきます。\n"
 "(現時点では0または1のみサポート）"
 
-#: mgradm/shared/utils/cmd_utils.go:210
+#: mgradm/shared/utils/cmd_utils.go:196
 msgid "PostgreSQL Database Container Flags"
 msgstr "PostgreSQLデータベースコンテナフラグ"
 
-#: mgradm/shared/utils/cmd_utils.go:211
+#: mgradm/shared/utils/cmd_utils.go:197
 msgid "PostgreSQL Database"
 msgstr "PostgreSQLデータベース"
 
-#: mgradm/shared/utils/cmd_utils.go:230
+#: mgradm/shared/utils/cmd_utils.go:202
+msgid "Time zone to set on the server. Defaults to the host timezone"
+msgstr "サーバに設定するタイムゾーン。デフォルトはホストのタイムゾーンです"
+
+#: mgradm/shared/utils/cmd_utils.go:217
 msgid "Enable tomcat and taskomatic remote debugging"
 msgstr "tomcatとtaskomaticのリモートデバッグを有効にする"
 
@@ -1981,13 +2193,32 @@ msgstr "サーバイメージからリリースをフェッチできません"
 msgid "cannot downgrade from version %[1]s to %[2]s"
 msgstr "バージョン %[1]s から %[2]s にダウングレードできません"
 
-#: mgradm/shared/utils/flags.go:141
+#: mgradm/shared/utils/flags.go:124
 msgid "Can only contain letters, digits . _ and -"
 msgstr "文字、数字 ._ -のみを含めることができます"
 
-#: mgradm/shared/utils/flags.go:149
+#: mgradm/shared/utils/flags.go:132
 msgid "Not a valid email address"
 msgstr "有効な電子メールアドレスではありません"
+
+#~ msgid "cannot wait for system start"
+#~ msgstr "システムの起動を待機できません"
+
+#, javascript-format
+#~ msgid "%s fails healtcheck"
+#~ msgstr "%s はヘルスチェックに失敗しました"
+
+#~ msgid "DB certificate, key and root CA need to be all provided"
+#~ msgstr "DB証明書、キー、ルートCAをすべて提供する必要があります"
+
+#~ msgid "Generating the database certificate…"
+#~ msgstr "データベース証明書を生成しています…"
+
+#~ msgid "Failed to generate database SSL certificate"
+#~ msgstr "データベースSSL証明書を生成できませんでした"
+
+#~ msgid "Database SSL certificate generated"
+#~ msgstr "データベースSSL証明書が生成されました"
 
 #, fuzzy
 #~| msgid "Run setup command in the container"
@@ -2247,9 +2478,6 @@ msgstr "有効な電子メールアドレスではありません"
 #~ msgid "failed to parse data extractor pod output"
 #~ msgstr "データ抽出器ポッド出力を解析できませんでした"
 
-#~ msgid "failed to parse migration data file"
-#~ msgstr "移行データファイルの解析に失敗しました"
-
 #~ msgid "found no data file after migration"
 #~ msgstr "移行後にデータファイルが見つかりません"
 
@@ -2458,12 +2686,6 @@ msgstr "有効な電子メールアドレスではありません"
 #~ msgid "failed to create confidential computing attestations deployment"
 #~ msgstr "コンフィデンシャルコンピューティング認証の配備の作成に失敗しました"
 
-#~ msgid "failed to create the secret"
-#~ msgstr "シークレットの作成に失敗しました"
-
-#~ msgid "failed to create the database deployment"
-#~ msgstr "データベース配備の作成に失敗しました"
-
 #~ msgid "Running database finalization, this could be long depending on the size of the database…"
 #~ msgstr "データベースの最終処理中。データベースのサイズによっては、時間がかかる場合があります…"
 
@@ -2484,9 +2706,6 @@ msgstr "有効な電子メールアドレスではありません"
 
 #~ msgid "failed to create the hub API service"
 #~ msgstr "ハブAPIサービスへの作成に失敗しました"
-
-#~ msgid "failed to create the ingresses"
-#~ msgstr "Ingressの作成に失敗しました"
 
 #~ msgid "failed to create the namespace"
 #~ msgstr "ネームスペースの作成に失敗しました"
@@ -2853,12 +3072,6 @@ msgstr "有効な電子メールアドレスではありません"
 #~ msgid "Missing CA with subject hash %s"
 #~ msgstr "件名ハッシュ %s のCAが見つかりません"
 
-#~ msgid "server certificate is required"
-#~ msgstr "サーバ証明書が必要です"
-
-#~ msgid "server key is required"
-#~ msgstr "サーバキーが必要です"
-
 #, javascript-format
 #~ msgid "%s file is not accessible"
 #~ msgstr "%s ファイルにアクセスできません"
@@ -2895,10 +3108,6 @@ msgstr "有効な電子メールアドレスではありません"
 
 #~ msgid "cannot copy tarball"
 #~ msgstr "tarballをコピーできません"
-
-#, javascript-format
-#~ msgid "failed to remove %s file in the container"
-#~ msgstr "コンテナ内の %s ファイルの削除に失敗しました"
 
 #~ msgid "failed to find host supportconfig tarball from command output"
 #~ msgstr "コマンド出力からホストsupportconfig tarball が見つかりませんでした"

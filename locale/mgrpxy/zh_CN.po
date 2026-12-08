@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-14 11:22+0200\n"
-"PO-Revision-Date: 2026-01-19 09:04+0000\n"
+"POT-Creation-Date: 2026-11-30 16:26+0100\n"
+"PO-Revision-Date: 2026-08-11 09:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/zh_CN/>\n"
 "Language: zh_CN\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #: mgrpxy/cmd/cache/clear.go:22 mgrpxy/cmd/cache/clear.go:23
 msgid "Clear the cache"
@@ -55,16 +55,16 @@ msgstr "服务器管理："
 msgid "Administrator tools:"
 msgstr "管理员工具："
 
-#: mgrpxy/cmd/cmd.go:62
+#: mgrpxy/cmd/cmd.go:61
 #, javascript-format
 msgid "Starting %s"
 msgstr "正在启动 %s"
 
-#: mgrpxy/cmd/cmd.go:63
+#: mgrpxy/cmd/cmd.go:62
 msgid "Use of this software implies acceptance of the End User License Agreement."
 msgstr "使用此软件即表示您接受本《最终用户许可协议》。"
 
-#: mgrpxy/cmd/cmd.go:67
+#: mgrpxy/cmd/cmd.go:66
 msgid "configuration file path"
 msgstr "配置文件路径"
 
@@ -99,7 +99,7 @@ msgstr ""
 "注意：目前不支持在远程 podman 上安装！\n"
 
 #: mgrpxy/cmd/install/utils.go:30 mgrpxy/cmd/support/ptf/utils.go:30
-#: mgrpxy/shared/podman/podman.go:321
+#: mgrpxy/shared/podman/podman.go:335
 msgid "install podman before running this command"
 msgstr "在运行此命令前安装 podman"
 
@@ -107,7 +107,7 @@ msgstr "在运行此命令前安装 podman"
 msgid "failed to retrieve proxy config files"
 msgstr "无法检索代理配置文件"
 
-#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:341
+#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:355
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr "无法提取最新的系统 id，将使用提供的配置文件中的数据"
 
@@ -116,7 +116,7 @@ msgid "cannot setup network"
 msgstr "无法设置网络"
 
 #: mgrpxy/cmd/install/utils.go:91 mgrpxy/cmd/support/ptf/utils.go:60
-#: mgrpxy/shared/podman/podman.go:374
+#: mgrpxy/shared/podman/podman.go:388
 msgid "Generating systemd services"
 msgstr "正在生成 systemd 服务"
 
@@ -340,146 +340,147 @@ msgstr ""
 "\n"
 "注意：目前不支持在远程 podman 上升级！\n"
 
-#: mgrpxy/shared/podman/podman.go:204
+#: mgrpxy/shared/podman/podman.go:218
 #, javascript-format
 msgid "failed to generate systemd file '%s'"
 msgstr "无法生成 systemd 文件 '%s'"
 
-#: mgrpxy/shared/podman/podman.go:212
+#: mgrpxy/shared/podman/podman.go:226
 msgid "cannot generate systemd conf file"
 msgstr "无法生成 systemd 配置文件"
 
-#: mgrpxy/shared/podman/podman.go:218
+#: mgrpxy/shared/podman/podman.go:232
 msgid "cannot generate systemd conf user configuration file"
 msgstr "无法生成 systemd conf 用户配置文件"
 
-#: mgrpxy/shared/podman/podman.go:266
+#: mgrpxy/shared/podman/podman.go:280
 #, javascript-format
 msgid "Setting up proxy with configuration %s"
 msgstr "正在使用配置 %s 设置代理"
 
-#: mgrpxy/shared/podman/podman.go:268
+#: mgrpxy/shared/podman/podman.go:282
 #, javascript-format
 msgid "failed to extract proxy config from %s file"
 msgstr "无法从 %s 文件中提取代理配置"
 
-#: mgrpxy/shared/podman/podman.go:271
+#: mgrpxy/shared/podman/podman.go:285
 msgid "No tarball provided. Will check existing configuration files."
 msgstr "未提供 Tar 包。将检查现有配置文件。"
 
-#: mgrpxy/shared/podman/podman.go:285
+#: mgrpxy/shared/podman/podman.go:299
 #, javascript-format
 msgid "%s directory has no required permissions. Check your umask settings"
 msgstr "%s 目录没有所需的权限。请检查您的 umask 设置"
 
-#: mgrpxy/shared/podman/podman.go:287
+#: mgrpxy/shared/podman/podman.go:301
 #, javascript-format
 msgid "%s file has no required permissions. Check your umask settings"
 msgstr "%s 文件没有所需的权限。请检查您的 umask 设置"
 
-#: mgrpxy/shared/podman/podman.go:300
+#: mgrpxy/shared/podman/podman.go:314
 #, javascript-format
 msgid "missing required configuration file: %s"
 msgstr "缺少所需的配置文件 %s"
 
-#: mgrpxy/shared/podman/podman.go:353
+#: mgrpxy/shared/podman/podman.go:367
 msgid "cannot find httpd image: it will no be upgraded"
 msgstr "找不到 httpd 映像：将不升级该映像"
 
-#: mgrpxy/shared/podman/podman.go:357
+#: mgrpxy/shared/podman/podman.go:371
 msgid "cannot find salt-broker image: it will no be upgraded"
 msgstr "找不到 salt-broker 映像：将不升级该映像"
 
-#: mgrpxy/shared/podman/podman.go:361
+#: mgrpxy/shared/podman/podman.go:375
 msgid "cannot find squid image: it will no be upgraded"
 msgstr "找不到 squid 映像：将不升级该映像"
 
-#: mgrpxy/shared/podman/podman.go:365
+#: mgrpxy/shared/podman/podman.go:379
 msgid "cannot find ssh image: it will no be upgraded"
 msgstr "找不到 ssh 映像：将不升级该映像"
 
-#: mgrpxy/shared/podman/podman.go:369
+#: mgrpxy/shared/podman/podman.go:383
 msgid "cannot find tftpd image: it will no be upgraded"
 msgstr "找不到 tftpd 映像：将不升级该映像"
 
-#: mgrpxy/shared/podman/podman.go:447
+#: mgrpxy/shared/podman/podman.go:461
 msgid "Not a system id event"
 msgstr "不是系统 ID 事件"
 
-#: mgrpxy/shared/podman/podman.go:456
+#: mgrpxy/shared/podman/podman.go:470
 msgid "System id not found in returned event"
 msgstr "返回的事件中未找到系统 ID"
 
-#: mgrpxy/shared/podman/podman.go:541
-#, fuzzy, javascript-format
-#| msgid "failed to write in file %s"
+#: mgrpxy/shared/podman/podman.go:555
+#, javascript-format
 msgid "failed to read %s"
-msgstr "无法在文件 %s 中写入数据"
+msgstr "读取 %s 失败"
 
-#: mgrpxy/shared/podman/podman.go:545
-#, fuzzy, javascript-format
-#| msgid "failed to write in file %s"
+#: mgrpxy/shared/podman/podman.go:559
+#, javascript-format
 msgid "failed to unmarshal %s"
-msgstr "无法在文件 %s 中写入数据"
+msgstr "反序列化 %s 失败"
 
-#: mgrpxy/shared/podman/podman.go:553
-#, fuzzy, javascript-format
-#| msgid "failed to write in file %s"
+#: mgrpxy/shared/podman/podman.go:567
+#, javascript-format
 msgid "failed to marshal %s"
-msgstr "无法在文件 %s 中写入数据"
+msgstr "序列化 %s 失败"
 
-#: mgrpxy/shared/podman/podman.go:556
-#, fuzzy, javascript-format
-#| msgid "failed to write in file %s"
+#: mgrpxy/shared/podman/podman.go:570
+#, javascript-format
 msgid "failed to write %s"
-msgstr "无法在文件 %s 中写入数据"
+msgstr "写入 %s 失败"
 
-#: mgrpxy/shared/podman/podman.go:564
-#, fuzzy, javascript-format
-#| msgid "failed to re-create the cache directories"
+#: mgrpxy/shared/podman/podman.go:578
+#, javascript-format
 msgid "failed to create %s secret"
-msgstr "无法重新创建缓存目录"
+msgstr "创建 %s 机密失败"
 
 #: mgrpxy/shared/utils/cmd.go:20
 #, javascript-format
 msgid "argument is not an existing file: %s"
 msgstr "参数不是现有的文件：%s"
 
-#: mgrpxy/shared/utils/flags.go:51
+#: mgrpxy/shared/utils/flags.go:52
 #, javascript-format
 msgid "Invalid proxy container name: %s"
 msgstr "代理容器名称无效：%s"
 
-#: mgrpxy/shared/utils/flags.go:56
+#: mgrpxy/shared/utils/flags.go:57
 msgid "failed to compute image URL"
 msgstr "无法计算映像 URL"
 
-#: mgrpxy/shared/utils/flags.go:64
+#: mgrpxy/shared/utils/flags.go:65
 msgid "SUSE Customer Center username. It will be used to pull images from SCC registry"
 msgstr "SUSE Customer Center 用户名，将用于从 SCC 仓库拉取映像"
 
-#: mgrpxy/shared/utils/flags.go:67
+#: mgrpxy/shared/utils/flags.go:68
 msgid "SUSE Customer Center password. It will be used to pull images from SCC registry"
 msgstr "SUSE Customer Center 口令，将用于从 SCC 仓库拉取映像"
 
-#: mgrpxy/shared/utils/flags.go:69
+#: mgrpxy/shared/utils/flags.go:70
 msgid "SUSE Customer Center Flags"
 msgstr "SUSE Customer Center 标志"
 
-#: mgrpxy/shared/utils/flags.go:76
+#: mgrpxy/shared/utils/flags.go:77
 msgid "image tag"
 msgstr "映像标记"
 
-#: mgrpxy/shared/utils/flags.go:85
+#: mgrpxy/shared/utils/flags.go:86
 msgid "HTTPD tuning configuration file"
 msgstr "HTTPD 微调配置文件"
 
-#: mgrpxy/shared/utils/flags.go:86
+#: mgrpxy/shared/utils/flags.go:87
 msgid "Squid tuning configuration file"
 msgstr "Squid 微调配置文件"
 
-#: mgrpxy/shared/utils/flags.go:87
+#: mgrpxy/shared/utils/flags.go:88
 msgid "SSH server tuning configuration file"
+msgstr "SSH 服务器调优配置文件"
+
+#: mgrpxy/shared/utils/flags.go:89
+#, fuzzy
+#| msgid "SSH server tuning configuration file"
+msgid "Salt broker tuning configuration file"
 msgstr "SSH 服务器调优配置文件"
 
 #~ msgid "Install a new proxy from scratch"

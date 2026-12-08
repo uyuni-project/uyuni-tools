@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-14 11:22+0200\n"
+"POT-Creation-Date: 2026-11-30 16:26+0100\n"
 "PO-Revision-Date: 2025-11-26 11:05+0000\n"
 "Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Spanish <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/es/>\n"
@@ -55,16 +55,16 @@ msgstr ""
 msgid "Administrator tools:"
 msgstr ""
 
-#: mgrpxy/cmd/cmd.go:62
+#: mgrpxy/cmd/cmd.go:61
 #, javascript-format
 msgid "Starting %s"
 msgstr ""
 
-#: mgrpxy/cmd/cmd.go:63
+#: mgrpxy/cmd/cmd.go:62
 msgid "Use of this software implies acceptance of the End User License Agreement."
 msgstr ""
 
-#: mgrpxy/cmd/cmd.go:67
+#: mgrpxy/cmd/cmd.go:66
 msgid "configuration file path"
 msgstr ""
 
@@ -88,7 +88,7 @@ msgid ""
 msgstr ""
 
 #: mgrpxy/cmd/install/utils.go:30 mgrpxy/cmd/support/ptf/utils.go:30
-#: mgrpxy/shared/podman/podman.go:321
+#: mgrpxy/shared/podman/podman.go:335
 msgid "install podman before running this command"
 msgstr ""
 
@@ -96,7 +96,7 @@ msgstr ""
 msgid "failed to retrieve proxy config files"
 msgstr ""
 
-#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:341
+#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:355
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr ""
 
@@ -105,7 +105,7 @@ msgid "cannot setup network"
 msgstr ""
 
 #: mgrpxy/cmd/install/utils.go:91 mgrpxy/cmd/support/ptf/utils.go:60
-#: mgrpxy/shared/podman/podman.go:374
+#: mgrpxy/shared/podman/podman.go:388
 msgid "Generating systemd services"
 msgstr ""
 
@@ -305,97 +305,97 @@ msgid ""
 "NOTE: for now upgrading on a remote podman is not supported!\n"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:204
+#: mgrpxy/shared/podman/podman.go:218
 #, javascript-format
 msgid "failed to generate systemd file '%s'"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:212
+#: mgrpxy/shared/podman/podman.go:226
 msgid "cannot generate systemd conf file"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:218
+#: mgrpxy/shared/podman/podman.go:232
 msgid "cannot generate systemd conf user configuration file"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:266
+#: mgrpxy/shared/podman/podman.go:280
 #, javascript-format
 msgid "Setting up proxy with configuration %s"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:268
+#: mgrpxy/shared/podman/podman.go:282
 #, javascript-format
 msgid "failed to extract proxy config from %s file"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:271
+#: mgrpxy/shared/podman/podman.go:285
 msgid "No tarball provided. Will check existing configuration files."
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:285
+#: mgrpxy/shared/podman/podman.go:299
 #, javascript-format
 msgid "%s directory has no required permissions. Check your umask settings"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:287
+#: mgrpxy/shared/podman/podman.go:301
 #, javascript-format
 msgid "%s file has no required permissions. Check your umask settings"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:300
+#: mgrpxy/shared/podman/podman.go:314
 #, javascript-format
 msgid "missing required configuration file: %s"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:353
+#: mgrpxy/shared/podman/podman.go:367
 msgid "cannot find httpd image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:357
+#: mgrpxy/shared/podman/podman.go:371
 msgid "cannot find salt-broker image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:361
+#: mgrpxy/shared/podman/podman.go:375
 msgid "cannot find squid image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:365
+#: mgrpxy/shared/podman/podman.go:379
 msgid "cannot find ssh image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:369
+#: mgrpxy/shared/podman/podman.go:383
 msgid "cannot find tftpd image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:447
+#: mgrpxy/shared/podman/podman.go:461
 msgid "Not a system id event"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:456
+#: mgrpxy/shared/podman/podman.go:470
 msgid "System id not found in returned event"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:541
+#: mgrpxy/shared/podman/podman.go:555
 #, javascript-format
 msgid "failed to read %s"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:545
+#: mgrpxy/shared/podman/podman.go:559
 #, javascript-format
 msgid "failed to unmarshal %s"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:553
+#: mgrpxy/shared/podman/podman.go:567
 #, javascript-format
 msgid "failed to marshal %s"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:556
+#: mgrpxy/shared/podman/podman.go:570
 #, javascript-format
 msgid "failed to write %s"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:564
+#: mgrpxy/shared/podman/podman.go:578
 #, javascript-format
 msgid "failed to create %s secret"
 msgstr ""
@@ -405,39 +405,43 @@ msgstr ""
 msgid "argument is not an existing file: %s"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:51
+#: mgrpxy/shared/utils/flags.go:52
 #, javascript-format
 msgid "Invalid proxy container name: %s"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:56
+#: mgrpxy/shared/utils/flags.go:57
 msgid "failed to compute image URL"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:64
+#: mgrpxy/shared/utils/flags.go:65
 msgid "SUSE Customer Center username. It will be used to pull images from SCC registry"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:67
+#: mgrpxy/shared/utils/flags.go:68
 msgid "SUSE Customer Center password. It will be used to pull images from SCC registry"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:69
+#: mgrpxy/shared/utils/flags.go:70
 msgid "SUSE Customer Center Flags"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:76
+#: mgrpxy/shared/utils/flags.go:77
 msgid "image tag"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:85
+#: mgrpxy/shared/utils/flags.go:86
 msgid "HTTPD tuning configuration file"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:86
+#: mgrpxy/shared/utils/flags.go:87
 msgid "Squid tuning configuration file"
 msgstr ""
 
-#: mgrpxy/shared/utils/flags.go:87
+#: mgrpxy/shared/utils/flags.go:88
 msgid "SSH server tuning configuration file"
+msgstr ""
+
+#: mgrpxy/shared/utils/flags.go:89
+msgid "Salt broker tuning configuration file"
 msgstr ""

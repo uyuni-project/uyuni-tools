@@ -7,6 +7,7 @@ package db
 import (
 	"errors"
 	"strings"
+	"time"
 
 	"github.com/rs/zerolog/log"
 
@@ -27,12 +28,11 @@ func Enable(force bool) error {
 
 	// This needs to be root connect because of basebackup script
 	cnx := shared.NewConnection("podman", podman.DBContainerName, "")
-	isRunning, _ := cnx.GetPodName()
-	wasRunning := isRunning != ""
+	wasRunning := systemd.IsServiceRunning(podman.DBService)
 
 	if wasRunning {
 		if !force {
-			res, err := utils.YesNo(L("Database service needs to be restarted to reload backup configurations, continue"))
+			res, err := utils.YesNo(L("Database service needs to be restarted to reload backup configurations, continue?"))
 			if err != nil || !res {
 				log.Info().Msg(L("Backup configuration aborted"))
 				return nil
@@ -58,17 +58,19 @@ func Enable(force bool) error {
 		return err
 	}
 
-	// Check if all is well configured
-	if err := CheckStatus(); err != nil {
-		return err
-	}
-
 	// Prepare initial snapshot. For this container either must be running or we need to start container database
 	log.Info().Msg(L("Starting database…"))
+	startAttempt := time.Now()
 	if err := systemd.StartService(podman.DBService); err != nil {
 		return err
 	}
-	if err := cnx.WaitForHealthcheck(); err != nil {
+	if err := cnx.WaitForHealthcheck(startAttempt); err != nil {
+		podman.ShowServiceLogs(podman.DBService, startAttempt)
+		return err
+	}
+
+	// Check if all is well configured
+	if err := CheckStatus(); err != nil {
 		return err
 	}
 

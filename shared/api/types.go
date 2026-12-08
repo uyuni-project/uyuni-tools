@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -23,6 +23,17 @@ type APIClient struct {
 
 	// Connection details
 	Details *ConnectionDetails
+
+	// Valid API namespaces advertised by the server
+	validNamespaces map[string]struct{}
+}
+
+// Endpoint describes an API calls advertised by the server.
+type Endpoint struct {
+	Name       string   `json:"name"`
+	Parameters []string `json:"parameters"`
+	Exceptions []string `json:"exceptions"`
+	Return     string   `json:"return"`
 }
 
 // HTTPClient is a minimal HTTPClient interface primarily for unit testing.

@@ -10,7 +10,9 @@ import (
 	"os"
 	"os/exec"
 	"path"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
@@ -80,6 +82,12 @@ type SystemdDriver interface {
 
 	// EnableService enables and starts a systemd service.
 	EnableService(service string) error
+
+	// EnableServiceAtBoot enables a systemd unit without starting it.
+	EnableServiceAtBoot(service string) error
+
+	// DisableServiceAtBoot disables a systemd unit without stopping it.
+	DisableServiceAtBoot(service string) error
 
 	// GetServiceProperty returns the value of a systemd service property.
 	GetServiceProperty(service string, property string) (string, error)
@@ -173,6 +181,30 @@ func (d *systemdDriverImpl) EnableService(service string) error {
 	}
 	if err := utils.RunCmd("systemctl", "enable", "--now", service); err != nil {
 		return utils.Errorf(err, L("failed to enable %s systemd service"), service)
+	}
+	return nil
+}
+
+// EnableServiceAtBoot enables a systemd unit without starting it.
+func (d *systemdDriverImpl) EnableServiceAtBoot(service string) error {
+	if d.ServiceIsEnabled(service) {
+		log.Debug().Msgf("%s is already enabled.", service)
+		return nil
+	}
+	if err := utils.RunCmd("systemctl", "enable", service); err != nil {
+		return utils.Errorf(err, L("failed to enable %s systemd unit"), service)
+	}
+	return nil
+}
+
+// DisableServiceAtBoot disables a systemd unit without stopping it.
+func (d *systemdDriverImpl) DisableServiceAtBoot(service string) error {
+	if !d.ServiceIsEnabled(service) {
+		log.Debug().Msgf("%s is already disabled.", service)
+		return nil
+	}
+	if err := utils.RunCmd("systemctl", "disable", service); err != nil {
+		return utils.Errorf(err, L("failed to disable %s systemd unit"), service)
 	}
 	return nil
 }
@@ -382,6 +414,16 @@ func (s SystemdImpl) EnableService(service string) error {
 	return s.driver.EnableService(service)
 }
 
+// EnableServiceAtBoot enables a systemd unit without starting it.
+func (s SystemdImpl) EnableServiceAtBoot(service string) error {
+	return s.driver.EnableServiceAtBoot(service)
+}
+
+// DisableServiceAtBoot disables a systemd unit without stopping it.
+func (s SystemdImpl) DisableServiceAtBoot(service string) error {
+	return s.driver.DisableServiceAtBoot(service)
+}
+
 // StartInstantiated starts all replicas.
 func (s SystemdImpl) StartInstantiated(service string) error {
 	var errList []error
@@ -389,7 +431,7 @@ func (s SystemdImpl) StartInstantiated(service string) error {
 		err := s.StartService(fmt.Sprintf("%s@%d", service, i))
 		errList = append(errList, err)
 	}
-	return utils.JoinErrors(errList...)
+	return errors.Join(errList...)
 }
 
 // RestartInstantiated restarts all replicas.
@@ -399,7 +441,7 @@ func (s SystemdImpl) RestartInstantiated(service string) error {
 		err := s.RestartService(fmt.Sprintf("%s@%d", service, i))
 		errList = append(errList, err)
 	}
-	return utils.JoinErrors(errList...)
+	return errors.Join(errList...)
 }
 
 // StopInstantiated stops all replicas.
@@ -409,7 +451,7 @@ func (s SystemdImpl) StopInstantiated(service string) error {
 		err := s.StopService(fmt.Sprintf("%s@%d", service, i))
 		errList = append(errList, err)
 	}
-	return utils.JoinErrors(errList...)
+	return errors.Join(errList...)
 }
 
 // CurrentReplicaCount returns the current enabled replica count for a template service
@@ -453,6 +495,59 @@ func (s SystemdImpl) Show(service string, property string) (string, error) {
 		return "", utils.Errorf(err, L("failed to show %[1]s property of %[2] systemd service"), property, service)
 	}
 	return strings.TrimSpace(string(out)), nil
+}
+
+// journalLogEntries is the maximum number of journal entries shown for a failed service start.
+const journalLogEntries = 100
+
+// maxJournalLineLength is the maximum character length for a single log line before truncation.
+const maxJournalLineLength = 200
+
+// formatServiceLogs formats raw service log lines into a clean delimited block, trimming long lines.
+func formatServiceLogs(service string, rawLogs string) string {
+	trimmed := strings.TrimSpace(rawLogs)
+	if trimmed == "" {
+		return ""
+	}
+
+	lines := strings.Split(trimmed, "\n")
+	var b strings.Builder
+	header := fmt.Sprintf("-------------------- [%s] --------------------", service)
+	b.WriteString(header)
+	b.WriteString("\n")
+	for _, line := range lines {
+		line = strings.TrimRight(line, "\r ")
+		if len(line) > maxJournalLineLength {
+			line = line[:maxJournalLineLength-3] + "..."
+		}
+		b.WriteString("  ")
+		b.WriteString(line)
+		b.WriteString("\n")
+	}
+	b.WriteString(strings.Repeat("-", len(header)))
+	return b.String()
+}
+
+// ShowServiceLogs displays the journal of a systemd service since the given time.
+//
+// It is meant to be called when the service failed to start, to help with the diagnosis.
+func ShowServiceLogs(service string, since time.Time) {
+	log.Info().Msgf(L("Displaying the %[1]s service logs since %[2]s"),
+		service, since.Format("2006-01-02 15:04:05"))
+
+	out, err := runner("journalctl", "-u", service,
+		"--since", since.Format("2006-01-02 15:04:05"),
+		"--no-pager",
+		"-n", strconv.Itoa(journalLogEntries),
+	).Log(zerolog.DebugLevel).Exec()
+	if err != nil {
+		log.Warn().Err(err).Msgf(L("failed to read the %s service logs"), service)
+		return
+	}
+
+	if formatted := formatServiceLogs(service, string(out)); formatted != "" {
+		log.Info().Msg(formatted)
+	}
 }
 
 // confHeader is the header for the generated systemd configuration files.

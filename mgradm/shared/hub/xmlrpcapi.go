@@ -95,6 +95,10 @@ func Upgrade(
 		}
 	}
 
+	if !hubXmlrpcFlags.IsChanged {
+		return systemd.RestartInstantiated(podman.HubXmlrpcService)
+	}
+
 	// In some case we may loose the currently running instance. Restore the count we had before
 	return systemd.ScaleService(hubXmlrpcFlags.Replicas, podman.HubXmlrpcService)
 }
@@ -110,7 +114,7 @@ func generateHubXmlrpcSystemdService(systemd podman.Systemd, image string, serve
 		ServerHost: serverHost,
 	}
 	if err := utils.WriteTemplateToFile(
-		hubXmlrpcData, podman.GetServicePath(podman.HubXmlrpcService+"@"), 0555, true,
+		hubXmlrpcData, podman.GetServicePath(podman.HubXmlrpcService+"@"), 0444, true,
 	); err != nil {
 		return utils.Errorf(err, L("failed to generate systemd service unit file"))
 	}

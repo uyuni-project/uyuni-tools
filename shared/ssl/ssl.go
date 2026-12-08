@@ -6,6 +6,8 @@ package ssl
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/pem"
 	"errors"
 	"fmt"
 	"io"
@@ -33,7 +35,7 @@ const (
 	ServerCertKeyPath = "/etc/pki/tls/private/spacewalk.key"
 	// DBCertPath is the path to the database certificate in the database container.
 	DBCertPath = "/etc/pki/tls/certs/spacewalk.crt"
-	// DBCertKeyPaht is the path to the database certificate in the database container.
+	// DBCertKeyPath is the path to the database certificate in the database container.
 	DBCertKeyPath = "/etc/pki/tls/private/pg-spacewalk.key"
 )
 
@@ -97,6 +99,7 @@ type certificate struct {
 	subjectKeyID string
 	authKeyID    string
 	isCa         bool
+	isCritical   bool
 	isRoot       bool
 }
 
@@ -193,6 +196,8 @@ func extractCertificateData(content []byte) (certificate, error) {
 				cert.authKeyID = strings.ToUpper(strings.TrimSpace(strings.SplitN(line, ":", 2)[1]))
 			} else if nextVal == "basicConstraints" && strings.Contains(line, "CA:TRUE") {
 				cert.isCa = true
+			} else if nextVal == "basicConstraints" && strings.Contains(line, "critical") {
+				cert.isCritical = true
 			} else {
 				// Unhandled extension value
 				continue
@@ -204,6 +209,11 @@ func extractCertificateData(content []byte) (certificate, error) {
 			// second issue_hash without key to identify this value
 			cert.issuerHash = strings.TrimSpace(line)
 		}
+	}
+
+	// This configuration might not work anymore in the future.
+	if cert.isCa && !cert.isCritical {
+		log.Warn().Msgf(L("Basic constraints for CA should be marked as `%s`, could cause issues otherwise!"), "critical")
 	}
 
 	if cert.subject == cert.issuer {
@@ -373,4 +383,33 @@ func VerifyHostname(caPath string, certPath string, hostname string) error {
 		return utils.Errorf(err, L("failed to validate hostname %s"), hostname)
 	}
 	return nil
+}
+
+// SHA256Fingerprints returns the SHA-256 fingerprints of every certificate contained in the PEM
+// bundle, in the order they appear.
+func SHA256Fingerprints(bundle []byte) ([]string, error) {
+	var fingerprints []string
+	rest := bundle
+	for {
+		var block *pem.Block
+		block, rest = pem.Decode(rest)
+		if block == nil {
+			break
+		}
+		if block.Type != "CERTIFICATE" {
+			continue
+		}
+		fingerprints = append(fingerprints, sha256Fingerprint(block.Bytes))
+	}
+	return fingerprints, nil
+}
+
+// sha256Fingerprint returns the SHA-256 fingerprint of a DER-encoded certificate.
+func sha256Fingerprint(der []byte) string {
+	sum := sha256.Sum256(der)
+	parts := make([]string, len(sum))
+	for i, b := range sum {
+		parts[i] = fmt.Sprintf("%02X", b)
+	}
+	return strings.Join(parts, ":")
 }

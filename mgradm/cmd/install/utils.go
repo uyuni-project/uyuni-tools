@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 SUSE LLC
+// SPDX-FileCopyrightText: 2026 Jay Prakash katara <katarajayprakash@icloud.com>
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -33,15 +34,25 @@ func installForPodman(
 	cmd *cobra.Command,
 	args []string,
 ) error {
+	if _, err := exec.LookPath("podman"); err != nil {
+		return errors.New(L("install podman before running this command"))
+	}
+
 	hostData, err := shared_podman.InspectHost()
 	if err != nil {
 		return err
 	}
 
-	flags.Installation.CheckParameters(cmd, "podman")
-	if _, err := exec.LookPath("podman"); err != nil {
-		return errors.New(L("install podman before running this command"))
+	if err := shared_podman.CheckPrerequisites(
+		minServerMemoryGB,
+		minServerStorageGB,
+		utils.GetServerPorts(false),
+		shared_podman.UyuniNetwork,
+	); err != nil {
+		return err
 	}
+
+	flags.Installation.CheckParameters(cmd, "podman")
 
 	authFile, cleaner, err := shared_podman.PodmanLogin(hostData, flags.Image.Registry, flags.Installation.SCC)
 	if err != nil {
@@ -75,7 +86,9 @@ func installForPodman(
 	}
 
 	// Create all the database credentials secrets and setup the DB
-	if err := setupDatabase(flags.Installation.DB, flags.Installation.ReportDB, preparedPgsqlImage); err != nil {
+	if err := setupDatabase(
+		flags.Installation.DB, flags.Installation.ReportDB, preparedPgsqlImage, flags.Installation.TZ,
+	); err != nil {
 		return err
 	}
 
@@ -90,23 +103,24 @@ func installForPodman(
 		return utils.Error(err, L("failed to generate server service"))
 	}
 
+	log.Info().Msg(L("Waiting for server to start. This include service setup operations and can take a very long time."))
+	log.Info().Msg(L("Use `journalctl -f -u uyuni-server` for tracking progress"))
+
 	cnx := shared.NewConnection("podman", shared_podman.ServerContainerName, "")
 	if err := podman.WaitForSystemStart(systemd, cnx); err != nil {
-		return utils.Error(err, L("cannot wait for system start"))
+		return err
 	}
 	if err := cnx.CopyCaCertificate(fqdn); err != nil {
 		return utils.Error(err, L("failed to add SSL CA certificate to host trusted certificates"))
 	}
 
 	if path, err := exec.LookPath("uyuni-payg-extract-data"); err == nil {
-		// the binary is installed
-		err = utils.RunCmdStdMapping(zerolog.DebugLevel, path)
-		if err != nil {
+		if err := utils.RunCmdStdMapping(zerolog.DebugLevel, path); err != nil {
 			return utils.Error(err, L("failed to extract payg data"))
 		}
 	}
 
-	return utils.JoinErrors(
+	return errors.Join(
 		shared_podman.EnablePodmanSocket(),
 		coco.SetupCocoContainer(systemd, authFile, flags.Coco, flags.Image, flags.Installation.DB),
 		hub.SetupHubXmlrpc(systemd, authFile, flags.Image, flags.HubXmlrpc),
@@ -115,7 +129,12 @@ func installForPodman(
 	)
 }
 
-func setupDatabase(dbFlags types.DBFlags, reportdbFlags types.DBFlags, preparedImage string) error {
+const (
+	minServerMemoryGB  = 16
+	minServerStorageGB = 100
+)
+
+func setupDatabase(dbFlags types.DBFlags, reportdbFlags types.DBFlags, preparedImage string, tz string) error {
 	if err := shared_podman.CreateCredentialsSecrets(
 		shared_podman.DBUserSecret, dbFlags.User,
 		shared_podman.DBPassSecret, dbFlags.Password,
@@ -146,7 +165,7 @@ func setupDatabase(dbFlags types.DBFlags, reportdbFlags types.DBFlags, preparedI
 		return err
 	}
 	// Run the DB container setup if the user doesn't set a custom host name for it.
-	if err := pgsql.SetupPgsql(systemd, preparedImage); err != nil {
+	if err := pgsql.SetupPgsql(systemd, preparedImage, tz); err != nil {
 		return err
 	}
 	if dbFlags.Walbackup {

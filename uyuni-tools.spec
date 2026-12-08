@@ -26,7 +26,7 @@
 %global namespace       registry.opensuse.org/uyuni
 
 %if "%{productprettyname}" == "Uyuni"
-%if 0%{?suse_version} >= 1600 || 0%{?sle_version} >= 150400 || 0%{?rhel} >= 8 || 0%{?fedora} >= 37 || 0%{?debian} >= 12 || 0%{?ubuntu} >= 2004
+%if 0%{?suse_version} >= 1600 || 0%{?sle_version} >= 150400 || 0%{?rhel} >= 8 || 0%{?fedora} >= 37 || 0%{?debian} >= 13 || 0%{?ubuntu} >= 2004
 %define adm_build    1
 %else
 %define adm_build    0
@@ -52,7 +52,7 @@
 # debian || ubuntu
 
 Name:           %{project}
-Version:        5.2.6
+Version:        5.3.4
 Release:        0
 Summary:        Tools for managing %{productprettyname} container
 License:        Apache-2.0
@@ -83,17 +83,23 @@ BuildRequires:  golang(API) >= 1.25
 
 %if 0%{?ubuntu}
 %define go_version      1.22
-BuildRequires:  golang-%{go_version}
+# On Ubuntu 22.04, the metapackage golang is too old (1.18) and
+# we must use the versioned package name specifically for this OS version.
+%if 0%{?ubuntu} == 2204
+BuildRequires:  golang-%{go_version}-go
+%else
+BuildRequires:  golang >= %{go_version}
+%endif
 %endif
 # ubuntu
 
 %if 0%{?debian}
-BuildRequires:  golang >= 1.19
+BuildRequires:  golang >= 1.24
 %endif
 # debian
 
 %if 0%{?fedora} || 0%{?rhel}
-BuildRequires:  golang >= 1.21
+BuildRequires:  golang >= 1.22
 %endif
 # fedora || rhel
 
@@ -107,6 +113,7 @@ Summary:        Command line tool to install and update %{productprettyname}
 Requires:       (aardvark-dns if podman)
 Requires:       (netavark if podman)
 %endif
+Requires:       openssl
 # suse_version
 %if "%{_vendor}" != "debbuild"
 Requires:       (podman >= 4.5.0 if podman)
@@ -324,13 +331,36 @@ go_tags=""
 
 go_path=""
 %if 0%{?ubuntu}
-  go_path=/usr/lib/go-%{go_version}/bin/
+  # Pinpoint the highest binary
+  go_path=$(find /usr/lib/go-*/bin/go 2>/dev/null | sort | tail -n 1)
+  [ -z "$go_path" ] && go_path="/usr/bin/go"
+
+  if [ -x "$go_path" ]; then
+    # Query GOVERSION
+    v_str=$("$go_path" env GOVERSION 2>/dev/null)
+    # Strip the leading 'go' prefix
+    v_str="${v_str#go}"
+    # Parse required and found versions
+    echo "%{go_version}" | { IFS="." read -r req_major req_minor req_patch;
+    echo "$v_str"        | { IFS="." read -r max_major max_minor max_patch;
+      # Fallbacks to guarantee whole integers if trailing elements are empty
+      [ -z "$max_patch" ] && max_patch=0
+      [ -z "$max_minor" ] && max_minor=0
+      if [ "$max_major" -lt "$req_major" ] || { [ "$max_major" -eq "$req_major" ] && [ "$max_minor" -lt "$req_minor" ]; }; then
+        echo "ERROR: Found Go version ${v_str} at ${go_path}, but version >= %{go_version} is required."
+        exit 1
+      fi
+    }; }
+    # Format the path variable suffix for the rest of the spec compilation steps
+    go_path="${go_path%go}"
+  else
+    echo "ERROR: No Go compiler found at ${go_path} or /usr/bin/go"
+    exit 1
+  fi
 %else
   %if "%{?_go_bin}" != ""
     go_path='%{_go_bin}/'
   %endif
-# "_go_bin" != ""
-
 %endif
 # ubuntu
 

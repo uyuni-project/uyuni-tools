@@ -5,6 +5,7 @@
 package podman
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -13,6 +14,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
@@ -32,6 +34,77 @@ import (
 )
 
 var systemd podman.Systemd = podman.NewSystemd()
+
+// GetContainerTimezone returns the timezone of the running server container,
+// falling back to the systemd configuration and finally the host timezone when it cannot be determined.
+func GetContainerTimezone() string {
+	// If the container is running, read the TZ environment variable from it.
+	cnx := shared.NewConnection("podman", podman.ServerContainerName, "")
+	if out, err := cnx.Exec("sh", "-c", "echo \"$TZ\""); err == nil {
+		if tz := strings.TrimSpace(string(out)); tz != "" {
+			return tz
+		}
+	}
+
+	// Otherwise read it from the server.env environment file referenced by the systemd service.
+	log.Debug().Msg("Failed to get the timezone from the container, looking for it in the server environment file")
+	if tz := timezoneFromEnvironmentFile(); tz != "" {
+		return tz
+	}
+
+	log.Debug().Msg("Failed to get the timezone from the configuration, getting the host one")
+	return utils.GetLocalTimezone()
+}
+
+// timezoneFromEnvironmentFile returns the value of the TZ variable set in the server.env environment
+// file, or an empty string when it cannot be found.
+func timezoneFromEnvironmentFile() string {
+	return podman.EnvVarFromEnvironmentFile(podman.GetServerEnvironmentFile(), "TZ")
+}
+
+// ApplyNewCertificates restarts the server and database containers so that they pick up the new
+// SSL certificates from the podman secrets, then re-adds the CA to the host trusted certificates.
+func ApplyNewCertificates(fqdn string) error {
+	log.Info().Msg(L("Restarting the services to apply the new certificates"))
+	if systemd.HasService(podman.DBService) {
+		if err := systemd.RestartService(podman.DBService); err != nil {
+			return err
+		}
+	}
+	startAttempt := time.Now()
+	if err := systemd.RestartService(podman.ServerService); err != nil {
+		return err
+	}
+
+	cnx := shared.NewConnection("podman", podman.ServerContainerName, "")
+	if err := cnx.WaitForContainer(startAttempt); err != nil {
+		podman.ShowServiceLogs(podman.ServerService, startAttempt)
+		return utils.Error(err, L("server container failed to start"))
+	}
+	if err := updateServerCATrust(cnx); err != nil {
+		return err
+	}
+	if err := cnx.CopyCaCertificate(fqdn); err != nil {
+		return utils.Error(err, L("failed to add SSL CA certificate to host trusted certificates"))
+	}
+	return nil
+}
+
+// updateServerCATrust refreshes the CA trust store inside the server container and propagates the
+// changed CA bundle to the database.
+func updateServerCATrust(cnx *shared.Connection) error {
+	commands := [][]string{
+		{"/usr/sbin/update-ca-certificates"},
+		{"/usr/bin/rhn-ssl-dbstore", "--ca-cert", ssl.CAContainerPath},
+	}
+	for _, command := range commands {
+		log.Info().Msgf(L("Running %s in the server container"), command[0])
+		if _, err := cnx.Exec(command[0], command[1:]...); err != nil {
+			return utils.Errorf(err, L("failed to run %s in the server container"), command[0])
+		}
+	}
+	return nil
+}
 
 // getExposedPorts returns the port exposed.
 func getExposedPorts(debug bool) []types.PortMap {
@@ -67,20 +140,60 @@ func GenerateServerEnvironmentFile(flags adm_utils.InstallationFlags, fqdn strin
 	return nil
 }
 
-// Generate new server environmentfile with only things useful for upgrade scenario.
-// Currently only debug. Needs changes on uyuni container side too.
-func GenerateUpgradeServerEnvironmentFile(debug bool) error {
-	confDir := podman.GetServiceConfFolder(podman.ServerService)
-	envfile := filepath.Join(confDir, podman.ServerEnvironmentFile)
-	data := templates.PodmanServiceEnvironmentTemplateData{
-		Debug: debug,
+// serverEnvironmentFromFile reads the values to preserve from the server environment file.
+func serverEnvironmentFromFile(envfile string) templates.PodmanServiceEnvironmentTemplateData {
+	db := podman.DBFlagsFromEnvironmentFile(envfile)
+	return templates.PodmanServiceEnvironmentTemplateData{
+		TZ:        podman.EnvVarFromEnvironmentFile(envfile, "TZ"),
+		HasMirror: podman.EnvVarFromEnvironmentFile(envfile, "MIRROR_PATH") != "",
+		Fqdn:      podman.EnvVarFromEnvironmentFile(envfile, "UYUNI_HOSTNAME"),
+		Debug:     podman.EnvVarFromEnvironmentFile(envfile, "DEBUG_JAVA") == "true",
+		DB:        &db,
 	}
+}
 
+// serverEnvironmentFromInstallation returns the server environment of the current installation:
+// the values of the environment file, completed with the inspected ones for those missing.
+func serverEnvironmentFromInstallation(
+	envfile string, inspectedValues *utils.InspectData,
+) templates.PodmanServiceEnvironmentTemplateData {
+	data := serverEnvironmentFromFile(envfile)
+	if data.TZ == "" {
+		data.TZ = GetContainerTimezone()
+	}
+	if data.Fqdn == "" {
+		data.Fqdn = inspectedValues.Fqdn
+	}
+	if data.DB.Name == "" {
+		data.DB.Name = inspectedValues.DBName
+	}
+	if data.DB.Host == "" {
+		data.DB.Host = getDBHost(inspectedValues)
+	}
+	if data.DB.Port == 0 {
+		data.DB.Port = inspectedValues.DBPort
+	}
+	return data
+}
+
+func writeServerEnvironmentFile(envfile string, data templates.PodmanServiceEnvironmentTemplateData) error {
+	if data.DB != nil && data.DB.Name == "" {
+		data.DB = nil
+	}
+	if err := os.MkdirAll(filepath.Dir(envfile), 0755); err != nil {
+		return utils.Errorf(err, L("failed to create %s folder"), filepath.Dir(envfile))
+	}
 	if err := utils.WriteTemplateToFile(data, envfile, 0400, true); err != nil {
 		return utils.Errorf(err, L("failed to generate server environment file"))
 	}
-
 	return nil
+}
+
+// Generate new server environmentfile with only things useful for upgrade scenario.
+// Currently only debug, the timezone, the hostname, the mirror path and the database settings.
+func GenerateUpgradeServerEnvironmentFile() error {
+	envfile := podman.GetServerEnvironmentFile()
+	return writeServerEnvironmentFile(envfile, serverEnvironmentFromFile(envfile))
 }
 
 // GenerateServerSystemdService creates the server systemd service file.
@@ -99,30 +212,39 @@ func GenerateServerSystemdService(mirrorPath string, debug bool) error {
 	}
 
 	data := templates.PodmanServiceTemplateData{
-		Volumes:            volumes,
-		NamePrefix:         "uyuni",
-		Args:               strings.Join(args, " "),
-		Ports:              ports,
-		Network:            podman.UyuniNetwork,
-		CaSecret:           podman.CASecret,
-		CaPath:             ssl.CAContainerPath,
-		CertSecret:         podman.SSLCertSecret,
-		CertPath:           ssl.ServerCertPath,
-		KeySecret:          podman.SSLKeySecret,
-		KeyPath:            ssl.ServerCertKeyPath,
-		DBCaSecret:         podman.DBCASecret,
-		DBCaPath:           ssl.DBCAContainerPath,
-		AdminUserSecret:    podman.AdminUserSecret,
-		AdminPassSecret:    podman.AdminPassSecret,
-		DBUserSecret:       podman.DBUserSecret,
-		DBPassSecret:       podman.DBPassSecret,
-		ReportDBUserSecret: podman.ReportDBUserSecret,
-		ReportDBPassSecret: podman.ReportDBPassSecret,
-		ServerEnvFile:      podman.GetServiceConfPath("uyuni-server", podman.ServerEnvironmentFile),
+		Volumes:       volumes,
+		NamePrefix:    "uyuni",
+		Args:          strings.Join(args, " "),
+		Ports:         ports,
+		Network:       podman.UyuniNetwork,
+		CaSecret:      podman.CASecret,
+		CaPath:        ssl.CAContainerPath,
+		CertSecret:    podman.SSLCertSecret,
+		CertPath:      ssl.ServerCertPath,
+		KeySecret:     podman.SSLKeySecret,
+		KeyPath:       ssl.ServerCertKeyPath,
+		DBCaSecret:    podman.DBCASecret,
+		DBCaPath:      ssl.DBCAContainerPath,
+		ServerEnvFile: podman.GetServiceConfPath("uyuni-server", podman.ServerEnvironmentFile),
 	}
 	if podman.HasSecret(podman.SCCUserSecret) {
 		data.SCCUserSecret = podman.SCCUserSecret
 		data.SCCPassSecret = podman.SCCPassSecret
+	}
+
+	if podman.HasSecret(podman.AdminUserSecret) {
+		data.AdminUserSecret = podman.AdminUserSecret
+		data.AdminPassSecret = podman.AdminPassSecret
+	}
+
+	if podman.HasSecret(podman.DBUserSecret) {
+		data.DBUserSecret = podman.DBUserSecret
+		data.DBPassSecret = podman.DBPassSecret
+	}
+
+	if podman.HasSecret(podman.ReportDBUserSecret) {
+		data.ReportDBUserSecret = podman.ReportDBUserSecret
+		data.ReportDBPassSecret = podman.ReportDBPassSecret
 	}
 
 	if err := utils.WriteTemplateToFile(data, podman.GetServicePath("uyuni-server"), 0444, true); err != nil {
@@ -145,6 +267,21 @@ func GenerateSystemdService(
 		return utils.Errorf(err, L("cannot setup network"))
 	}
 
+	// Add the SCC and admin credentials as secrets
+	if err := podman.CreateCredentialsSecrets(
+		podman.AdminUserSecret, flags.Admin.Login, podman.AdminPassSecret, flags.Admin.Password,
+	); err != nil {
+		return err
+	}
+
+	if flags.SCC.User != "" {
+		if err := podman.CreateCredentialsSecrets(
+			podman.SCCUserSecret, flags.SCC.User, podman.SCCPassSecret, flags.SCC.Password,
+		); err != nil {
+			return err
+		}
+	}
+
 	log.Info().Msg(L("Enabling system service"))
 	if err := GenerateServerSystemdService(mirrorPath, flags.Debug.Java); err != nil {
 		return err
@@ -154,21 +291,6 @@ func GenerateSystemdService(
 		"Environment=UYUNI_IMAGE="+image, true,
 	); err != nil {
 		return utils.Errorf(err, L("cannot generate systemd conf file"))
-	}
-
-	// Add the SCC and admin credentials as secrets
-	if err := podman.CreateCredentialsSecretsIfMissing(
-		podman.AdminUserSecret, flags.Admin.Login, podman.AdminPassSecret, flags.Admin.Password,
-	); err != nil {
-		return err
-	}
-
-	if flags.SCC.User != "" {
-		if err := podman.CreateCredentialsSecretsIfMissing(
-			podman.SCCUserSecret, flags.SCC.User, podman.SCCPassSecret, flags.SCC.Password,
-		); err != nil {
-			return err
-		}
 	}
 
 	config := fmt.Sprintf("Environment=\"PODMAN_EXTRA_ARGS=%s\"", strings.Join(podmanArgs, " "))
@@ -316,9 +438,6 @@ func RunPgsqlVersionUpgrade(
 func Upgrade(
 	systemd podman.Systemd,
 	authFile string,
-	db types.DBFlags,
-	reportdb types.DBFlags,
-	ssl adm_utils.InstallSSLFlags,
 	image types.ImageFlags,
 	upgradeImage types.ImageFlags,
 	cocoFlags adm_utils.CocoFlags,
@@ -326,8 +445,6 @@ func Upgrade(
 	salineFlags adm_utils.SalineFlags,
 	pgsqlFlags types.PgsqlFlags,
 	tftpdFlags adm_utils.TFTPDFlags,
-	tz string,
-	debug bool,
 ) error {
 	// Calling cloudguestregistryauth only makes sense if using the cloud provider registry.
 	// This check assumes users won't use custom registries that are not the cloud provider one on a cloud image.
@@ -343,11 +460,6 @@ func Upgrade(
 		return utils.Errorf(err, L("cannot setup network"))
 	}
 
-	fqdn, err := utils.GetFqdn([]string{})
-	if err != nil {
-		return err
-	}
-
 	preparedServerImage, preparedPgsqlImage, err := podman.PrepareImages(authFile, image, pgsqlFlags)
 	if err != nil {
 		return utils.Errorf(err, L("cannot prepare images"))
@@ -355,6 +467,20 @@ func Upgrade(
 
 	inspectedValues, err := prepareHost(preparedServerImage, preparedPgsqlImage)
 	if err != nil {
+		return err
+	}
+
+	fqdn, err := getUpgradeFQDN(inspectedValues)
+	if err != nil {
+		return err
+	}
+
+	if err := createDBSecrets(inspectedValues); err != nil {
+		return err
+	}
+	envfile := podman.GetServerEnvironmentFile()
+	env := serverEnvironmentFromInstallation(envfile, inspectedValues)
+	if err := writeServerEnvironmentFile(envfile, env); err != nil {
 		return err
 	}
 
@@ -438,26 +564,21 @@ func Upgrade(
 		inspectedValues.ReportDBHost == "localhost" {
 		log.Info().Msgf(L("Configuring split PostgreSQL container"))
 
-		if err := PrepareSSLCertificates(preparedServerImage, &ssl, tz, fqdn); err != nil {
+		if err := PrepareSSLCertificates(preparedServerImage, &adm_utils.InstallSSLFlags{}, env.TZ, fqdn); err != nil {
 			return err
 		}
 	}
 
 	if err := configureDBContainer(
-		preparedServerImage, preparedPgsqlImage, systemd, db, reportdb); err != nil {
+		preparedServerImage, preparedPgsqlImage, systemd, *env.DB, env.TZ); err != nil {
 		return utils.Errorf(err, L("cannot configure db container"))
 	}
 
-	if err := pgsql.Upgrade(preparedPgsqlImage, systemd); err != nil {
+	if err := pgsql.Upgrade(preparedPgsqlImage, systemd, env.TZ); err != nil {
 		return err
 	}
 
 	if err := podman.CleanSystemdConfFile(podman.ServerService); err != nil {
-		return err
-	}
-
-	// Regenerate environment file. 00-mgrSetup will be skipped, but debug and other values can be changed
-	if err := GenerateUpgradeServerEnvironmentFile(debug); err != nil {
 		return err
 	}
 
@@ -479,31 +600,37 @@ func Upgrade(
 		return err
 	}
 
-	log.Info().Msg(L("Waiting for the server to start…"))
+	log.Info().Msg(L("Waiting for server to start. This include service setup operations and can take a very long time."))
+	log.Info().Msg(L("Use `journalctl -f -u uyuni-server` for tracking progress"))
 	cnx := shared.NewConnection("podman", podman.ServerContainerName, "")
+	startAttempt := time.Now()
 	if err := systemd.StartService(podman.ServerService); err != nil {
 		return utils.Error(err, L("cannot start service"))
 	}
 
-	if err := cnx.WaitForHealthcheck(); err != nil {
-		log.Warn().Err(err)
+	if err := cnx.WaitForHealthcheck(startAttempt); err != nil {
+		podman.ShowServiceLogs(podman.ServerService, startAttempt)
+		return utils.Error(err, L("server container failed to start"))
 	}
 
-	inspectedDB := types.DBFlags{
-		Name:     inspectedValues.DBName,
-		Port:     inspectedValues.DBPort,
-		User:     inspectedValues.DBUser,
-		Password: inspectedValues.DBPassword,
-		Host:     db.Host,
-	}
-
-	return utils.JoinErrors(
-		coco.Upgrade(systemd, authFile, cocoFlags, image, inspectedDB),
+	return errors.Join(
+		coco.Upgrade(systemd, authFile, cocoFlags, image),
 		hub.Upgrade(systemd, authFile, image, hubXmlrpcFlags),
-		saline.Upgrade(systemd, authFile, image, salineFlags, utils.GetLocalTimezone()),
+		saline.Upgrade(systemd, authFile, image, salineFlags, env.TZ),
 		tftp.Upgrade(systemd, authFile, image, tftpdFlags, fqdn, hasTFTP),
 		systemd.ReloadDaemon(false),
 	)
+}
+
+var isValidFQDN = utils.IsValidFQDN
+
+// getUpgradeFQDN returns the FQDN read from the existing installation (rhn.conf) after checking it is valid.
+func getUpgradeFQDN(inspectedValues *utils.InspectData) (string, error) {
+	fqdn := inspectedValues.Fqdn
+	if err := isValidFQDN(fqdn); err != nil {
+		return "", err
+	}
+	return fqdn, nil
 }
 
 func serverExposesTFTP(systemd podman.Systemd) bool {
@@ -520,14 +647,19 @@ func WaitForSystemStart(
 	cnx *shared.Connection,
 ) error {
 	log.Info().Msg(L("Waiting for the server to start…"))
-	if err := systemd.EnableService(podman.ServerService); err != nil {
+	startAttempt := time.Now()
+	if err := systemd.EnableServiceAtBoot(podman.ServerService); err != nil {
 		return utils.Error(err, L("cannot enable service"))
 	}
 	if err := systemd.StartService(podman.ServerService); err != nil {
 		return utils.Error(err, L("cannot start service"))
 	}
 
-	return cnx.WaitForHealthcheck()
+	if err := cnx.WaitForHealthcheck(startAttempt); err != nil {
+		podman.ShowServiceLogs(podman.ServerService, startAttempt)
+		return utils.Error(err, L("server container failed to start"))
+	}
+	return nil
 }
 
 var runCmdOutput = utils.RunCmdOutput
@@ -573,22 +705,6 @@ func RunSplitContainerSettings(serverImage string, dbHost string, reportDBHost s
 	}
 	return podman.RunContainer("uyuni-db-migrate", serverImage, utils.DatabaseMigrationVolumeMounts, podmanArgs,
 		[]string{"bash", "-e", "-c", scriptBuilder.String()})
-}
-
-// RunConfigPgsl setup postgres container.
-func RunConfigPgsl(pgsqlImage string) error {
-	podmanArgs := []string{
-		"--security-opt", "label=disable",
-		"--secret", fmt.Sprintf("%s,type=mount,target=%s", podman.DBCASecret, ssl.DBCAContainerPath),
-		"--secret", fmt.Sprintf("%s,type=mount,uid=999,mode=0400,target=%s", podman.DBSSLKeySecret, ssl.DBCertKeyPath),
-		"--secret", fmt.Sprintf("%s,type=mount,target=%s", podman.DBSSLCertSecret, ssl.DBCertPath),
-		"--entrypoint", "/docker-entrypoint-initdb.d/uyuni-postgres-config.sh",
-	}
-	if err := podman.RunContainer("uyuni-db-config", pgsqlImage, utils.PgsqlRequiredVolumeMounts,
-		podmanArgs, []string{}); err != nil {
-		return err
-	}
-	return systemd.RestartService(podman.DBService)
 }
 
 // CallCloudGuestRegistryAuth calls cloudguestregistryauth if it is available.
@@ -669,38 +785,45 @@ func prepareHost(
 	return inspectedValues, adm_utils.SanityCheck(inspectedValues)
 }
 
+// createDBSecrets creates the database secrets from the inspected values when missing.
+func createDBSecrets(inspectedValues *utils.InspectData) error {
+	if err := podman.CreateCredentialsSecretsIfMissing(
+		podman.DBUserSecret, inspectedValues.DBUser,
+		podman.DBPassSecret, inspectedValues.DBPassword,
+	); err != nil {
+		return err
+	}
+	return podman.CreateCredentialsSecretsIfMissing(
+		podman.ReportDBUserSecret, inspectedValues.ReportDBUser,
+		podman.ReportDBPassSecret, inspectedValues.ReportDBPassword,
+	)
+}
+
+// getDBHost returns the database host, db for a native installation running it on localhost.
+func getDBHost(inspectedValues *utils.InspectData) string {
+	if host := inspectedValues.DBHost; host != "" && host != "localhost" {
+		return host
+	}
+	return "db"
+}
+
 func configureDBContainer(
 	serverImage string,
 	pgsqlImage string,
 	systemd podman.Systemd,
 	db types.DBFlags,
-	reportdb types.DBFlags,
+	tz string,
 ) error {
 	if err := RunSplitContainerSettings(serverImage, "db", "reportdb"); err != nil {
 		return utils.Errorf(err, L("PostgreSQL migration failure"))
-	}
-
-	// Create all the database credentials secrets
-	if err := podman.CreateCredentialsSecretsIfMissing(
-		podman.DBUserSecret, db.User,
-		podman.DBPassSecret, db.Password,
-	); err != nil {
-		return err
-	}
-
-	if err := podman.CreateCredentialsSecretsIfMissing(
-		podman.ReportDBUserSecret, reportdb.User,
-		podman.ReportDBPassSecret, reportdb.Password,
-	); err != nil {
-		return err
 	}
 
 	if db.IsLocal() {
 		if !podman.HasSecret(podman.DBAdminUserSecret) && !podman.HasSecret(podman.DBAdminPassSecret) {
 			// The admin password is not needed for external databases
 			if err := podman.CreateCredentialsSecrets(
-				podman.DBAdminUserSecret, db.Admin.User,
-				podman.DBAdminPassSecret, db.Admin.Password,
+				podman.DBAdminUserSecret, podman.DBRuntimeUser,
+				podman.DBAdminPassSecret, utils.GetRandomBase64(30),
 			); err != nil {
 				return err
 			}
@@ -710,7 +833,7 @@ func configureDBContainer(
 		}
 
 		// Run the DB container setup if the user doesn't set a custom host name for it.
-		if err := pgsql.SetupPgsql(systemd, pgsqlImage); err != nil {
+		if err := pgsql.SetupPgsql(systemd, pgsqlImage, tz); err != nil {
 			return err
 		}
 	} else {
@@ -719,5 +842,5 @@ func configureDBContainer(
 			db.Host,
 		)
 	}
-	return RunConfigPgsl(pgsqlImage)
+	return nil
 }

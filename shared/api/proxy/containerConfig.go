@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -28,7 +28,7 @@ func ContainerConfigGenerate(client *api.APIClient, request ProxyConfigGenerateR
 // common method to execute the request.
 func executeRequest(client *api.APIClient, data map[string]interface{}) (*[]int8, error) {
 	log.Trace().Msgf("Creating proxy configuration file with data: %v...", data)
-	res, err := api.Post[[]int8](client, containerConfigEndpoint, data)
+	res, err := api.PostChecked[[]int8](client, containerConfigEndpoint, data)
 	if err != nil {
 		return nil, utils.Errorf(err, L("failed to create proxy configuration file"))
 	}
