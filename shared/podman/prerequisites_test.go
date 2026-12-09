@@ -61,15 +61,3 @@ func TestCheckPodmanRunningContainers(t *testing.T) {
 		})
 	}
 }
-
-func TestIsCheckSkipped(t *testing.T) {
-	for _, value := range []string{"1", "true", "TRUE"} {
-		t.Setenv(skipPrerequisitesEnv, value)
-		testutils.AssertTrue(t, "IsCheckSkipped() for "+value, IsCheckSkipped())
-	}
-
-	for _, value := range []string{"", "0", "false", "yes"} {
-		t.Setenv(skipPrerequisitesEnv, value)
-		testutils.AssertEquals(t, "IsCheckSkipped() for "+value, false, IsCheckSkipped())
-	}
-}

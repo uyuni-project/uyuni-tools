@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 // SPDX-FileCopyrightText: 2026 Jay Prakash katara <katarajayprakash@icloud.com>
 //
 // SPDX-License-Identifier: Apache-2.0
@@ -6,7 +7,6 @@ package podman
 
 import (
 	"errors"
-	"os"
 	"strings"
 
 	"github.com/rs/zerolog"
@@ -15,30 +15,18 @@ import (
 	"github.com/uyuni-project/uyuni-tools/shared/utils"
 )
 
-const skipPrerequisitesEnv = "UYUNI_SKIP_PREREQUISITES"
-
-// IsCheckSkipped returns whether prerequisite checks have been explicitly disabled.
-func IsCheckSkipped() bool {
-	value := os.Getenv(skipPrerequisitesEnv)
-	return value == "1" || strings.EqualFold(value, "true")
-}
-
 // CheckPrerequisites runs all pre-installation sanity checks.
 func CheckPrerequisites(minMemoryGB, minStorageGB uint64, ports []types.PortMap, network string) error {
-	if IsCheckSkipped() {
-		return nil
-	}
-
 	storageRoot, err := GetPodmanVolumeBasePath()
 	if err != nil {
 		return err
 	}
 
-	errs := errors.Join(
-		utils.CheckMemory(minMemoryGB),
-		utils.CheckStorage(storageRoot, minStorageGB),
-		CheckPodmanRunningContainers(network),
-	)
+	// Memory and storage checks only spit out errors in the log but don't fail
+	// as this is quite error prone.
+	utils.CheckMemory(minMemoryGB)
+	utils.CheckStorage(storageRoot, minStorageGB)
+	errs := CheckPodmanRunningContainers(network)
 	for _, portMap := range ports {
 		errs = errors.Join(errs, utils.CheckPort(portMap))
 	}
