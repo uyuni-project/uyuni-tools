@@ -156,10 +156,10 @@ Configuration:
   The name of a flag is the part after the '--' of the command line parameter.
   Every '_' character in the flag name means a nested property.
 
-  For instance the '--tz CEST' and '--ssl-password secret' will be mapped to
-  this YAML configuration:
+  For instance the '--tz Europe/Berlin' and '--ssl-password secret' will be
+  mapped to this YAML configuration:
 
-    tz: CEST
+    tz: Europe/Berlin
     ssl:
       password: secret
 
@@ -178,7 +178,7 @@ Environment variables:
   The environment variable name is the flag name with '-' replaced by with '_'
   and the {{ .EnvPrefix }} prefix.
 
-  For example the '--tz CEST' flag will be mapped to '{{ .EnvPrefix }}_TZ'
+  For example the '--tz Europe/Berlin' flag will be mapped to '{{ .EnvPrefix }}_TZ'
   and '--ssl-password' flags to '{{ .EnvPrefix }}_SSL_PASSWORD'
 `)
 

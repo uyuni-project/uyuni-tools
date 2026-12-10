@@ -1,0 +1,2 @@
+- Use a valid time zone name in the configuration help example
+  (bsc#1292542)
