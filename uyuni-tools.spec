@@ -114,6 +114,7 @@ Requires:       (aardvark-dns if podman)
 Requires:       (netavark if podman)
 %endif
 Requires:       openssl
+Requires:       tar
 # suse_version
 %if "%{_vendor}" != "debbuild"
 Requires:       (podman >= 4.5.0 if podman)
@@ -126,6 +127,7 @@ either on Podman or a Kubernetes cluster.
 %package -n %{name_pxy}
 Summary:        Command line tool to install and update %{productprettyname} proxy
 Obsoletes:      uyuni-proxy-systemd-services
+Requires:       tar
 %if 0%{?suse_version}
 Requires:       (aardvark-dns if podman)
 Requires:       (netavark if podman)

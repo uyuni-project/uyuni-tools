@@ -5,18 +5,24 @@
 package podman
 
 import (
+	"archive/tar"
 	"bytes"
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
+	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
 	"github.com/uyuni-project/uyuni-tools/mgrpxy/shared/templates"
@@ -260,8 +266,6 @@ func GetContainerImage(authFile string, flags *utils.ProxyImageFlags, name strin
 
 // UnpackConfig uncompress the config.tar.gz containing proxy configuration.
 func UnpackConfig(configPath string) error {
-	const proxyConfigDir = "/etc/uyuni/proxy"
-
 	// Create dir if it doesn't exist & check perms
 	if err := os.MkdirAll(proxyConfigDir, 0755); err != nil {
 		return err
@@ -278,7 +282,7 @@ func UnpackConfig(configPath string) error {
 	// Extract the tarball, if provided
 	if configPath != "" {
 		log.Info().Msgf(L("Setting up proxy with configuration %s"), configPath)
-		if err := shared_utils.ExtractTarGz(configPath, proxyConfigDir); err != nil {
+		if err := extractConfig(configPath, proxyConfigDir); err != nil {
 			return shared_utils.Errorf(err, L("failed to extract proxy config from %s file"), configPath)
 		}
 	} else {
@@ -286,6 +290,89 @@ func UnpackConfig(configPath string) error {
 	}
 
 	return validateInstallYamlFiles(proxyConfigDir)
+}
+
+// maxConfigFileSize is the maximum size of a file in the configuration archive (10MB).
+const maxConfigFileSize = 10 * 1024 * 1024
+
+// extractConfig verifies the content of the configuration tarball and extracts it to dstPath.
+func extractConfig(tarballPath string, dstPath string) error {
+	if err := verifyConfigArchive(tarballPath); err != nil {
+		return err
+	}
+
+	_, err := newRunner("tar", "--extract", "--no-same-owner", "--file", tarballPath, "--directory", dstPath).
+		Log(zerolog.DebugLevel).Exec()
+	return err
+}
+
+// verifyConfigArchive checks that the gzip-compressed tarball only contains directories and plain text files.
+//
+// Symbolic and hard links, devices, FIFOs, binary files and entries escaping the extraction directory are refused.
+func verifyConfigArchive(tarballPath string) error {
+	file, err := os.Open(tarballPath)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	gzipReader, err := gzip.NewReader(file)
+	if err != nil {
+		return shared_utils.Errorf(err, L("failed to read %s as a gzip archive"), tarballPath)
+	}
+	defer gzipReader.Close()
+
+	tarReader := tar.NewReader(gzipReader)
+	for {
+		header, err := tarReader.Next()
+		if errors.Is(err, io.EOF) {
+			return nil
+		}
+		if err != nil {
+			return shared_utils.Errorf(err, L("failed to read the content of %s"), tarballPath)
+		}
+
+		if err := checkEntryName(header.Name); err != nil {
+			return err
+		}
+
+		switch header.Typeflag {
+		case tar.TypeDir:
+			continue
+		case tar.TypeReg:
+			if err := checkPlainText(header.Name, tarReader); err != nil {
+				return err
+			}
+		default:
+			return fmt.Errorf(L("unexpected entry %s in the archive: only plain text files are allowed"), header.Name)
+		}
+	}
+}
+
+// checkEntryName ensures an archive entry name is relative and doesn't escape the extraction directory.
+func checkEntryName(name string) error {
+	if strings.HasPrefix(name, "/") {
+		return fmt.Errorf(L("unexpected absolute path %s in the archive"), name)
+	}
+	if slices.Contains(strings.Split(name, "/"), "..") {
+		return fmt.Errorf(L("unexpected path %s in the archive"), name)
+	}
+	return nil
+}
+
+// checkPlainText ensures the reader content is valid UTF-8 text without NUL bytes.
+func checkPlainText(name string, reader io.Reader) error {
+	content, err := io.ReadAll(io.LimitReader(reader, maxConfigFileSize+1))
+	if err != nil {
+		return shared_utils.Errorf(err, L("failed to read %s from the archive"), name)
+	}
+	if len(content) > maxConfigFileSize {
+		return fmt.Errorf(L("file %s in the archive is too big"), name)
+	}
+	if bytes.IndexByte(content, 0) >= 0 || !utf8.Valid(content) {
+		return fmt.Errorf(L("file %s in the archive is not a plain text file"), name)
+	}
+	return nil
 }
 
 // checkPermissions checks if a directory or file has a required permissions.
