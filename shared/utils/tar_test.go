@@ -5,9 +5,13 @@
 package utils
 
 import (
+	"archive/tar"
+	"compress/gzip"
+	"fmt"
 	"os"
 	"os/exec"
 	"path"
+	"path/filepath"
 	"testing"
 
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
@@ -146,4 +150,169 @@ func TestExtractTarGz(t *testing.T) {
 	for name, content := range filesData {
 		testutils.AssertEquals(t, "expected content for "+name, content, testutils.ReadFile(t, path.Join(testDir, name)))
 	}
+}
+
+type tarEntry struct {
+	name     string
+	body     string
+	typeflag byte
+	linkname string
+}
+
+func writeCustomTarGz(t *testing.T, tarballPath string, entries []tarEntry) {
+	t.Helper()
+
+	f, err := os.Create(tarballPath)
+	testutils.AssertNoError(t, "failed to create tar.gz file", err)
+	defer f.Close()
+
+	gw := gzip.NewWriter(f)
+	defer gw.Close()
+
+	tw := tar.NewWriter(gw)
+	defer tw.Close()
+
+	for _, entry := range entries {
+		typeflag := entry.typeflag
+		if typeflag == 0 {
+			typeflag = tar.TypeReg
+		}
+		hdr := &tar.Header{
+			Name:     entry.name,
+			Mode:     0644,
+			Size:     int64(len(entry.body)),
+			Typeflag: typeflag,
+			Linkname: entry.linkname,
+		}
+		if typeflag == tar.TypeDir {
+			hdr.Mode = 0755
+			hdr.Size = 0
+		}
+		err := tw.WriteHeader(hdr)
+		testutils.AssertNoError(t, "failed to write tar header for "+entry.name, err)
+		if typeflag == tar.TypeReg && len(entry.body) > 0 {
+			_, err = tw.Write([]byte(entry.body))
+			testutils.AssertNoError(t, "failed to write tar body for "+entry.name, err)
+		}
+	}
+}
+
+func TestExtractTarGzRelativeDstPath(t *testing.T) {
+	tmpDir := setup(t)
+
+	origDir, err := os.Getwd()
+	testutils.AssertNoError(t, "failed to get working directory", err)
+	t.Cleanup(func() {
+		_ = os.Chdir(origDir)
+	})
+	err = os.Chdir(tmpDir)
+	testutils.AssertNoError(t, "failed to change working directory", err)
+
+	tarballPath := filepath.Join(tmpDir, "relative.tar.gz")
+	writeCustomTarGz(t, tarballPath, []tarEntry{
+		{name: "hello.txt", body: "hello relative"},
+	})
+
+	err = ExtractTarGz(tarballPath, "./out")
+	testutils.AssertNoError(t, "failed to extract to relative dstPath", err)
+
+	got := testutils.ReadFile(t, filepath.Join(tmpDir, outDir, "hello.txt"))
+	testutils.AssertEquals(t, "expected extracted content", "hello relative", got)
+}
+
+func TestExtractTarGzZipSlipSiblingPrefix(t *testing.T) {
+	tmpDir := t.TempDir()
+	dstDir := filepath.Join(tmpDir, "foo")
+	err := os.MkdirAll(dstDir, 0755)
+	testutils.AssertNoError(t, "failed to create dstDir", err)
+
+	tarballPath := filepath.Join(tmpDir, "zipslip.tar.gz")
+	writeCustomTarGz(t, tarballPath, []tarEntry{
+		{name: "../foobar/evil.txt", body: "pwned"},
+		{name: "../../outside.txt", body: "pwned"},
+		{name: "safe.txt", body: "safe"},
+	})
+
+	err = ExtractTarGz(tarballPath, dstDir)
+	testutils.AssertNoError(t, "ExtractTarGz should skip traversal entries without error", err)
+
+	testutils.AssertTrue(t, "safe file should exist", FileExists(filepath.Join(dstDir, "safe.txt")))
+	testutils.AssertTrue(
+		t,
+		"sibling prefix traversal file must not exist",
+		!FileExists(filepath.Join(tmpDir, "foobar", "evil.txt")),
+	)
+	testutils.AssertTrue(
+		t,
+		"parent traversal file must not exist",
+		!FileExists(filepath.Join(tmpDir, "..", "outside.txt")),
+	)
+}
+
+func TestExtractTarGzNestedWithoutDirHeaders(t *testing.T) {
+	tmpDir := t.TempDir()
+	dstDir := filepath.Join(tmpDir, "out")
+	tarballPath := filepath.Join(tmpDir, "nested.tar.gz")
+
+	writeCustomTarGz(t, tarballPath, []tarEntry{
+		{name: "a/b/c/deep.txt", body: "deep content"},
+	})
+
+	err := ExtractTarGz(tarballPath, dstDir)
+	testutils.AssertNoError(t, "failed to extract nested file without dir headers", err)
+
+	got := testutils.ReadFile(t, filepath.Join(dstDir, "a", "b", "c", "deep.txt"))
+	testutils.AssertEquals(t, "expected nested file content", "deep content", got)
+}
+
+func TestExtractTarGzSymlinks(t *testing.T) {
+	tmpDir := t.TempDir()
+	dstDir := filepath.Join(tmpDir, "out")
+	tarballPath := filepath.Join(tmpDir, "symlinks.tar.gz")
+
+	writeCustomTarGz(t, tarballPath, []tarEntry{
+		{name: "target.txt", body: "target"},
+		{name: "sub/goodlink", typeflag: tar.TypeSymlink, linkname: "../target.txt"},
+		{name: "abslink", typeflag: tar.TypeSymlink, linkname: "/etc/passwd"},
+		{name: "escapelink", typeflag: tar.TypeSymlink, linkname: "../../outside"},
+	})
+
+	err := ExtractTarGz(tarballPath, dstDir)
+	testutils.AssertNoError(t, "failed to extract tarball with symlinks", err)
+
+	goodLinkPath := filepath.Join(dstDir, "sub", "goodlink")
+	info, err := os.Lstat(goodLinkPath)
+	testutils.AssertNoError(t, "expected good symlink to exist", err)
+	testutils.AssertTrue(t, "expected symlink mode", info.Mode()&os.ModeSymlink != 0)
+
+	linkTarget, err := os.Readlink(goodLinkPath)
+	testutils.AssertNoError(t, "failed to read symlink", err)
+	testutils.AssertEquals(t, "expected symlink target", "../target.txt", linkTarget)
+
+	_, err = os.Lstat(filepath.Join(dstDir, "abslink"))
+	testutils.AssertTrue(t, "absolute symlink should be skipped", os.IsNotExist(err))
+
+	_, err = os.Lstat(filepath.Join(dstDir, "escapelink"))
+	testutils.AssertTrue(t, "escaping symlink should be skipped", os.IsNotExist(err))
+}
+
+func TestExtractTarGzManyFiles(t *testing.T) {
+	tmpDir := t.TempDir()
+	dstDir := filepath.Join(tmpDir, "many")
+	tarballPath := filepath.Join(tmpDir, "many.tar.gz")
+
+	const fileCount = 1500
+	entries := make([]tarEntry, 0, fileCount)
+	for i := 0; i < fileCount; i++ {
+		entries = append(entries, tarEntry{
+			name: fmt.Sprintf("dir-%d/file-%d.txt", i%10, i),
+			body: "x",
+		})
+	}
+	writeCustomTarGz(t, tarballPath, entries)
+
+	err := ExtractTarGz(tarballPath, dstDir)
+	testutils.AssertNoError(t, "failed to extract archive with many files", err)
+
+	testutils.AssertTrue(t, "expected last file to exist", FileExists(filepath.Join(dstDir, "dir-9", "file-1499.txt")))
 }

@@ -20,6 +20,11 @@ import (
 
 // ExtractTarGz extracts a tar.gz file to dstPath.
 func ExtractTarGz(tarballPath string, dstPath string) error {
+	absDstPath, err := filepath.Abs(dstPath)
+	if err != nil {
+		return err
+	}
+
 	reader, err := os.Open(tarballPath)
 	if err != nil {
 		return err
@@ -41,37 +46,93 @@ func ExtractTarGz(tarballPath string, dstPath string) error {
 			return err
 		}
 
-		path, err := filepath.Abs(filepath.Join(dstPath, header.Name))
+		targetPath, err := filepath.Abs(filepath.Join(absDstPath, header.Name))
 		if err != nil {
 			return err
 		}
-		if !strings.HasPrefix(path, dstPath) {
-			log.Warn().Msgf(L("Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"),
-				header.Name, tarballPath)
+		if !isWithinDir(absDstPath, targetPath) {
+			log.Warn().Msgf(
+				L("Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"),
+				header.Name, tarballPath,
+			)
 			continue
 		}
 
 		info := header.FileInfo()
-		if info.IsDir() {
-			log.Debug().Msgf("Creating folder %s", path)
-			if err = os.MkdirAll(path, info.Mode()); err != nil {
+		switch header.Typeflag {
+		case tar.TypeDir:
+			log.Debug().Msgf("Creating folder %s", targetPath)
+			if err = os.MkdirAll(targetPath, info.Mode()); err != nil {
 				return err
 			}
-			continue
-		}
-
-		log.Debug().Msgf("Extracting file %s", path)
-		file, err := os.OpenFile(path, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, info.Mode())
-		if err != nil {
-			return err
-		}
-		defer file.Close()
-		if _, err = io.Copy(file, tarReader); err != nil {
-			return err
+		case tar.TypeSymlink:
+			log.Debug().Msgf("Creating symlink %s -> %s", targetPath, header.Linkname)
+			err = extractTarSymlink(absDstPath, targetPath, header.Linkname, tarballPath, header.Name)
+			if err != nil {
+				return err
+			}
+		case tar.TypeReg:
+			log.Debug().Msgf("Extracting file %s", targetPath)
+			if err = extractTarFile(targetPath, info.Mode(), tarReader); err != nil {
+				return err
+			}
+		default:
+			log.Debug().Msgf("Skipping unsupported tar entry %s of type %d", header.Name, header.Typeflag)
 		}
 	}
 
 	return nil
+}
+
+func isWithinDir(baseDir string, targetPath string) bool {
+	rel, err := filepath.Rel(baseDir, targetPath)
+	if err != nil {
+		return false
+	}
+	return rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
+}
+
+func extractTarFile(targetPath string, mode os.FileMode, r io.Reader) error {
+	if err := os.MkdirAll(filepath.Dir(targetPath), 0755); err != nil {
+		return err
+	}
+	file, err := os.OpenFile(targetPath, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, mode)
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(file, r); err != nil {
+		_ = file.Close()
+		return err
+	}
+	return file.Close()
+}
+
+func extractTarSymlink(absDstPath, targetPath, linkname, tarballPath, entryName string) error {
+	if filepath.IsAbs(linkname) {
+		log.Warn().Msgf(
+			L("Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"),
+			entryName, tarballPath,
+		)
+		return nil
+	}
+	resolvedTarget, err := filepath.Abs(filepath.Join(filepath.Dir(targetPath), linkname))
+	if err != nil {
+		return err
+	}
+	if !isWithinDir(absDstPath, resolvedTarget) {
+		log.Warn().Msgf(
+			L("Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"),
+			entryName, tarballPath,
+		)
+		return nil
+	}
+	if err := os.MkdirAll(filepath.Dir(targetPath), 0755); err != nil {
+		return err
+	}
+	if err := os.Remove(targetPath); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	return os.Symlink(linkname, targetPath)
 }
 
 // TarGz holds a .tar.gz to write it to a file.
