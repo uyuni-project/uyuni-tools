@@ -13,12 +13,14 @@ on:
       - opened
       - reopened
       - synchronize
+      - ready_for_review
   release:
     types:
       - published
 
 jobs:
   build:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
 
     steps:

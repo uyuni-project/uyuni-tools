@@ -8,12 +8,18 @@ on:
     branches:
       - main
   pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
 
 permissions:
   contents: read
 
 jobs:
   l10n:
+    if: ${{ !github.event.pull_request.draft }}
     name: localizable
     runs-on: ubuntu-latest
     steps:
@@ -27,6 +33,7 @@ jobs:
           keywords: L,NL,PL
 
   copyrights:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
