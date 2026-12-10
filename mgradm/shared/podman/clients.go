@@ -38,6 +38,31 @@ func NewCAFingerprint() (string, error) {
 	return fingerprints[len(fingerprints)-1], nil
 }
 
+// IsOnlyTrustedCA returns true when rootCA is already the only CA in the server CA bundle.
+func IsOnlyTrustedCA(rootCA []byte) (bool, error) {
+	bundle, err := shared_podman.GetSecret(shared_podman.CASecret)
+	if err != nil {
+		return false, utils.Error(err, L("Failed to read the CA bundle secret."))
+	}
+	return isOnlyCAInBundle([]byte(bundle), rootCA)
+}
+
+func isOnlyCAInBundle(bundle []byte, rootCA []byte) (bool, error) {
+	bundleFingerprints, err := ssl.SHA256Fingerprints(bundle)
+	if err != nil {
+		return false, utils.Error(err, L("Failed to compute the CA fingerprints."))
+	}
+	rootFingerprints, err := ssl.SHA256Fingerprints(rootCA)
+	if err != nil {
+		return false, utils.Error(err, L("Failed to compute the CA fingerprints."))
+	}
+
+	if len(bundleFingerprints) != 1 || len(rootFingerprints) != 1 {
+		return false, nil
+	}
+	return bundleFingerprints[0] == rootFingerprints[0], nil
+}
+
 type ClientCheckResult struct {
 	Migrated    []string
 	NotMigrated []string

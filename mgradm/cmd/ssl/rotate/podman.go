@@ -13,6 +13,7 @@ import (
 	adm_podman "github.com/uyuni-project/uyuni-tools/mgradm/shared/podman"
 	. "github.com/uyuni-project/uyuni-tools/shared/l10n"
 	"github.com/uyuni-project/uyuni-tools/shared/podman"
+	"github.com/uyuni-project/uyuni-tools/shared/ssl"
 	"github.com/uyuni-project/uyuni-tools/shared/types"
 	"github.com/uyuni-project/uyuni-tools/shared/utils"
 )
@@ -32,12 +33,21 @@ func rotateForPodman(_ *types.GlobalFlags, flags *rotateFlags, cmd *cobra.Comman
 func plannedRotate(flags *rotateFlags, cmd *cobra.Command, fqdn string) error {
 	checkOnly, _ := cmd.Flags().GetBool("check-only")
 
-	fingerprint, err := adm_podman.NewCAFingerprint()
+	renewal, err := isServerCertificateRenewal(flags)
 	if err != nil {
 		return err
 	}
-	if err := checkClientReadiness(fingerprint, flags.Force); err != nil {
-		return err
+
+	if renewal {
+		log.Info().Msg(L("The provided root CA is already the only trusted CA, only renewing the server certificate"))
+	} else {
+		fingerprint, err := adm_podman.NewCAFingerprint()
+		if err != nil {
+			return err
+		}
+		if err := checkClientReadiness(fingerprint, flags.Force); err != nil {
+			return err
+		}
 	}
 	if checkOnly {
 		return nil
@@ -47,6 +57,22 @@ func plannedRotate(flags *rotateFlags, cmd *cobra.Command, fqdn string) error {
 		return err
 	}
 	return adm_podman.ApplyNewCertificates(fqdn)
+}
+
+// isServerCertificateRenewal returns true when the provided 3rd party certificate
+// is signed by the CA that's already the only trusted one.
+func isServerCertificateRenewal(flags *rotateFlags) (bool, error) {
+	// Incomplete 3rd party flags get reported later by switchServerCertificate.
+	if !flags.SSL.Ca.IsThirdParty() || !flags.SSL.UseProvided() {
+		return false, nil
+	}
+
+	// Compare the same root CA that SetThirdPartyCertificates would store in the secret.
+	_, rootCA, err := ssl.OrderCas(&flags.SSL.Ca, &flags.SSL.Server)
+	if err != nil {
+		return false, err
+	}
+	return adm_podman.IsOnlyTrustedCA(rootCA)
 }
 
 func emergencyRotate(flags *rotateFlags, cmd *cobra.Command, fqdn string) error {
