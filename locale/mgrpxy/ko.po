@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:26+0100\n"
+"POT-Creation-Date: 2026-12-07 15:37+0100\n"
 "PO-Revision-Date: 2026-11-20 08:14+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/ko/>\n"
@@ -98,24 +98,24 @@ msgstr ""
 "\n"
 "참고: 현재 원격 podman에 설치하는 기능은 지원되지 않습니다.\n"
 
-#: mgrpxy/cmd/install/utils.go:30 mgrpxy/cmd/support/ptf/utils.go:30
+#: mgrpxy/cmd/install/utils.go:31 mgrpxy/cmd/support/ptf/utils.go:30
 #: mgrpxy/shared/podman/podman.go:335
 msgid "install podman before running this command"
 msgstr "이 명령을 실행하기 전 podman 설치"
 
-#: mgrpxy/cmd/install/utils.go:35
+#: mgrpxy/cmd/install/utils.go:36
 msgid "failed to retrieve proxy config files"
 msgstr "프록시 구성 파일을 검색하지 못함"
 
-#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:355
+#: mgrpxy/cmd/install/utils.go:63 mgrpxy/shared/podman/podman.go:355
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr "제공된 구성 파일의 시스템 ID를 사용하여 최신 시스템 ID를 가져올 수 없습니다."
 
-#: mgrpxy/cmd/install/utils.go:86
+#: mgrpxy/cmd/install/utils.go:96
 msgid "cannot setup network"
 msgstr "네트워크를 설정할 수 없음"
 
-#: mgrpxy/cmd/install/utils.go:91 mgrpxy/cmd/support/ptf/utils.go:60
+#: mgrpxy/cmd/install/utils.go:101 mgrpxy/cmd/support/ptf/utils.go:60
 #: mgrpxy/shared/podman/podman.go:388
 msgid "Generating systemd services"
 msgstr "systemd 서비스 생성"

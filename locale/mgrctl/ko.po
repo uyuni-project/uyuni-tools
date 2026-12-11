@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:05+0100\n"
+"POT-Creation-Date: 2026-12-10 14:23+0100\n"
 "PO-Revision-Date: 2026-08-18 08:13+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrctl/ko/>\n"
@@ -92,9 +92,9 @@ msgstr "저장된 로그인 정보 제거"
 msgid "Logout removes stored login information."
 msgstr "로그아웃하면 저장된 로그인 정보가 제거됩니다."
 
-#: mgrctl/cmd/api/get.go:28 mgrctl/cmd/api/post.go:28 mgrctl/cmd/gpg/list.go:83
-#: mgrctl/cmd/gpg/remove.go:54 mgrctl/cmd/gpg/upload.go:90
-#: mgrctl/cmd/ssh/knownhost/remove.go:64
+#: mgrctl/cmd/api/get.go:28 mgrctl/cmd/api/post.go:28 mgrctl/cmd/get/get.go:152
+#: mgrctl/cmd/gpg/list.go:83 mgrctl/cmd/gpg/remove.go:54
+#: mgrctl/cmd/gpg/upload.go:90 mgrctl/cmd/ssh/knownhost/remove.go:64
 msgid "unable to login to the server"
 msgstr "서버에 로그인할 수 없음"
 
@@ -120,19 +120,19 @@ msgstr "로그인 자격 증명이 확인되었습니다."
 msgid "Successfully logged out"
 msgstr "로그아웃됨"
 
-#: mgrctl/cmd/cmd.go:33
+#: mgrctl/cmd/cmd.go:34
 msgid "Uyuni control tool"
 msgstr "Uyuni 제어 도구"
 
-#: mgrctl/cmd/cmd.go:34
+#: mgrctl/cmd/cmd.go:35
 msgid "Tool to help managing Uyuni servers mainly through their API"
 msgstr "주로 API를 통해 Uyuni 서버를 관리하는 데 유용한 도구"
 
-#: mgrctl/cmd/cmd.go:41
+#: mgrctl/cmd/cmd.go:42
 msgid "configuration file path"
 msgstr "구성 파일 경로"
 
-#: mgrctl/cmd/cmd.go:50
+#: mgrctl/cmd/cmd.go:51
 #, javascript-format
 msgid "Starting %s"
 msgstr "%s 시작"
@@ -161,38 +161,244 @@ msgstr "대상 파일에 설정할 사용자 또는 UID"
 msgid "Group or GID to set on the destination file"
 msgstr "대상 파일에 설정할 그룹 또는 GID"
 
-#: mgrctl/cmd/exec/exec.go:38
+#: mgrctl/cmd/exec/exec.go:41
 msgid "Execute commands inside the uyuni containers using 'sh -c'"
 msgstr "'sh -c'를 사용하여 uyuni 컨테이너 내에서 명령을 실행합니다."
 
-#: mgrctl/cmd/exec/exec.go:45
+#: mgrctl/cmd/exec/exec.go:48
 msgid "environment variables to pass to the command, separated by commas"
 msgstr "명령에 전달할 환경 변수를 쉼표로 구분하여 입력합니다."
 
-#: mgrctl/cmd/exec/exec.go:47
+#: mgrctl/cmd/exec/exec.go:50
 msgid "Pass stdin to the container"
 msgstr "컨테이너에 stdin을 전달합니다."
 
-#: mgrctl/cmd/exec/exec.go:48
+#: mgrctl/cmd/exec/exec.go:51
 msgid "Stdin is a TTY"
 msgstr "Stdin은 TTY입니다."
 
-#: mgrctl/cmd/exec/exec.go:106
+#: mgrctl/cmd/exec/exec.go:85 mgrctl/cmd/exec/exec.go:88
+msgid "failed retrieving namespace"
+msgstr ""
+
+#: mgrctl/cmd/exec/exec.go:112
 msgid "Command failed"
 msgstr "명령 실패"
 
-#: mgrctl/cmd/exec/exec.go:110
+#: mgrctl/cmd/exec/exec.go:117
+#, fuzzy, javascript-format
+#| msgid "cannot write"
+msgid "cannot execute %s"
+msgstr "쓸 수 없음"
+
+#: mgrctl/cmd/exec/exec.go:120
 msgid "Command returned with exit code 0"
 msgstr "종료 코드 0으로 반환된 명령"
 
-#: mgrctl/cmd/exec/exec.go:124
+#: mgrctl/cmd/exec/exec.go:148
 msgid "cannot write"
 msgstr "쓸 수 없음"
 
-#: mgrctl/cmd/exec/exec.go:140
+#: mgrctl/cmd/exec/exec.go:164
 #, javascript-format
 msgid "Running %s"
 msgstr "%s 실행 중"
+
+#: mgrctl/cmd/get/dataprocessor.go:36
+msgid "data processor only supports slices of structs"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:78
+msgid "sorting on field %q is not supported"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:110
+msgid "invalid filter on %[1]q: %[2]w"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:155
+msgid "unsupported field %[1]q; supported fields: %[2]s"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:189 mgrctl/cmd/get/dataprocessor.go:269
+#, javascript-format
+msgid "unsupported type %s"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:210
+#, javascript-format
+msgid "operator %s is only supported on string fields"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:231
+msgid "unsupported operator %q"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:265
+#, javascript-format
+msgid "operator %s is not supported on boolean fields"
+msgstr ""
+
+#: mgrctl/cmd/get/dataprocessor.go:335
+msgid "invalid date or timestamp %q (YYYY-MM-DDTHH:MM:SS with optional timezone offset)"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:47
+msgid "Display one or many resources"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:48
+msgid ""
+"Display one or many Uyuni API resources.\n"
+"\n"
+"Prints a table by default. Use --output to get the complete objects as JSON or\n"
+"YAML, or to select individual fields with custom columns, JSONPath or a Go\n"
+"template.\n"
+"\n"
+"Supported Resources:\n"
+"%[1]s\n"
+"\n"
+"Filtering:\n"
+"  Filtering is supported by resources whose API provides it. Currently,\n"
+"  system supports server-side filtering; systemgroup does not.\n"
+"\n"
+"  --filter takes a KEY OPERATOR VALUE expression, where OPERATOR is one of\n"
+"  =, !=, ~, !~, >, <, >=, <=. The ~ and !~ operators look for the term\n"
+"  in the value and can only be used on string values.\n"
+"  The available keys are the field names in the JSON output of the resource.\n"
+"\n"
+"  Date fields like need to be filtered using a date or timestamp in\n"
+"  ISO-8601 format like '2026-11-23' or '2026-11-23T12:34:56'.\n"
+"  Timestamps can have an optional timezone offset or the 'Z' letter\n"
+"  indicating UTC.\n"
+"\n"
+"  Boolean fields need to be filtered with a case insensitive 'true' or 'false'.\n"
+"\n"
+"Field names:\n"
+"  custom-columns uses the Go field names, such as Name or Status.State, while\n"
+"  jsonpath and go-template use the JSON field names, such as name or\n"
+"  status.state.\n"
+"\n"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:79
+#, javascript-format
+msgid ""
+"  # Print complete objects as JSON or YAML\n"
+"  mgrctl get system -o json\n"
+"  mgrctl get system -o yaml\n"
+"\n"
+"  # Show only the selected columns, using the Go field names\n"
+"  mgrctl get system -o custom-columns=ID:ID,NAME:Name\n"
+"\n"
+"  # Read the same column definition from a file, one HEADER:FIELD pair per line\n"
+"  mgrctl get system -o custom-columns-file=./columns.txt\n"
+"\n"
+"  # Print a single field of every system, using the JSON field names\n"
+"  mgrctl get system -o jsonpath='{.items[*].id}'\n"
+"\n"
+"  # Print one line per system with a Go template\n"
+"  mgrctl get system -o go-template='{{range .items}}{{.id}} {{.name}}{{\"\n"
+"\"}}{{end}}'\n"
+"\n"
+"  # Read the same Go template from a file\n"
+"  mgrctl get system -o go-template-file=./template.tmpl\n"
+"\n"
+"%s"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:108
+msgid "Filter expression, e.g. extra_pkg_count>0"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:109
+msgid "Field to sort results by"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:111
+msgid "Sort in descending order"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:113
+msgid "Page number for paginated results, starting at 1"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:114
+msgid "Number of items per page, 0 for no paging"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:122
+msgid "page number has to be greater or equal to 1"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:123
+msgid "page size has to be greater or equal to 0"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:148
+#, fuzzy
+#| msgid "unable to login to the server"
+msgid "unable to initialize connection to the server"
+msgstr "서버에 로그인할 수 없음"
+
+#: mgrctl/cmd/get/get.go:197
+msgid "filter key cannot be empty in %q"
+msgstr ""
+
+#: mgrctl/cmd/get/get.go:204
+msgid "invalid filter key %q: only letters, digits, underscores and dashes are allowed"
+msgstr ""
+
+#: mgrctl/cmd/get/resource.go:106
+msgid "Fetched %[1]d items out of %[2]d total. Page %[3]d/%[4]d"
+msgstr ""
+
+#: mgrctl/cmd/get/resource.go:163
+msgid "alias"
+msgid_plural "aliases"
+msgstr[0] ""
+
+#: mgrctl/cmd/get/resource.go:199
+msgid "unknown resource type %[1]q; see 'mgrctl get --help' for available resource types"
+msgstr ""
+
+#: mgrctl/cmd/get/system.go:65
+msgid "List systems"
+msgstr ""
+
+#: mgrctl/cmd/get/system.go:66
+msgid ""
+"  # List systems that have extra packages installed\n"
+"  mgrctl get system --filter \"extra_pkg_count>0\"\n"
+"\n"
+"  # Show the first page of ten systems\n"
+"  mgrctl get system --page 1 --page-size 10"
+msgstr ""
+
+#: mgrctl/cmd/get/system.go:97
+#, fuzzy
+#| msgid "failed to remove the host: %s"
+msgid "failed to get the systems"
+msgstr "호스트를 제거할 수 없음: %s"
+
+#: mgrctl/cmd/get/systemgroup.go:35
+#, fuzzy
+#| msgid "failed to remove the host: %s"
+msgid "failed to get the system groups"
+msgstr "호스트를 제거할 수 없음: %s"
+
+#: mgrctl/cmd/get/systemgroup.go:53
+msgid "List system groups"
+msgstr ""
+
+#: mgrctl/cmd/get/systemgroup.go:54
+msgid ""
+"  # List all system groups\n"
+"  mgrctl get systemgroup\n"
+"\n"
+"  # Sort system groups by name\n"
+"  mgrctl get systemgroup --sort-by=name"
+msgstr ""
 
 #: mgrctl/cmd/gpg/gpg.go:24
 #, fuzzy

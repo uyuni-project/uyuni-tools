@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:26+0100\n"
+"POT-Creation-Date: 2026-12-07 15:37+0100\n"
 "PO-Revision-Date: 2026-04-27 19:04+0000\n"
 "Last-Translator: Alessio Matozzi <alessio.matozzi@studenti.unipg.it>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/it/>\n"
@@ -98,24 +98,24 @@ msgstr ""
 "\n"
 "NOTA: per ora l'installazione su un podman remoto non è supportata!\n"
 
-#: mgrpxy/cmd/install/utils.go:30 mgrpxy/cmd/support/ptf/utils.go:30
+#: mgrpxy/cmd/install/utils.go:31 mgrpxy/cmd/support/ptf/utils.go:30
 #: mgrpxy/shared/podman/podman.go:335
 msgid "install podman before running this command"
 msgstr "installare podman prima di eseguire questo comando"
 
-#: mgrpxy/cmd/install/utils.go:35
+#: mgrpxy/cmd/install/utils.go:36
 msgid "failed to retrieve proxy config files"
 msgstr "impossibile recuperare i file di configurazione del proxy"
 
-#: mgrpxy/cmd/install/utils.go:53 mgrpxy/shared/podman/podman.go:355
+#: mgrpxy/cmd/install/utils.go:63 mgrpxy/shared/podman/podman.go:355
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr "Impossibile recuperare il systemid aggiornato, utilizzandone uno dal file di configurazione fornito"
 
-#: mgrpxy/cmd/install/utils.go:86
+#: mgrpxy/cmd/install/utils.go:96
 msgid "cannot setup network"
 msgstr "impossibile configurare la rete"
 
-#: mgrpxy/cmd/install/utils.go:91 mgrpxy/cmd/support/ptf/utils.go:60
+#: mgrpxy/cmd/install/utils.go:101 mgrpxy/cmd/support/ptf/utils.go:60
 #: mgrpxy/shared/podman/podman.go:388
 msgid "Generating systemd services"
 msgstr "Generazione di servizi systemd"

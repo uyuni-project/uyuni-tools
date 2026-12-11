@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:08+0100\n"
+"POT-Creation-Date: 2026-12-10 14:23+0100\n"
 "PO-Revision-Date: 2026-11-18 12:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/zh_CN/>\n"
@@ -612,7 +612,7 @@ msgstr "无法确定目标 %s 的存储空间大小"
 msgid "insufficient space on target device"
 msgstr "目标设备上的空间不足"
 
-#: mgradm/cmd/backup/shared/utils.go:68 mgradm/cmd/install/utils.go:43
+#: mgradm/cmd/backup/shared/utils.go:68 mgradm/cmd/install/utils.go:38
 #: mgradm/cmd/upgrade/utils.go:73
 msgid "install podman before running this command"
 msgstr "在运行此命令前安装 podman"
@@ -1018,45 +1018,45 @@ msgstr ""
 "\n"
 "注意：目前不支持在远程 podman 上执行安装！\n"
 
-#: mgradm/cmd/install/utils.go:54
+#: mgradm/cmd/install/utils.go:65
 msgid "Server is already initialized! Uninstall before attempting new installation or use upgrade command"
 msgstr "服务器已初始化！请先将其卸装，再尝试进行全新安装或使用升级命令"
 
-#: mgradm/cmd/install/utils.go:61
+#: mgradm/cmd/install/utils.go:72
 #, javascript-format
 msgid "Setting up the server with the FQDN '%s'"
 msgstr "正在使用 FQDN '%s' 设置服务器"
 
-#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:470
+#: mgradm/cmd/install/utils.go:76 mgradm/shared/podman/podman.go:465
 msgid "cannot prepare images"
 msgstr "无法准备映像"
 
-#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:267
+#: mgradm/cmd/install/utils.go:80 mgradm/shared/podman/podman.go:267
 #: mgradm/shared/podman/podman.go:460
 msgid "cannot setup network"
 msgstr "无法设置网络"
 
-#: mgradm/cmd/install/utils.go:92
+#: mgradm/cmd/install/utils.go:103
 msgid "failed to generate server service"
 msgstr "生成服务器服务失败"
 
-#: mgradm/cmd/install/utils.go:95 mgradm/shared/podman/podman.go:603
+#: mgradm/cmd/install/utils.go:106 mgradm/shared/podman/podman.go:603
 msgid "Waiting for server to start. This include service setup operations and can take a very long time."
 msgstr "正在等待服务器启动。此过程包含服务设置操作，可能需要较长时间。"
 
-#: mgradm/cmd/install/utils.go:96 mgradm/shared/podman/podman.go:604
+#: mgradm/cmd/install/utils.go:107 mgradm/shared/podman/podman.go:604
 msgid "Use `journalctl -f -u uyuni-server` for tracking progress"
 msgstr "使用 `journalctl -f -u uyuni-server` 可跟踪进度"
 
-#: mgradm/cmd/install/utils.go:103 mgradm/shared/podman/podman.go:88
+#: mgradm/cmd/install/utils.go:114 mgradm/shared/podman/podman.go:88
 msgid "failed to add SSL CA certificate to host trusted certificates"
 msgstr "无法将 SSL CA 证书添加到主机信任的证书列表中"
 
-#: mgradm/cmd/install/utils.go:110
+#: mgradm/cmd/install/utils.go:119
 msgid "failed to extract payg data"
 msgstr "无法提取 payg 数据"
 
-#: mgradm/cmd/install/utils.go:140 mgradm/shared/podman/podman.go:830
+#: mgradm/cmd/install/utils.go:154 mgradm/shared/podman/podman.go:841
 #, javascript-format
 msgid "Skipped database container setup to use external database %s"
 msgstr "已跳过数据库容器设置步骤，将使用外部数据库 %s"
@@ -1611,7 +1611,7 @@ msgstr "无法生成 systemd 服务"
 msgid "Multiple Hub XML-RPC container replicas are not currently supported, setting up only one."
 msgstr "目前不支持多个中心 XML-RPC 容器复本，将仅设置一个复本。"
 
-#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:641
+#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:652
 #: mgradm/shared/saline/saline.go:142
 msgid "cannot enable service"
 msgstr "无法启用服务"
@@ -1673,7 +1673,7 @@ msgid "Restarting the services to apply the new certificates"
 msgstr "正在重新启动服务以应用新证书"
 
 #: mgradm/shared/podman/podman.go:82 mgradm/shared/podman/podman.go:613
-#: mgradm/shared/podman/podman.go:649
+#: mgradm/shared/podman/podman.go:660
 #, fuzzy
 #| msgid "cannot wait for the server container to start"
 msgid "server container failed to start"
@@ -1790,43 +1790,43 @@ msgstr "正在配置分离式 PostgreSQL 容器"
 msgid "cannot configure db container"
 msgstr "无法配置数据库容器"
 
-#: mgradm/shared/podman/podman.go:608 mgradm/shared/podman/podman.go:644
+#: mgradm/shared/podman/podman.go:608 mgradm/shared/podman/podman.go:655
 msgid "cannot start service"
 msgstr "无法启动服务"
 
-#: mgradm/shared/podman/podman.go:628
+#: mgradm/shared/podman/podman.go:639
 msgid "Failed to read server service definition to look for TFTP port"
 msgstr "读取服务器服务定义以查找 TFTP 端口失败"
 
-#: mgradm/shared/podman/podman.go:638
+#: mgradm/shared/podman/podman.go:649
 msgid "Waiting for the server to start…"
 msgstr "正在等待服务器启动…"
 
-#: mgradm/shared/podman/podman.go:689
+#: mgradm/shared/podman/podman.go:700
 msgid "failed to generate postgresql migration script"
 msgstr "无法生成 postgresql 迁移脚本"
 
-#: mgradm/shared/podman/podman.go:709
+#: mgradm/shared/podman/podman.go:720
 msgid "The above error is only relevant if using a public cloud provider registry"
 msgstr "仅当使用公有云提供商仓库时，才会出现上述错误"
 
-#: mgradm/shared/podman/podman.go:739
+#: mgradm/shared/podman/podman.go:750
 msgid "SSH_AUTH_SOCK is not defined, start an SSH agent and try again"
 msgstr "未定义 SSH_AUTH_SOCK，请启动 SSH 代理，然后重试"
 
-#: mgradm/shared/podman/podman.go:749
+#: mgradm/shared/podman/podman.go:760
 msgid "Failed to find home directory to look for SSH config"
 msgstr "找不到可查找 SSH 配置的主目录"
 
-#: mgradm/shared/podman/podman.go:771
+#: mgradm/shared/podman/podman.go:782
 msgid "cannot inspect podman values"
 msgstr "无法检查 podman 值"
 
-#: mgradm/shared/podman/podman.go:807
+#: mgradm/shared/podman/podman.go:818
 msgid "PostgreSQL migration failure"
 msgstr "PostgreSQL 迁移失败"
 
-#: mgradm/shared/podman/podman.go:821
+#: mgradm/shared/podman/podman.go:832
 msgid "Secrets %[1]s and %[2]s, already exists"
 msgstr "机密 %[1]s 和 %[2]s 已存在"
 

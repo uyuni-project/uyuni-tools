@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:58+0100\n"
+"POT-Creation-Date: 2026-12-10 10:24+0100\n"
 "PO-Revision-Date: 2026-08-28 16:13+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/lo/>\n"
@@ -680,6 +680,16 @@ msgstr "ລຶບເຄືອຂ່າຍ %s ບໍ່ສຳເລັດ"
 msgid "Network removed"
 msgstr "ລຶບເຄືອຂ່າຍອອກແລ້ວ"
 
+#: shared/podman/prerequisites.go:42
+#, fuzzy
+#| msgid "failed to run %s container"
+msgid "failed to check running podman containers"
+msgstr "ລັນຄອນເທນເນີ %s ບໍ່ສຳເລັດ"
+
+#: shared/podman/prerequisites.go:47
+msgid "there are running containers on the Uyuni network. Please stop them before installing."
+msgstr ""
+
 #: shared/podman/secret.go:68
 msgid "Secrets %[1]s and %[2]s, already exists"
 msgstr "ຄວາມລັບ (Secrets) %[1]s ແລະ %[2]s ມີຢູ່ແລ້ວ"
@@ -1332,6 +1342,41 @@ msgstr ""
 "ໃຊ້ \"{{.CommandPath}} [command] --help\" ສຳລັບຂໍ້ມູນເພີ່ມເຕີມກ່ຽວກັບຄຳສັ່ງ.{{end}}\n"
 
 #: shared/utils/config.go:150
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "Configuration:\n"
+#| "\n"
+#| "  All the non-global flags can alternatively be passed as configuration.\n"
+#| "\n"
+#| "  The configuration file is a YAML file with entries matching the flag name.\n"
+#| "  The name of a flag is the part after the '--' of the command line parameter.\n"
+#| "  Every '_' character in the flag name means a nested property.\n"
+#| "\n"
+#| "  For instance the '--tz CEST' and '--ssl-password secret' will be mapped to\n"
+#| "  this YAML configuration:\n"
+#| "\n"
+#| "    tz: CEST\n"
+#| "    ssl:\n"
+#| "      password: secret\n"
+#| "\n"
+#| "  The configuration file will be searched in the following places and order:\n"
+#| "  · /etc/uyuni/uyuni-tools.yaml\n"
+#| "  · $XDG_CONFIG_HOME/{{ .Name }}/{{ .ConfigFile }}\n"
+#| "  · $HOME/.config/{{ .Name }}/{{ .ConfigFile }}\n"
+#| "  · $PWD/{{ .ConfigFile }}\n"
+#| "  · the value of the --config flag\n"
+#| "\n"
+#| "\n"
+#| "Environment variables:\n"
+#| "\n"
+#| "  All the non-global flags can also be passed as environment variables.\n"
+#| "\n"
+#| "  The environment variable name is the flag name with '-' replaced by with '_'\n"
+#| "  and the {{ .EnvPrefix }} prefix.\n"
+#| "\n"
+#| "  For example the '--tz CEST' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
+#| "  and '--ssl-password' flags to '{{ .EnvPrefix }}_SSL_PASSWORD'\n"
 msgid ""
 "\n"
 "Configuration:\n"
@@ -1342,10 +1387,10 @@ msgid ""
 "  The name of a flag is the part after the '--' of the command line parameter.\n"
 "  Every '_' character in the flag name means a nested property.\n"
 "\n"
-"  For instance the '--tz CEST' and '--ssl-password secret' will be mapped to\n"
-"  this YAML configuration:\n"
+"  For instance the '--tz Europe/Berlin' and '--ssl-password secret' will be\n"
+"  mapped to this YAML configuration:\n"
 "\n"
-"    tz: CEST\n"
+"    tz: Europe/Berlin\n"
 "    ssl:\n"
 "      password: secret\n"
 "\n"
@@ -1364,7 +1409,7 @@ msgid ""
 "  The environment variable name is the flag name with '-' replaced by with '_'\n"
 "  and the {{ .EnvPrefix }} prefix.\n"
 "\n"
-"  For example the '--tz CEST' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
+"  For example the '--tz Europe/Berlin' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
 "  and '--ssl-password' flags to '{{ .EnvPrefix }}_SSL_PASSWORD'\n"
 msgstr ""
 "\n"
@@ -1494,6 +1539,83 @@ msgstr "ເຂົ້າລະຫັດເຫດການ log ບໍ່ສຳເ�
 #: shared/utils/logUtils.go:109
 msgid "Couldn't open %[1]s file for writing, writing log to %[2]s"
 msgstr "ບໍ່ສາມາດເປີດໄຟລ໌ %[1]s ເພື່ອຂຽນ, ກຳລັງຂຽນ log ລົງໃນ %[2]s ແທນ"
+
+#: shared/utils/ports.go:22
+#, fuzzy
+#| msgid "Secrets %[1]s and %[2]s, already exists"
+msgid "port %[1]d/%[2]s is already in use"
+msgstr "ຄວາມລັບ (Secrets) %[1]s ແລະ %[2]s ມີຢູ່ແລ້ວ"
+
+#: shared/utils/ports.go:29
+#, javascript-format
+msgid "port %d/tcp is already in use"
+msgstr ""
+
+#: shared/utils/prerequisites_linux.go:22
+#, fuzzy, javascript-format
+#| msgid "Failed to restore image %s"
+msgid "failed to check storage for %s"
+msgstr "ກູ້ຄືນອິເມຈ %s ບໍ່ສຳເລັດ"
+
+#: shared/utils/prerequisites_linux.go:30
+msgid "insufficient storage in %[1]s: requires at least %[2]d GB, but only %.2[3]f GB available"
+msgstr ""
+
+#: shared/utils/prerequisites_linux.go:42
+#, fuzzy
+#| msgid "failed to reload systemd daemon"
+msgid "failed to read system memory"
+msgstr "ໂຫຼດ systemd daemon ຄືນໃໝ່ບໍ່ສຳເລັດ"
+
+#: shared/utils/prerequisites_linux.go:50
+msgid "insufficient memory: requires at least %[1]d GB, but system has %.2[2]f GB"
+msgstr ""
+
+#: shared/utils/prerequisites_other.go:19
+msgid "storage check is not implemented for this operating system"
+msgstr ""
+
+#: shared/utils/prerequisites_other.go:25
+msgid "memory check is not implemented for this operating system"
+msgstr ""
+
+#: shared/utils/printer.go:37
+msgid "Output format. One of: table, json, yaml, custom-columns=SPEC, custom-columns-file=PATH, jsonpath=TEMPLATE, go-template=TEMPLATE, go-template-file=PATH. SPEC is a comma-separated list of HEADER:FIELD pairs using the Go field names, e.g. ID:ID,NAME:Name. TEMPLATE runs against a list of items using the JSON field names, e.g. {.items[*].id}"
+msgstr ""
+
+#: shared/utils/printer.go:63
+#, fuzzy
+#| msgid "unsupported backend %s"
+msgid "unsupported output format %q"
+msgstr "ບໍ່ຮອງຮັບ backend %s"
+
+#: shared/utils/printer.go:70
+msgid "custom-columns format specified but no valid columns given"
+msgstr ""
+
+#: shared/utils/printer.go:86
+msgid "jsonpath format specified but no template given"
+msgstr ""
+
+#: shared/utils/printer.go:99
+#, fuzzy
+#| msgid "failed to create %s"
+msgid "failed to execute jsonpath %q"
+msgstr "ສ້າງ %s ບໍ່ສຳເລັດ"
+
+#: shared/utils/printer.go:107
+msgid "go-template format specified but no template given"
+msgstr ""
+
+#: shared/utils/printer.go:120
+#, fuzzy
+#| msgid "failed to detect the namespace"
+msgid "failed to execute go-template %q"
+msgstr "ກວດຫາ namespace ບໍ່ສຳເລັດ"
+
+#: shared/utils/printer.go:231
+msgid "invalid custom-columns file format"
+msgstr ""
 
 #: shared/utils/support.go:26
 msgid "Unable to detect hostname, using localhost"

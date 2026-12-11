@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:58+0100\n"
+"POT-Creation-Date: 2026-12-10 10:24+0100\n"
 "PO-Revision-Date: 2026-04-29 10:04+0000\n"
 "Last-Translator: sorau <sorau@proton.me>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/fr/>\n"
@@ -692,6 +692,15 @@ msgstr "Impossible de supprimer le réseau %s"
 msgid "Network removed"
 msgstr "Réseau supprimé"
 
+#: shared/podman/prerequisites.go:42
+#, fuzzy
+msgid "failed to check running podman containers"
+msgstr "impossible de créer le répertoire %s: %s"
+
+#: shared/podman/prerequisites.go:47
+msgid "there are running containers on the Uyuni network. Please stop them before installing."
+msgstr ""
+
 #: shared/podman/secret.go:68
 msgid "Secrets %[1]s and %[2]s, already exists"
 msgstr ""
@@ -1367,10 +1376,10 @@ msgid ""
 "  The name of a flag is the part after the '--' of the command line parameter.\n"
 "  Every '_' character in the flag name means a nested property.\n"
 "\n"
-"  For instance the '--tz CEST' and '--ssl-password secret' will be mapped to\n"
-"  this YAML configuration:\n"
+"  For instance the '--tz Europe/Berlin' and '--ssl-password secret' will be\n"
+"  mapped to this YAML configuration:\n"
 "\n"
-"    tz: CEST\n"
+"    tz: Europe/Berlin\n"
 "    ssl:\n"
 "      password: secret\n"
 "\n"
@@ -1389,7 +1398,7 @@ msgid ""
 "  The environment variable name is the flag name with '-' replaced by with '_'\n"
 "  and the {{ .EnvPrefix }} prefix.\n"
 "\n"
-"  For example the '--tz CEST' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
+"  For example the '--tz Europe/Berlin' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
 "  and '--ssl-password' flags to '{{ .EnvPrefix }}_SSL_PASSWORD'\n"
 msgstr ""
 "\n"
@@ -1521,6 +1530,75 @@ msgstr "impossible d'exécuter helm %s: %s"
 
 #: shared/utils/logUtils.go:109
 msgid "Couldn't open %[1]s file for writing, writing log to %[2]s"
+msgstr ""
+
+#: shared/utils/ports.go:22
+msgid "port %[1]d/%[2]s is already in use"
+msgstr ""
+
+#: shared/utils/ports.go:29
+#, javascript-format
+msgid "port %d/tcp is already in use"
+msgstr ""
+
+#: shared/utils/prerequisites_linux.go:22
+#, fuzzy, javascript-format
+msgid "failed to check storage for %s"
+msgstr "Impossible de supprimer le fichier %s"
+
+#: shared/utils/prerequisites_linux.go:30
+msgid "insufficient storage in %[1]s: requires at least %[2]d GB, but only %.2[3]f GB available"
+msgstr ""
+
+#: shared/utils/prerequisites_linux.go:42
+#, fuzzy
+msgid "failed to read system memory"
+msgstr "impossible de créer le répertoire %s: %s"
+
+#: shared/utils/prerequisites_linux.go:50
+msgid "insufficient memory: requires at least %[1]d GB, but system has %.2[2]f GB"
+msgstr ""
+
+#: shared/utils/prerequisites_other.go:19
+msgid "storage check is not implemented for this operating system"
+msgstr ""
+
+#: shared/utils/prerequisites_other.go:25
+msgid "memory check is not implemented for this operating system"
+msgstr ""
+
+#: shared/utils/printer.go:37
+msgid "Output format. One of: table, json, yaml, custom-columns=SPEC, custom-columns-file=PATH, jsonpath=TEMPLATE, go-template=TEMPLATE, go-template-file=PATH. SPEC is a comma-separated list of HEADER:FIELD pairs using the Go field names, e.g. ID:ID,NAME:Name. TEMPLATE runs against a list of items using the JSON field names, e.g. {.items[*].id}"
+msgstr ""
+
+#: shared/utils/printer.go:63
+msgid "unsupported output format %q"
+msgstr ""
+
+#: shared/utils/printer.go:70
+msgid "custom-columns format specified but no valid columns given"
+msgstr ""
+
+#: shared/utils/printer.go:86
+msgid "jsonpath format specified but no template given"
+msgstr ""
+
+#: shared/utils/printer.go:99
+#, fuzzy
+msgid "failed to execute jsonpath %q"
+msgstr "impossible de créer le répertoire %s: %s"
+
+#: shared/utils/printer.go:107
+msgid "go-template format specified but no template given"
+msgstr ""
+
+#: shared/utils/printer.go:120
+#, fuzzy
+msgid "failed to execute go-template %q"
+msgstr "Impossible de supprimer le fichier %s"
+
+#: shared/utils/printer.go:231
+msgid "invalid custom-columns file format"
 msgstr ""
 
 #: shared/utils/support.go:26
@@ -1863,10 +1941,6 @@ msgstr ""
 
 #, fuzzy, javascript-format
 #~ msgid "failed to get the %s pod logs"
-#~ msgstr "impossible de créer le répertoire %s: %s"
-
-#, fuzzy, javascript-format
-#~ msgid "failed to delete the %s pod"
 #~ msgstr "impossible de créer le répertoire %s: %s"
 
 #, fuzzy, javascript-format
