@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:08+0100\n"
+"POT-Creation-Date: 2026-12-10 14:23+0100\n"
 "PO-Revision-Date: 2026-11-20 08:13+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/ko/>\n"
@@ -612,7 +612,7 @@ msgstr "대상 %s 스토리지 크기를 확인할 수 없음"
 msgid "insufficient space on target device"
 msgstr "대상 장치의 공간이 충분하지 않음"
 
-#: mgradm/cmd/backup/shared/utils.go:68 mgradm/cmd/install/utils.go:43
+#: mgradm/cmd/backup/shared/utils.go:68 mgradm/cmd/install/utils.go:38
 #: mgradm/cmd/upgrade/utils.go:73
 msgid "install podman before running this command"
 msgstr "이 명령을 실행하기 전 podman 설치"
@@ -1018,45 +1018,45 @@ msgstr ""
 "\n"
 "참고: 원격 podman에 설치하는 기능은 아직 지원되지 않습니다!\n"
 
-#: mgradm/cmd/install/utils.go:54
+#: mgradm/cmd/install/utils.go:65
 msgid "Server is already initialized! Uninstall before attempting new installation or use upgrade command"
 msgstr "서버가 이미 초기화되었습니다! 새 설치를 시도하기 전 제거하거나 upgrade 명령을 사용하십시오."
 
-#: mgradm/cmd/install/utils.go:61
+#: mgradm/cmd/install/utils.go:72
 #, javascript-format
 msgid "Setting up the server with the FQDN '%s'"
 msgstr "FQDN '%s'(으)로 서버 설정"
 
-#: mgradm/cmd/install/utils.go:65 mgradm/shared/podman/podman.go:470
+#: mgradm/cmd/install/utils.go:76 mgradm/shared/podman/podman.go:465
 msgid "cannot prepare images"
 msgstr "이미지를 준비할 수 없음"
 
-#: mgradm/cmd/install/utils.go:69 mgradm/shared/podman/podman.go:267
+#: mgradm/cmd/install/utils.go:80 mgradm/shared/podman/podman.go:267
 #: mgradm/shared/podman/podman.go:460
 msgid "cannot setup network"
 msgstr "네트워크를 설정할 수 없음"
 
-#: mgradm/cmd/install/utils.go:92
+#: mgradm/cmd/install/utils.go:103
 msgid "failed to generate server service"
 msgstr "서버 서비스를 생성하지 못함"
 
-#: mgradm/cmd/install/utils.go:95 mgradm/shared/podman/podman.go:603
+#: mgradm/cmd/install/utils.go:106 mgradm/shared/podman/podman.go:603
 msgid "Waiting for server to start. This include service setup operations and can take a very long time."
 msgstr "서버가 시작되기를 기다리고 있습니다. 여기에는 서비스 설정 작업이 포함되며, 시간이 상당히 오래 걸릴 수 있습니다."
 
-#: mgradm/cmd/install/utils.go:96 mgradm/shared/podman/podman.go:604
+#: mgradm/cmd/install/utils.go:107 mgradm/shared/podman/podman.go:604
 msgid "Use `journalctl -f -u uyuni-server` for tracking progress"
 msgstr "진행 상황을 확인하려면 \"journalctl -f -u uyuni-server\"를 사용하십시오."
 
-#: mgradm/cmd/install/utils.go:103 mgradm/shared/podman/podman.go:88
+#: mgradm/cmd/install/utils.go:114 mgradm/shared/podman/podman.go:88
 msgid "failed to add SSL CA certificate to host trusted certificates"
 msgstr "SSL CA 인증서를 호스트의 신뢰할 수 있는 인증서에 추가하지 못했습니다."
 
-#: mgradm/cmd/install/utils.go:110
+#: mgradm/cmd/install/utils.go:119
 msgid "failed to extract payg data"
 msgstr "payg 데이터를 추출하지 못함"
 
-#: mgradm/cmd/install/utils.go:140 mgradm/shared/podman/podman.go:830
+#: mgradm/cmd/install/utils.go:154 mgradm/shared/podman/podman.go:841
 #, javascript-format
 msgid "Skipped database container setup to use external database %s"
 msgstr "외부 데이터베이스 %s을(를) 사용하기 위해 데이터베이스 컨테이너 설정 건너뛰기"
@@ -1611,7 +1611,7 @@ msgstr "systemd 서비스를 생성할 수 없음"
 msgid "Multiple Hub XML-RPC container replicas are not currently supported, setting up only one."
 msgstr "다중 Hub XML-RPC 컨테이너 복제본은 현재 지원되지 않습니다. 하나만 설정하십시오."
 
-#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:641
+#: mgradm/shared/hub/xmlrpcapi.go:72 mgradm/shared/podman/podman.go:652
 #: mgradm/shared/saline/saline.go:142
 msgid "cannot enable service"
 msgstr "서비스를 활성할 수 없음"
@@ -1673,7 +1673,7 @@ msgid "Restarting the services to apply the new certificates"
 msgstr "새 인증서를 적용하기 위해 서비스를 다시 시작하는 중"
 
 #: mgradm/shared/podman/podman.go:82 mgradm/shared/podman/podman.go:613
-#: mgradm/shared/podman/podman.go:649
+#: mgradm/shared/podman/podman.go:660
 #, fuzzy
 #| msgid "cannot wait for the server container to start"
 msgid "server container failed to start"
@@ -1790,43 +1790,43 @@ msgstr "PostgreSQL 컨테이너 분할 구성"
 msgid "cannot configure db container"
 msgstr "db 컨테이너를 구성할 수 없음"
 
-#: mgradm/shared/podman/podman.go:608 mgradm/shared/podman/podman.go:644
+#: mgradm/shared/podman/podman.go:608 mgradm/shared/podman/podman.go:655
 msgid "cannot start service"
 msgstr "서비스를 시작할 수 없음"
 
-#: mgradm/shared/podman/podman.go:628
+#: mgradm/shared/podman/podman.go:639
 msgid "Failed to read server service definition to look for TFTP port"
 msgstr "TFTP 포트를 확인하기 위한 서버 서비스 정의를 읽는 데 실패했습니다."
 
-#: mgradm/shared/podman/podman.go:638
+#: mgradm/shared/podman/podman.go:649
 msgid "Waiting for the server to start…"
 msgstr "서버가 시작되기를 기다리는 중…"
 
-#: mgradm/shared/podman/podman.go:689
+#: mgradm/shared/podman/podman.go:700
 msgid "failed to generate postgresql migration script"
 msgstr "postgresql 마이그레이션 스크립트를 생성하지 못함"
 
-#: mgradm/shared/podman/podman.go:709
+#: mgradm/shared/podman/podman.go:720
 msgid "The above error is only relevant if using a public cloud provider registry"
 msgstr "위 오류는 공용 클라우드 공급자 레지스트리를 사용하는 경우에만 해당됩니다."
 
-#: mgradm/shared/podman/podman.go:739
+#: mgradm/shared/podman/podman.go:750
 msgid "SSH_AUTH_SOCK is not defined, start an SSH agent and try again"
 msgstr "SSH_AUTH_SOCK이 정의되지 않았습니다. SSH 에이전트를 시작하고 다시 시도하십시오."
 
-#: mgradm/shared/podman/podman.go:749
+#: mgradm/shared/podman/podman.go:760
 msgid "Failed to find home directory to look for SSH config"
 msgstr "SSH 구성을 찾을 홈 디렉토리를 찾지 못했습니다."
 
-#: mgradm/shared/podman/podman.go:771
+#: mgradm/shared/podman/podman.go:782
 msgid "cannot inspect podman values"
 msgstr "podman 값을 검사할 수 없음"
 
-#: mgradm/shared/podman/podman.go:807
+#: mgradm/shared/podman/podman.go:818
 msgid "PostgreSQL migration failure"
 msgstr "PostgreSQL 마이그레이션 실패"
 
-#: mgradm/shared/podman/podman.go:821
+#: mgradm/shared/podman/podman.go:832
 msgid "Secrets %[1]s and %[2]s, already exists"
 msgstr "시크릿 %[1]s 및 %[2]s, 이미 있음"
 

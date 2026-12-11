@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:58+0100\n"
+"POT-Creation-Date: 2026-12-10 10:24+0100\n"
 "PO-Revision-Date: 2026-08-11 09:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/zh_CN/>\n"
@@ -680,6 +680,16 @@ msgstr "无法去除网络 %s"
 msgid "Network removed"
 msgstr "已去除网络"
 
+#: shared/podman/prerequisites.go:42
+#, fuzzy
+#| msgid "failed to run %s container"
+msgid "failed to check running podman containers"
+msgstr "无法运行 %s 容器"
+
+#: shared/podman/prerequisites.go:47
+msgid "there are running containers on the Uyuni network. Please stop them before installing."
+msgstr ""
+
 #: shared/podman/secret.go:68
 msgid "Secrets %[1]s and %[2]s, already exists"
 msgstr "机密 %[1]s 和 %[2]s 已存在"
@@ -1334,6 +1344,41 @@ msgstr ""
 "有关命令的详细信息，请使用 \"{{.CommandPath}} [command] --help\"。{{end}}\n"
 
 #: shared/utils/config.go:150
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "Configuration:\n"
+#| "\n"
+#| "  All the non-global flags can alternatively be passed as configuration.\n"
+#| "\n"
+#| "  The configuration file is a YAML file with entries matching the flag name.\n"
+#| "  The name of a flag is the part after the '--' of the command line parameter.\n"
+#| "  Every '_' character in the flag name means a nested property.\n"
+#| "\n"
+#| "  For instance the '--tz CEST' and '--ssl-password secret' will be mapped to\n"
+#| "  this YAML configuration:\n"
+#| "\n"
+#| "    tz: CEST\n"
+#| "    ssl:\n"
+#| "      password: secret\n"
+#| "\n"
+#| "  The configuration file will be searched in the following places and order:\n"
+#| "  · /etc/uyuni/uyuni-tools.yaml\n"
+#| "  · $XDG_CONFIG_HOME/{{ .Name }}/{{ .ConfigFile }}\n"
+#| "  · $HOME/.config/{{ .Name }}/{{ .ConfigFile }}\n"
+#| "  · $PWD/{{ .ConfigFile }}\n"
+#| "  · the value of the --config flag\n"
+#| "\n"
+#| "\n"
+#| "Environment variables:\n"
+#| "\n"
+#| "  All the non-global flags can also be passed as environment variables.\n"
+#| "\n"
+#| "  The environment variable name is the flag name with '-' replaced by with '_'\n"
+#| "  and the {{ .EnvPrefix }} prefix.\n"
+#| "\n"
+#| "  For example the '--tz CEST' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
+#| "  and '--ssl-password' flags to '{{ .EnvPrefix }}_SSL_PASSWORD'\n"
 msgid ""
 "\n"
 "Configuration:\n"
@@ -1344,10 +1389,10 @@ msgid ""
 "  The name of a flag is the part after the '--' of the command line parameter.\n"
 "  Every '_' character in the flag name means a nested property.\n"
 "\n"
-"  For instance the '--tz CEST' and '--ssl-password secret' will be mapped to\n"
-"  this YAML configuration:\n"
+"  For instance the '--tz Europe/Berlin' and '--ssl-password secret' will be\n"
+"  mapped to this YAML configuration:\n"
 "\n"
-"    tz: CEST\n"
+"    tz: Europe/Berlin\n"
 "    ssl:\n"
 "      password: secret\n"
 "\n"
@@ -1366,7 +1411,7 @@ msgid ""
 "  The environment variable name is the flag name with '-' replaced by with '_'\n"
 "  and the {{ .EnvPrefix }} prefix.\n"
 "\n"
-"  For example the '--tz CEST' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
+"  For example the '--tz Europe/Berlin' flag will be mapped to '{{ .EnvPrefix }}_TZ'\n"
 "  and '--ssl-password' flags to '{{ .EnvPrefix }}_SSL_PASSWORD'\n"
 msgstr ""
 "\n"
@@ -1496,6 +1541,83 @@ msgstr "编码日志事件失败"
 #: shared/utils/logUtils.go:109
 msgid "Couldn't open %[1]s file for writing, writing log to %[2]s"
 msgstr "无法打开 %[1]s 文件写入数据，正在将日志写入 %[2]s"
+
+#: shared/utils/ports.go:22
+#, fuzzy
+#| msgid "Secrets %[1]s and %[2]s, already exists"
+msgid "port %[1]d/%[2]s is already in use"
+msgstr "机密 %[1]s 和 %[2]s 已存在"
+
+#: shared/utils/ports.go:29
+#, javascript-format
+msgid "port %d/tcp is already in use"
+msgstr ""
+
+#: shared/utils/prerequisites_linux.go:22
+#, fuzzy, javascript-format
+#| msgid "Failed to restore image %s"
+msgid "failed to check storage for %s"
+msgstr "无法恢复映像 %s"
+
+#: shared/utils/prerequisites_linux.go:30
+msgid "insufficient storage in %[1]s: requires at least %[2]d GB, but only %.2[3]f GB available"
+msgstr ""
+
+#: shared/utils/prerequisites_linux.go:42
+#, fuzzy
+#| msgid "failed to reload systemd daemon"
+msgid "failed to read system memory"
+msgstr "无法重新加载 systemd 守护程序"
+
+#: shared/utils/prerequisites_linux.go:50
+msgid "insufficient memory: requires at least %[1]d GB, but system has %.2[2]f GB"
+msgstr ""
+
+#: shared/utils/prerequisites_other.go:19
+msgid "storage check is not implemented for this operating system"
+msgstr ""
+
+#: shared/utils/prerequisites_other.go:25
+msgid "memory check is not implemented for this operating system"
+msgstr ""
+
+#: shared/utils/printer.go:37
+msgid "Output format. One of: table, json, yaml, custom-columns=SPEC, custom-columns-file=PATH, jsonpath=TEMPLATE, go-template=TEMPLATE, go-template-file=PATH. SPEC is a comma-separated list of HEADER:FIELD pairs using the Go field names, e.g. ID:ID,NAME:Name. TEMPLATE runs against a list of items using the JSON field names, e.g. {.items[*].id}"
+msgstr ""
+
+#: shared/utils/printer.go:63
+#, fuzzy
+#| msgid "unsupported backend %s"
+msgid "unsupported output format %q"
+msgstr "后端 %s 不受支持"
+
+#: shared/utils/printer.go:70
+msgid "custom-columns format specified but no valid columns given"
+msgstr ""
+
+#: shared/utils/printer.go:86
+msgid "jsonpath format specified but no template given"
+msgstr ""
+
+#: shared/utils/printer.go:99
+#, fuzzy
+#| msgid "failed to delete the %s pod"
+msgid "failed to execute jsonpath %q"
+msgstr "无法删除 %s pod"
+
+#: shared/utils/printer.go:107
+msgid "go-template format specified but no template given"
+msgstr ""
+
+#: shared/utils/printer.go:120
+#, fuzzy
+#| msgid "failed to detect the namespace"
+msgid "failed to execute go-template %q"
+msgstr "无法检测名称空间"
+
+#: shared/utils/printer.go:231
+msgid "invalid custom-columns file format"
+msgstr ""
 
 #: shared/utils/support.go:26
 msgid "Unable to detect hostname, using localhost"
@@ -1871,10 +1993,6 @@ msgstr "数据库"
 #, javascript-format
 #~ msgid "failed to get the %s pod logs"
 #~ msgstr "无法获取 %s pod 日志"
-
-#, javascript-format
-#~ msgid "failed to delete the %s pod"
-#~ msgstr "无法删除 %s pod"
 
 #, javascript-format
 #~ msgid "failed to create %s persistent volume claim"
