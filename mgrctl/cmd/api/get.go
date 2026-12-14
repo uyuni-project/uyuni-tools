@@ -7,6 +7,7 @@ package api
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"strings"
 
 	"github.com/rs/zerolog/log"
@@ -18,8 +19,30 @@ import (
 	"github.com/uyuni-project/uyuni-tools/shared/utils"
 )
 
+func buildGetPath(path string, options []string) (string, error) {
+	if len(options) == 0 {
+		return path, nil
+	}
+
+	params := url.Values{}
+	for _, o := range options {
+		key, value, ok := strings.Cut(o, "=")
+		if !ok {
+			return "", fmt.Errorf(L("invalid parameter %q: expected key=value"), o)
+		}
+		params.Add(key, value)
+	}
+	return fmt.Sprintf("%s?%s", path, params.Encode()), nil
+}
+
 func runGet(_ *types.GlobalFlags, flags *apiFlags, _ *cobra.Command, args []string) error {
 	log.Debug().Msgf("Running GET command %s", args[0])
+	path := args[0]
+	fullPath, err := buildGetPath(path, args[1:])
+	if err != nil {
+		return err
+	}
+
 	client, err := api.Init(&flags.ConnectionDetails)
 	if err == nil && (client.Details.User != "" || client.Details.InSession) {
 		err = client.Login()
@@ -27,10 +50,8 @@ func runGet(_ *types.GlobalFlags, flags *apiFlags, _ *cobra.Command, args []stri
 	if err != nil {
 		return utils.Errorf(err, L("unable to login to the server"))
 	}
-	path := args[0]
-	options := args[1:]
 
-	res, err := api.Get[interface{}](client, fmt.Sprintf("%s?%s", path, strings.Join(options, "&")))
+	res, err := api.Get[interface{}](client, fullPath)
 	if err != nil {
 		return utils.Errorf(err, L("error in query '%s'"), path)
 	}
