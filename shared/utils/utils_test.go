@@ -5,7 +5,11 @@
 package utils
 
 import (
+	"encoding/base64"
+	"errors"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path"
 	"regexp"
@@ -621,4 +625,99 @@ func TestValidatingOlderChecksumFile(t *testing.T) {
 
 	err = ValidateChecksum(filepath)
 	testutils.AssertNoError(t, "Failed to validate checksum", err)
+}
+
+func TestContainsUpperCase(t *testing.T) {
+	data := map[string]bool{
+		"":                false,
+		"uyuni.example":   false,
+		"manager-01_test": false,
+		"Uyuni":           true,
+		"uyunI":           true,
+		"proxyÉ":          true,
+		"ñandú":           false,
+	}
+	for value, expected := range data {
+		testutils.AssertEquals(t, "unexpected result for "+value, expected, ContainsUpperCase(value))
+	}
+}
+
+func TestRandomHexString(t *testing.T) {
+	value, err := RandomHexString(4)
+	testutils.AssertNoError(t, "failed to generate random string", err)
+	testutils.AssertTrue(t, "unexpected value "+value, regexp.MustCompile(`^[0-9a-f]{8}$`).MatchString(value))
+
+	other, err := RandomHexString(4)
+	testutils.AssertNoError(t, "failed to generate random string", err)
+	testutils.AssertTrue(t, "two random strings are equal", value != other)
+
+	for _, size := range []int{0, -1} {
+		_, err := RandomHexString(size)
+		testutils.AssertError(t, "nBytes must be > 0", err)
+	}
+}
+
+func TestGetRandomBase64(t *testing.T) {
+	value := GetRandomBase64(32)
+	decoded, err := base64.StdEncoding.DecodeString(value)
+	testutils.AssertNoError(t, "value is not valid base64: "+value, err)
+	testutils.AssertEquals(t, "unexpected decoded length", 32, len(decoded))
+}
+
+func TestSaveBinaryData(t *testing.T) {
+	file := path.Join(t.TempDir(), "data.bin")
+
+	err := SaveBinaryData(file, []int8{0, 1, 127, -128, -1})
+	testutils.AssertNoError(t, "failed to save binary data", err)
+
+	content, err := os.ReadFile(file)
+	testutils.AssertNoError(t, "failed to read saved data", err)
+	testutils.AssertEquals(t, "unexpected bytes", []byte{0x00, 0x01, 0x7f, 0x80, 0xff}, content)
+	testutils.AssertEquals(t, "data does not round trip", []int8{0, 1, 127, -128, -1}, testutils.ReadFileAsBinary(t, file))
+}
+
+func TestSaveBinaryDataError(t *testing.T) {
+	file := path.Join(t.TempDir(), "missing", "data.bin")
+
+	testutils.AssertError(t, "error creating file "+file, SaveBinaryData(file, []int8{1}))
+}
+
+func TestDownloadFile(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/key.asc" {
+			http.NotFound(w, r)
+			return
+		}
+		_, _ = w.Write([]byte("-----BEGIN PGP PUBLIC KEY BLOCK-----"))
+	}))
+	defer server.Close()
+
+	file := path.Join(t.TempDir(), "key.asc")
+	testutils.AssertNoError(t, "failed to download file", DownloadFile(file, server.URL+"/key.asc"))
+	testutils.AssertEquals(t, "unexpected content", "-----BEGIN PGP PUBLIC KEY BLOCK-----", testutils.ReadFile(t, file))
+
+	missing := path.Join(t.TempDir(), "missing.asc")
+	testutils.AssertError(t, "bad status: 404", DownloadFile(missing, server.URL+"/missing.asc"))
+	testutils.AssertTrue(t, "file written for a failed download", !FileExists(missing))
+}
+
+func TestGetURLBodyConnectionError(t *testing.T) {
+	server := httptest.NewServer(http.NotFoundHandler())
+	url := server.URL
+	server.Close()
+
+	_, err := GetURLBody(url)
+	testutils.AssertError(t, "error downloading from "+url, err)
+}
+
+func TestErrorWrapping(t *testing.T) {
+	cause := os.ErrNotExist
+
+	err := Errorf(cause, "cannot read %s", "/etc/uyuni/config.yaml")
+	testutils.AssertEquals(t, "unexpected message",
+		"cannot read /etc/uyuni/config.yaml: file does not exist", err.Error())
+	testutils.AssertTrue(t, "cause is not wrapped", errors.Is(err, os.ErrNotExist))
+
+	err = Error(cause, "cannot read the configuration")
+	testutils.AssertTrue(t, "cause is not wrapped", errors.Is(err, os.ErrNotExist))
 }
