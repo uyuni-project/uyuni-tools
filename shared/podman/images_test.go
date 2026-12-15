@@ -8,9 +8,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
+	"github.com/uyuni-project/uyuni-tools/shared/types"
 )
 
 func TestGetRpmImageName(t *testing.T) {
@@ -199,4 +201,74 @@ func assertSuccess(t *testing.T, gotResult string, expectedResult string, err er
 	}
 
 	testutils.AssertTrue(t, "Expected a valid image path, got empty string", gotResult != "")
+}
+
+func TestGetRpmImagePath(t *testing.T) {
+	tempDir := t.TempDir()
+	origRpmDir := rpmImageDir
+	defer func() { rpmImageDir = origRpmDir }()
+
+	rpmImageDir = filepath.Join(tempDir, "missing")
+	testutils.AssertEquals(
+		t,
+		"expected empty path when rpmImageDir does not exist",
+		"",
+		GetRpmImagePath("registry.suse.com/suse/multi-linux-manager/5.1/x86_64/server:latest"),
+	)
+
+	rpmImageDir = filepath.Join(tempDir, "native") + string(os.PathSeparator)
+	err := os.MkdirAll(rpmImageDir, 0755)
+	testutils.AssertNoError(t, "failed to create temp rpmImageDir", err)
+
+	// Non-metadata file should be ignored.
+	err = os.WriteFile(filepath.Join(rpmImageDir, "README.txt"), []byte("ignore"), 0644)
+	testutils.AssertNoError(t, "failed to write non-metadata file", err)
+
+	otherMeta := `{
+  "image": {
+    "name": "suse-multi-linux-manager-5.1-x86_64-proxy",
+    "tags": ["latest"],
+    "file": "proxy.tar"
+  }
+}`
+	err = os.WriteFile(filepath.Join(rpmImageDir, "proxy.metadata"), []byte(otherMeta), 0644)
+	testutils.AssertNoError(t, "failed to write non-matching metadata file", err)
+
+	serverMeta := `{
+  "image": {
+    "name": "suse-multi-linux-manager-5.1-x86_64-server",
+    "tags": ["5.1.0", "latest"],
+    "file": "server-5.1.0.tar"
+  }
+}`
+	err = os.WriteFile(filepath.Join(rpmImageDir, "server.metadata"), []byte(serverMeta), 0644)
+	testutils.AssertNoError(t, "failed to write matching metadata file", err)
+
+	got := GetRpmImagePath("registry.suse.com/suse/multi-linux-manager/5.1/x86_64/server:5.1.0")
+	want := filepath.Join(rpmImageDir, "server-5.1.0.tar")
+	testutils.AssertEquals(t, "unexpected RPM image path", want, got)
+
+	gotMissing := GetRpmImagePath("registry.suse.com/suse/multi-linux-manager/5.1/x86_64/unknown:1.0.0")
+	testutils.AssertEquals(t, "expected empty path for unknown image", "", gotMissing)
+}
+
+func TestShowAvailableTagError(t *testing.T) {
+	binDir := t.TempDir()
+	fakePodman := filepath.Join(binDir, "podman")
+	err := os.WriteFile(fakePodman, []byte("#!/bin/sh\necho 'search failed' >&2\nexit 1\n"), 0755)
+	testutils.AssertNoError(t, "failed to write fake podman script", err)
+
+	t.Setenv("PATH", binDir+string(os.PathListSeparator)+os.Getenv("PATH"))
+
+	image := types.ImageFlags{
+		Name: "uyuni/server",
+		Tag:  "2025.01",
+	}
+	err = ShowAvailableTag("registry.example.com", image, "")
+	testutils.AssertTrue(t, "expected ShowAvailableTag to return an error", err != nil)
+	testutils.AssertTrue(
+		t,
+		fmt.Sprintf("expected error to contain formatted image name, got: %v", err),
+		strings.Contains(err.Error(), "cannot find any tag for image registry.example.com/uyuni/server:2025.01"),
+	)
 }
