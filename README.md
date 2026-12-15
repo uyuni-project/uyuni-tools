@@ -29,9 +29,35 @@ A tool named `mgrctl` is also available with useful commands.
 
 # Development documentation
 
+## devcontainer
+
+A container with all the tools needed for uyuni-tools development is built on github.com.
+In order to use it:
+
+1. install [`devcontainer` CLI](https://github.com/devcontainers/cli),
+2. add it to your `PATH`,
+3. prepend the `$PWD/env` folder to your path
+
+This provides wrappers for tools to be called inside the devcontainer (`pre-commit`, `go` and `golangci-lint`).
+
+This can even be automated with [`direnv`](https://direnv.net/) and an `.envrc` like the following:
+
+```
+# Build with the devcontainer wrappers
+export PATH=$PWD/env:$PATH
+```
+
+Run `direnv allow` to allow using it and every time you `cd` into this directory, the wrappers will be used.
+Add the `.envrc` to the `.git/infos/exclude`.
+
+If using git worktrees, ensure that the `.envrc` is copied into each worktree and run `direnv allow` for each worktree or [add them to the whitelist](https://direnv.net/man/direnv.toml.1.html#whitelist).
+
+Using the wrappers automatically installs the `pre-commit` hooks.
+
 ## Install pre-commit hooks
 
-[pre-commit](https://pre-commit.com) helps validating the code before submitting it. Please install the hooks on your machine to enable them:
+[pre-commit](https://pre-commit.com) helps validating the code before submitting it.
+If not using the wrappers, please install the hooks on your machine to enable them:
 
 ```
 zypper in python3.XX-pre-commit
@@ -53,31 +79,10 @@ If you are not doing it already, check out the [GitHub documentation](https://do
 
 ## Building
 
-Create the bin directory if it does not exist:
-`mkdir bin`
-
-And then build:
-`go build -o ./bin ./...` will produce the binaries in the root folder with `0.0.0` as version.
-
-### Extras
-
-To produce shell completion scripts for a given shell you can run:
-
-- `./bin/mgradm completion <shell> > $COMPLETION_FILE` for mgradm
-- `./bin/mgrctl error completion <shell> > $COMPLETION_FILE` for mgrctl
-
-You'll then need to source the resulting script(s).
-
-As an example, to enable bash completion for mgradm:
-
-`./bin/mgradm completion bash > ./bin/completion`
-
-`. ./bin/completion`
-
-The supported shells are: bash, zsh and fish.
-
-Alternatively, if you have `podman` installed you can run the `build.sh` script to build binaries compatible with any x86_64 linux.
+Run the `build.sh` script to build binaries compatible with your platform.
 The version will be computed from the last git tag and offset from it.
+
+The binaries and their shell completion files will be created in the `bin` folder and the linters will be executed.
 
 ### Building in Open Build Service
 

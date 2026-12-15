@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: 2025 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 {
   "name": "uyuni-tools-devcontainer",
-  "build": { "dockerfile": "Dockerfile" },
+  "image": "ghcr.io/uyuni-project/uyuni-tools/devcontainer:latest"
 
   // Configure tool-specific properties.
   "customizations": {
