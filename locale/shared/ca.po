@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-10 10:24+0100\n"
-"PO-Revision-Date: 2026-12-15 19:21+0000\n"
+"PO-Revision-Date: 2026-12-15 22:14+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/ca/>\n"
 "Language: ca\n"
@@ -668,14 +668,12 @@ msgid "Network removed"
 msgstr "S'ha suprimit la xarxa"
 
 #: shared/podman/prerequisites.go:42
-#, fuzzy
-#| msgid "failed to run %s container"
 msgid "failed to check running podman containers"
 msgstr "no s'ha pogut executar el contenidor %s"
 
 #: shared/podman/prerequisites.go:47
 msgid "there are running containers on the Uyuni network. Please stop them before installing."
-msgstr ""
+msgstr "Hi ha contenidors en funcionament a la xarxa Uyuni. Atura'ls abans d'instal·lar-los."
 
 #: shared/podman/secret.go:68
 msgid "Secrets %[1]s and %[2]s, already exists"
@@ -1492,81 +1490,70 @@ msgid "Couldn't open %[1]s file for writing, writing log to %[2]s"
 msgstr "No s'ha pogut obrir el fitxer %[1]s per a escriptura, s'està escrivint el registre a %[2]s"
 
 #: shared/utils/ports.go:22
-#, fuzzy
-#| msgid "Secrets %[1]s and %[2]s, already exists"
 msgid "port %[1]d/%[2]s is already in use"
 msgstr "Secrets %[1]s i %[2]s, ja existeix"
 
 #: shared/utils/ports.go:29
 #, javascript-format
 msgid "port %d/tcp is already in use"
-msgstr ""
+msgstr "el port %d/tcp ja està en ús"
 
 #: shared/utils/prerequisites_linux.go:22
-#, fuzzy, javascript-format
-#| msgid "Failed to restore image %s"
+#, javascript-format
 msgid "failed to check storage for %s"
 msgstr "No s'ha pogut restaurar la imatge %s"
 
 #: shared/utils/prerequisites_linux.go:30
 msgid "insufficient storage in %[1]s: requires at least %[2]d GB, but only %.2[3]f GB available"
-msgstr ""
+msgstr "emmagatzematge insuficient en %[1]s: requereix almenys %[2]d GB, però només %.2[3]f GB disponible"
 
 #: shared/utils/prerequisites_linux.go:42
-#, fuzzy
-#| msgid "failed to reload systemd daemon"
 msgid "failed to read system memory"
 msgstr "no s'ha pogut tornar a carregar el dimoni del systemd"
 
 #: shared/utils/prerequisites_linux.go:50
 msgid "insufficient memory: requires at least %[1]d GB, but system has %.2[2]f GB"
-msgstr ""
+msgstr "Memòria insuficient: requereix almenys %[1]d GB, però el sistema té %.2[2]f GB"
 
 #: shared/utils/prerequisites_other.go:19
 msgid "storage check is not implemented for this operating system"
-msgstr ""
+msgstr "la comprovació d'emmagatzematge no està implementada per a aquest sistema operatiu"
 
 #: shared/utils/prerequisites_other.go:25
 msgid "memory check is not implemented for this operating system"
-msgstr ""
+msgstr "la comprovació de memòria no està implementada per a aquest sistema operatiu"
 
 #: shared/utils/printer.go:37
 msgid "Output format. One of: table, json, yaml, custom-columns=SPEC, custom-columns-file=PATH, jsonpath=TEMPLATE, go-template=TEMPLATE, go-template-file=PATH. SPEC is a comma-separated list of HEADER:FIELD pairs using the Go field names, e.g. ID:ID,NAME:Name. TEMPLATE runs against a list of items using the JSON field names, e.g. {.items[*].id}"
-msgstr ""
+msgstr "Format de sortida. Un de: table, json, yaml, custom-columns.SPEC, custom-columns-file.PATH, jsonpath.TEMPLATE, go-template,TEMPLATE, go-template-file.PATH. SPEC és una llista separada per comes de parells HEADER:FIELD que utilitzen els noms dels camps Go, p. ex. ID:ID,NAME:Name. TEMPLATE s'executa contra una llista d'elements que utilitzen els noms dels camps JSON, p. ex. {.items[*].id}"
 
 #: shared/utils/printer.go:63
-#, fuzzy
-#| msgid "unsupported backend %s"
 msgid "unsupported output format %q"
 msgstr "el dorsal %s no està suportat"
 
 #: shared/utils/printer.go:70
 msgid "custom-columns format specified but no valid columns given"
-msgstr ""
+msgstr "s'ha especificat el format de columnes personalitzades, però no s'han proporcionat columnes vàlides"
 
 #: shared/utils/printer.go:86
 msgid "jsonpath format specified but no template given"
-msgstr ""
+msgstr "S'ha especificat el format del jsonpath però no s'ha especificat cap plantilla"
 
 #: shared/utils/printer.go:99
-#, fuzzy
-#| msgid "failed to delete the %s pod"
 msgid "failed to execute jsonpath %q"
 msgstr "no s'ha pogut suprimir el pod %s"
 
 #: shared/utils/printer.go:107
 msgid "go-template format specified but no template given"
-msgstr ""
+msgstr "s'ha especificat el format go-template però no s'ha especificat cap plantilla"
 
 #: shared/utils/printer.go:120
-#, fuzzy
-#| msgid "failed to detect the namespace"
 msgid "failed to execute go-template %q"
 msgstr "no s'ha pogut detectar l'espai de noms"
 
 #: shared/utils/printer.go:231
 msgid "invalid custom-columns file format"
-msgstr ""
+msgstr "el format de fitxer de columnes personalitzades no és vàlid"
 
 #: shared/utils/support.go:26
 msgid "Unable to detect hostname, using localhost"
