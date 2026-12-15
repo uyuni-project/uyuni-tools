@@ -9,7 +9,10 @@ name: Rebase check
 # It runs from main with the right to comment, so it must never check out or run the code of
 # the pull request: it only reads the GitHub API. The Git Checks of a pull request finish after
 # each push without conflicts; a push to main, and every hour, check the open pull requests
-# again, which also covers a push with conflicts, when GitHub runs no check.
+# again, which also covers a push with conflicts, when GitHub runs no check. For a pull request
+# from outside the project, whose runs wait for the approval of a maintainer, they also run the
+# checks that only read it as data, with the tools below, because GitHub runs no workflow for it
+# before the approval.
 
 on:
   workflow_run:  # zizmor: ignore[dangerous-triggers] it never runs code of the pull request
@@ -34,12 +37,23 @@ jobs:
   rebase-check:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github
+            REUSE.toml
+            LICENSES
+          sparse-checkout-cone-mode: false
+
+      - name: Install the tools of the checks before the approval
+        if: ${{ github.event_name != 'workflow_run' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet "reuse~=6.0"
 
       - name: Check whether the pull request has to be rebased
         if: ${{ github.event_name == 'workflow_run' }}
@@ -54,7 +68,7 @@ jobs:
 
       - name: Check the open pull requests into main again
         if: ${{ github.event_name != 'workflow_run' }}
-        run: python3 .github/scripts/rebase_check.py scan "$REPOSITORY" "$BASE"
+        run: PATH="$RUNNER_TEMP/tools/bin:$PATH" python3 .github/scripts/rebase_check.py scan "$REPOSITORY" "$BASE"
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
