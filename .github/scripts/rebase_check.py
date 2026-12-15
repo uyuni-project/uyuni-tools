@@ -84,13 +84,17 @@ def comment_body(repo, base, why):
     if not why:
         return (
             f"{MARKER}\n> [!NOTE]\n> **No rebase needed anymore:** this pull request has no"
-            f" conflicts with {base} and is up to date with it.\n"
+            f" conflicts with {base} and is up to date with it. A human reviews it when all"
+            " its checks pass.\n"
         )
-    problem = "has conflicts with" if why == "conflicts" else "is behind"
+    problem = "It has conflicts with" if why == "conflicts" else "It is behind"
     lines = [
         MARKER,
         "> [!CAUTION]",
-        f"> **This pull request {problem} {base}: rebase it.** It can be merged only after that.",
+        "> **A human reviews this pull request only when it needs no rebase and all its"
+        " checks pass.**",
+        "",
+        f"**{problem} {base}:** rebase it.",
         "",
         "```bash",
         f"git fetch https://github.com/{repo}.git {base}",
