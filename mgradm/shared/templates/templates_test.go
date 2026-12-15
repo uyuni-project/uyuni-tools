@@ -325,6 +325,29 @@ ADMIN_LAST_NAME=Admin`,
 			template: PodmanServiceEnvironmentTemplateData{},
 			expected: "",
 		},
+		{
+			name: "EnablePostgresTemplateData",
+			template: EnablePostgresTemplateData{
+				BackupDir: "/var/lib/pgsql/backup",
+			},
+			expected: "",
+		},
+		{
+			name: "RestorePostgresTemplateData",
+			template: RestorePostgresTemplateData{
+				Datadir:    "/var/lib/pgsql/data",
+				Basebackup: "/var/lib/pgsql/backup/base.tar.gz",
+			},
+			expected: "",
+		},
+		{
+			name: "SplitContainerSettingsScriptTemplateData",
+			template: SplitContainerSettingsScriptTemplateData{
+				DBHost:       "db",
+				ReportDBHost: "reportdb",
+			},
+			expected: "",
+		},
 	}
 
 	for _, tt := range tests {
