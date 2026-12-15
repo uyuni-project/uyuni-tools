@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-10 14:23+0100\n"
-"PO-Revision-Date: 2026-09-18 13:13+0000\n"
+"PO-Revision-Date: 2026-12-15 19:21+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrctl/ca/>\n"
 "Language: ca\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: mgrctl/cmd/api/api.go:26
 msgid "JSON over HTTP API helper tool"
@@ -179,15 +179,14 @@ msgstr "Stdin és un TTY"
 
 #: mgrctl/cmd/exec/exec.go:85 mgrctl/cmd/exec/exec.go:88
 msgid "failed retrieving namespace"
-msgstr ""
+msgstr "no s'ha pogut recuperar l'espai de noms"
 
 #: mgrctl/cmd/exec/exec.go:112
 msgid "Command failed"
 msgstr "Ha fallat l'ordre"
 
 #: mgrctl/cmd/exec/exec.go:117
-#, fuzzy, javascript-format
-#| msgid "cannot write"
+#, javascript-format
 msgid "cannot execute %s"
 msgstr "no es pot escriure"
 
@@ -206,46 +205,46 @@ msgstr "S'està executant %s"
 
 #: mgrctl/cmd/get/dataprocessor.go:36
 msgid "data processor only supports slices of structs"
-msgstr ""
+msgstr "el processador de dades només admet talls d'estructura"
 
 #: mgrctl/cmd/get/dataprocessor.go:78
 msgid "sorting on field %q is not supported"
-msgstr ""
+msgstr "no s'admet l'ordenació en el camp %q"
 
 #: mgrctl/cmd/get/dataprocessor.go:110
 msgid "invalid filter on %[1]q: %[2]w"
-msgstr ""
+msgstr "filtre no vàlid a %[1]q: %[2]w"
 
 #: mgrctl/cmd/get/dataprocessor.go:155
 msgid "unsupported field %[1]q; supported fields: %[2]s"
-msgstr ""
+msgstr "camp no admès %[1]q; camps admesos: %[2]s"
 
 #: mgrctl/cmd/get/dataprocessor.go:189 mgrctl/cmd/get/dataprocessor.go:269
 #, javascript-format
 msgid "unsupported type %s"
-msgstr ""
+msgstr "tipus %s no suportat"
 
 #: mgrctl/cmd/get/dataprocessor.go:210
 #, javascript-format
 msgid "operator %s is only supported on string fields"
-msgstr ""
+msgstr "l'operador %s només és compatible amb camps de cadenes"
 
 #: mgrctl/cmd/get/dataprocessor.go:231
 msgid "unsupported operator %q"
-msgstr ""
+msgstr "operador no suportat %q"
 
 #: mgrctl/cmd/get/dataprocessor.go:265
 #, javascript-format
 msgid "operator %s is not supported on boolean fields"
-msgstr ""
+msgstr "l'operador %s no està admès en camps booleans"
 
 #: mgrctl/cmd/get/dataprocessor.go:335
 msgid "invalid date or timestamp %q (YYYY-MM-DDTHH:MM:SS with optional timezone offset)"
-msgstr ""
+msgstr "data o marca horària %q no vàlids (YYYY-MM-DDTHH:MM:SS amb desplaçament opcional de la zona horària)"
 
 #: mgrctl/cmd/get/get.go:47
 msgid "Display one or many resources"
-msgstr ""
+msgstr "Mostra un o molts recursos"
 
 #: mgrctl/cmd/get/get.go:48
 msgid ""
@@ -280,6 +279,36 @@ msgid ""
 "  status.state.\n"
 "\n"
 msgstr ""
+"Mostra un o molts recursos de l'API d'Uyuni.\n"
+"\n"
+"Imprimeix una taula per defecte. Utilitzeu --output per a obtenir els objectes complets com a JSON o\n"
+"YAML, o per a seleccionar camps individuals amb columnes personalitzades, JSONPath o un Go\n"
+"plantilla.\n"
+"\n"
+"Recursos admesos:\n"
+"%[1]s\n"
+"\n"
+"Filtratge:\n"
+"  El filtratge està suportat per recursos l'API dels quals el proporciona. Actualment,\n"
+"  el sistema permet filtrar al costat del servidor; el grup del sistema no.\n"
+"\n"
+"  --filter pren una expressió KEY OPERATOR VALUE, on l'OPERADOR és un de\n"
+"  ., !., , !, ,, <, >,, ,. El i! els operadors busquen el terme\n"
+"  en el valor i només es pot utilitzar en els valors de cadena.\n"
+"  Les claus disponibles són els noms de camp a la sortida JSON del recurs.\n"
+"\n"
+"  Els camps de data com ara s'han de filtrar utilitzant una data o una marca de temps a\n"
+"  Format ISO-8601 com «2026-11-23» o «2026-11-23T12:34:56».\n"
+"  Les marques de temps poden tenir un desplaçament opcional de la zona horària o la lletra 'Z'\n"
+"  indicant UTC.\n"
+"\n"
+"  Els camps booleans s'han de filtrar amb un «veritable» o «fals» que no distingeixi les majúscules i minúscules.\n"
+"\n"
+"Noms dels camps:\n"
+"  custom-columns usa els noms dels camps Go, com ara Nom o Estat.Estat, mentre\n"
+"  jsonpath i go-template usen els noms dels camps JSON, com ara nom o\n"
+"  estat.estat.\n"
+"\n"
 
 #: mgrctl/cmd/get/get.go:79
 #, javascript-format
@@ -306,66 +335,85 @@ msgid ""
 "\n"
 "%s"
 msgstr ""
+"  or Imprimeix els objectes complets com JSON o YAML\n"
+"  mgrctl get system -o json\n"
+"  mgrctl get system -o yaml\n"
+"\n"
+"  the Mostra només les columnes seleccionades, utilitzant els noms dels camps Go\n"
+"  mgrctl get system -o custom-columns,ID:ID,NAME:Name\n"
+"\n"
+"  the Llegeix la mateixa definició de columna des d'un fitxer, un parell HEADER:FIELD per línia\n"
+"  mgrctl get system -o custom-columns-file../columns.txt\n"
+"\n"
+"  the Imprimeix un sol camp de cada sistema, utilitzant els noms dels camps JSON\n"
+"  mgrctl get system -o jsonpath''{.items[*].id}'\n"
+"\n"
+"  a Imprimeix una línia per sistema amb una plantilla Go\n"
+"  mgrctl get system -o go-template='{{range .items}}{{.id}} {{.name}}{{\"\n"
+"\"}}{{end}}\"\n"
+"\n"
+"  the Llegeix la mateixa plantilla Go des d'un fitxer\n"
+"  mgrctl get system -o go-template-file../template.tmpl\n"
+"\n"
+"%s"
 
 #: mgrctl/cmd/get/get.go:108
 msgid "Filter expression, e.g. extra_pkg_count>0"
-msgstr ""
+msgstr "Expressió de filtre, p. ex. extrapkgcount00"
 
 #: mgrctl/cmd/get/get.go:109
 msgid "Field to sort results by"
-msgstr ""
+msgstr "Camp per ordenar els resultats"
 
 #: mgrctl/cmd/get/get.go:111
 msgid "Sort in descending order"
-msgstr ""
+msgstr "Ordena en ordre descendent"
 
 #: mgrctl/cmd/get/get.go:113
 msgid "Page number for paginated results, starting at 1"
-msgstr ""
+msgstr "Número de pàgina per als resultats paginats, començant a 1"
 
 #: mgrctl/cmd/get/get.go:114
 msgid "Number of items per page, 0 for no paging"
-msgstr ""
+msgstr "Nombre d'elements per pàgina, 0 per a sense paginació"
 
 #: mgrctl/cmd/get/get.go:122
 msgid "page number has to be greater or equal to 1"
-msgstr ""
+msgstr "el número de pàgina ha de ser més gran o igual a 1"
 
 #: mgrctl/cmd/get/get.go:123
 msgid "page size has to be greater or equal to 0"
-msgstr ""
+msgstr "la mida de la pàgina ha de ser més gran o igual a 0"
 
 #: mgrctl/cmd/get/get.go:148
-#, fuzzy
-#| msgid "unable to login to the server"
 msgid "unable to initialize connection to the server"
 msgstr "no es pot iniciar sessió al servidor"
 
 #: mgrctl/cmd/get/get.go:197
 msgid "filter key cannot be empty in %q"
-msgstr ""
+msgstr "la clau de filtre no pot estar buida a %q"
 
 #: mgrctl/cmd/get/get.go:204
 msgid "invalid filter key %q: only letters, digits, underscores and dashes are allowed"
-msgstr ""
+msgstr "la clau de filtre %q no és vàlida: només es permeten lletres, dígits, guions baixos i guions"
 
 #: mgrctl/cmd/get/resource.go:106
 msgid "Fetched %[1]d items out of %[2]d total. Page %[3]d/%[4]d"
-msgstr ""
+msgstr "S'han assignat %[1]d elements de %[2]d total. Pàgina %[3]d/%[4]d"
 
 #: mgrctl/cmd/get/resource.go:163
 msgid "alias"
 msgid_plural "aliases"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "àlies"
+msgstr[1] "àlies"
 
 #: mgrctl/cmd/get/resource.go:199
 msgid "unknown resource type %[1]q; see 'mgrctl get --help' for available resource types"
-msgstr ""
+msgstr "tipus de recurs desconegut %[1]q; vegeu «mgrctl get --help» per als tipus de recursos disponibles"
 
 #: mgrctl/cmd/get/system.go:65
 msgid "List systems"
-msgstr ""
+msgstr "Sistemes de llista"
 
 #: mgrctl/cmd/get/system.go:66
 msgid ""
@@ -375,22 +423,23 @@ msgid ""
 "  # Show the first page of ten systems\n"
 "  mgrctl get system --page 1 --page-size 10"
 msgstr ""
+"  Llista de sistemes que tenen paquets extra instal·lats\n"
+"  mgrctl get system --filter \"extrapkgcount\"0\"\n"
+"\n"
+"  the Mostra la primera pàgina de deu sistemes\n"
+"  mgrctl get system --page 1 --page-size 10"
 
 #: mgrctl/cmd/get/system.go:97
-#, fuzzy
-#| msgid "failed to remove the host: %s"
 msgid "failed to get the systems"
 msgstr "no s'ha pogut suprimir l'amfitrió: %s"
 
 #: mgrctl/cmd/get/systemgroup.go:35
-#, fuzzy
-#| msgid "failed to remove the host: %s"
 msgid "failed to get the system groups"
 msgstr "no s'ha pogut suprimir l'amfitrió: %s"
 
 #: mgrctl/cmd/get/systemgroup.go:53
 msgid "List system groups"
-msgstr ""
+msgstr "Llista els grups del sistema"
 
 #: mgrctl/cmd/get/systemgroup.go:54
 msgid ""
@@ -400,6 +449,11 @@ msgid ""
 "  # Sort system groups by name\n"
 "  mgrctl get systemgroup --sort-by=name"
 msgstr ""
+"  Llista tots els grups del sistema\n"
+"  mgrctl get systemgroup\n"
+"\n"
+"  Ordena els grups del sistema pel nom\n"
+"  mgrctl get systemgroup --sort-by=name"
 
 #: mgrctl/cmd/gpg/gpg.go:24
 msgid "GPG key management commands"
