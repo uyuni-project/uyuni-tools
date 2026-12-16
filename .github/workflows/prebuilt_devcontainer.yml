@@ -40,6 +40,7 @@ jobs:
           npm install -g @devcontainers/cli
           devcontainer build \
             --workspace-folder . \
+            --config .devcontainer/build/devcontainer.json \
             --image-name ghcr.io/${{ github.repository }}/devcontainer:${{ steps.meta.outputs.tag }} \
             --image-name ghcr.io/${{ github.repository }}/devcontainer:latest \
             --push

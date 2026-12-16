@@ -1,0 +1,130 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Remove the devcontainer(s), volumes and image created for this project.
+# The devcontainer CLI has no 'down' command, so this talks to the container engine directly,
+# using only commands common to docker and podman.
+
+PROJECT_LABEL="io.uyuni.devcontainer=uyuni-tools"
+VOLUME_PREFIX="uyuni-tools-"
+IMAGE="ghcr.io/uyuni-project/uyuni-tools/devcontainer"
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [options]
+
+Remove the devcontainer of the current workspace.
+
+Options:
+  --all        Remove the devcontainers of all the workspaces, not only the current one
+  --volumes    Also remove the ${VOLUME_PREFIX}* volumes (Go caches) that are no longer used
+  --images     Also remove the devcontainer image to force pulling it again
+  --dry-run    Only print what would be removed
+  -h, --help   Show this help
+
+The container engine is taken from \$DEVCONTAINER_DOCKER_PATH, or else docker, or else podman.
+EOF
+}
+
+ALL=0
+VOLUMES=0
+IMAGES=0
+DRY_RUN=0
+for arg in "$@"; do
+    case "$arg" in
+        --all) ALL=1 ;;
+        --volumes) VOLUMES=1 ;;
+        --images) IMAGES=1 ;;
+        --dry-run) DRY_RUN=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "Unknown option: $arg" >&2; usage >&2; exit 2 ;;
+    esac
+done
+
+if [ -n "${DEVCONTAINER_DOCKER_PATH:-}" ]; then
+    ENGINE="$DEVCONTAINER_DOCKER_PATH"
+elif command -v docker >/dev/null 2>&1; then
+    ENGINE=docker
+elif command -v podman >/dev/null 2>&1; then
+    ENGINE=podman
+else
+    echo "No container engine found: install docker or podman or set DEVCONTAINER_DOCKER_PATH" >&2
+    exit 1
+fi
+
+# Run a destructive command, or only print it for a dry run.
+run() {
+    if [ "$DRY_RUN" -eq 1 ]; then
+        echo "[dry-run] $ENGINE $*"
+    else
+        "$ENGINE" "$@"
+    fi
+}
+
+NL='
+'
+STATUS=0
+
+# Containers to remove: full IDs, one per line.
+if [ "$ALL" -eq 1 ]; then
+    # The project label, plus containers created before the label was added: those are
+    # devcontainers (devcontainer.local_folder label) running the project image.
+    CONTAINERS="$("$ENGINE" ps -a -q --no-trunc --filter "label=$PROJECT_LABEL"; \
+        "$ENGINE" ps -a -q --no-trunc --filter "label=devcontainer.local_folder" --filter "ancestor=$IMAGE:latest")"
+else
+    ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+    CONTAINERS="$("$ENGINE" ps -a -q --no-trunc --filter "label=devcontainer.local_folder=$ROOT")"
+fi
+# Sort and deduplicate, dropping empty lines
+CONTAINERS="$(printf '%s\n' "$CONTAINERS" | sed '/^$/d' | sort -u)"
+
+if [ -z "$CONTAINERS" ]; then
+    echo "No devcontainer to remove"
+else
+    echo "Removing devcontainer(s):"
+    for id in $CONTAINERS; do
+        echo "  $id"
+        run rm -f "$id" >/dev/null || STATUS=1
+    done
+fi
+
+if [ "$VOLUMES" -eq 1 ]; then
+    VOLS="$("$ENGINE" volume ls -q --filter "name=$VOLUME_PREFIX" | grep "^$VOLUME_PREFIX" || true)"
+    if [ -z "$VOLS" ]; then
+        echo "No ${VOLUME_PREFIX}* volume to remove"
+    fi
+    for vol in $VOLS; do
+        # Containers still using the volume, ignoring the ones that are being removed
+        # (they are still listed on a dry run).
+        USERS=""
+        for user in $("$ENGINE" ps -a -q --no-trunc --filter "volume=$vol"); do
+            case "$NL$CONTAINERS$NL" in
+                *"$NL$user$NL"*) ;;
+                *) USERS="$USERS $user" ;;
+            esac
+        done
+        if [ -n "$USERS" ]; then
+            echo "Keeping volume $vol: used by$USERS"
+            continue
+        fi
+        echo "Removing volume $vol"
+        run volume rm "$vol" >/dev/null || STATUS=1
+    done
+fi
+
+if [ "$IMAGES" -eq 1 ]; then
+    # Remove by reference (one per tag) since an image ID with several tags cannot be removed.
+    IMAGE_REFS="$("$ENGINE" images --format '{{.Repository}}:{{.Tag}}' "$IMAGE" | sort -u)"
+    if [ -z "$IMAGE_REFS" ]; then
+        echo "No devcontainer image to remove"
+    fi
+    for img in $IMAGE_REFS; do
+        echo "Removing image $img"
+        # This fails if a container still uses the image, which is reported but not fatal.
+        run image rm "$img" >/dev/null || { echo "Failed to remove image $img" >&2; STATUS=1; }
+    done
+fi
+
+exit "$STATUS"

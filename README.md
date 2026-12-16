@@ -54,6 +54,11 @@ If using git worktrees, ensure that the `.envrc` is copied into each worktree an
 
 Using the wrappers automatically installs the `pre-commit` hooks.
 
+### Cleaning up
+
+The Go module and build caches are stored in the `uyuni-tools-gomod` and `uyuni-tools-gobuild` volumes shared by all the devcontainers of the project.
+Use `env/dc-clean` to remove the devcontainer of the current workspace.
+
 ## Install pre-commit hooks
 
 [pre-commit](https://pre-commit.com) helps validating the code before submitting it.

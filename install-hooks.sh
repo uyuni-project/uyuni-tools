@@ -3,6 +3,11 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+# Ignore when running in worktrees
+if test ! -d .git/hooks; then
+  exit 0
+fi
+
 cat >.git/hooks/pre-commit <<'EOF'
 #!/usr/bin/bash
 ARGS=(hook-impl --config=.pre-commit-config.yaml --hook-type=pre-commit)
