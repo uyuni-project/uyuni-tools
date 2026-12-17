@@ -8,7 +8,6 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/rs/zerolog/log"
 	. "github.com/uyuni-project/uyuni-tools/shared/l10n"
 
 	"github.com/spf13/cobra"
@@ -99,7 +98,7 @@ func getContainerNames(_ *cobra.Command, args []string, _ string) ([]string, cob
 			cnx := shared.NewConnection("kubectl", "", kubernetes.ProxyFilter)
 			podName, err := cnx.GetPodName()
 			if err != nil {
-				log.Fatal().Err(err)
+				return nil, cobra.ShellCompDirectiveError
 			}
 			return []string{podName}, cobra.ShellCompDirectiveNoFileComp
 		} else if len(args) == 1 {
@@ -123,7 +122,12 @@ func getNames(cmd *exec.Cmd, cmdResultSeparator string, namesPrefix string) []st
 		return nil
 	}
 
-	names := strings.Split(strings.TrimSpace(string(out)), cmdResultSeparator)
+	trimmed := strings.TrimSpace(string(out))
+	if trimmed == "" {
+		return nil
+	}
+
+	names := strings.Split(trimmed, cmdResultSeparator)
 	if namesPrefix == "" {
 		return names
 	}

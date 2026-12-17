@@ -30,7 +30,7 @@ func kubernetesLogs(
 	}
 	namespace, errNamespace := cnx.GetNamespace("")
 	if errNamespace != nil {
-		return utils.Errorf(err, L("failed to find proxy deployment namespace"))
+		return utils.Errorf(errNamespace, L("failed to find proxy deployment namespace"))
 	}
 
 	commandArgs := []string{"logs", "-n", namespace}
