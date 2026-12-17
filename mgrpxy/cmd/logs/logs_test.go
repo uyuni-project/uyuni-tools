@@ -5,6 +5,7 @@
 package logs
 
 import (
+	"os/exec"
 	"testing"
 
 	"github.com/spf13/cobra"
@@ -40,4 +41,64 @@ func TestParamsParsing(t *testing.T) {
 
 	cmd.SetArgs(args)
 	testutils.AssertNoError(t, "command failed: ", cmd.Execute())
+}
+
+func TestGetNames(t *testing.T) {
+	tests := []struct {
+		name      string
+		cmd       *exec.Cmd
+		separator string
+		prefix    string
+		expected  []string
+	}{
+		{
+			name:      "empty output without prefix",
+			cmd:       exec.Command("printf", ""),
+			separator: " ",
+			prefix:    "",
+			expected:  nil,
+		},
+		{
+			name:      "whitespace-only output without prefix",
+			cmd:       exec.Command("printf", "   \n\t "),
+			separator: "\n",
+			prefix:    "",
+			expected:  nil,
+		},
+		{
+			name:      "empty output with prefix",
+			cmd:       exec.Command("printf", ""),
+			separator: "\n",
+			prefix:    "uyuni",
+			expected:  nil,
+		},
+		{
+			name:      "non-empty output without prefix",
+			cmd:       exec.Command("printf", "httpd squid ssh\n"),
+			separator: " ",
+			prefix:    "",
+			expected:  []string{"httpd", "squid", "ssh"},
+		},
+		{
+			name:      "non-empty output with prefix",
+			cmd:       exec.Command("printf", "uyuni-proxy-httpd\nother-container\nuyuni-proxy-ssh\n"),
+			separator: "\n",
+			prefix:    "uyuni",
+			expected:  []string{"uyuni-proxy-httpd", "uyuni-proxy-ssh"},
+		},
+		{
+			name:      "command error returns nil",
+			cmd:       exec.Command("false"),
+			separator: " ",
+			prefix:    "",
+			expected:  nil,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got := getNames(tc.cmd, tc.separator, tc.prefix)
+			testutils.AssertEquals(t, "unexpected names", tc.expected, got)
+		})
+	}
 }
