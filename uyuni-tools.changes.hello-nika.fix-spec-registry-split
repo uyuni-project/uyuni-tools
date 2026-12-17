@@ -1,0 +1,1 @@
+- Fix default registry split in spec file for Debian and Ubuntu builds (gh#uyuni-project/uyuni-tools#860)
