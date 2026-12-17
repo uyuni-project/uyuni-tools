@@ -14,6 +14,7 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
+	"github.com/uyuni-project/uyuni-tools/shared/kubernetes"
 	"github.com/uyuni-project/uyuni-tools/shared/podman"
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
 	"github.com/uyuni-project/uyuni-tools/shared/types"
@@ -163,6 +164,127 @@ func TestHostInferredCopy(t *testing.T) {
 	err = cnx.Copy("/tmp/myanotherfile", "server:", "", "")
 	testutils.AssertNoError(t, "Copy returned error", err)
 	testutils.AssertEquals(t, "Expected args", []string{"/tmp/myanotherfile", "myanotherfile"}, capturedArgs)
+}
+
+func TestCopyFromContainer(t *testing.T) {
+	const podmanExec = "podman exec uyuni-server "
+
+	tests := []struct {
+		name     string
+		backend  string
+		src      string
+		failing  string
+		expected []string
+		wantErr  string
+	}{
+		{
+			name:    "podman",
+			backend: "podman",
+			src:     "server:/var/log/link.log",
+			expected: []string{
+				podmanExec + "test -f /var/log/link.log",
+				podmanExec + "readlink -f /var/log/link.log",
+				podmanExec + "mktemp -d",
+				podmanExec + "cp -p /var/log/real.log /tmp/tmp.abc/real.log",
+				"podman cp uyuni-server:/tmp/tmp.abc/real.log /tmp/link.log",
+				podmanExec + "rm -rf /tmp/tmp.abc",
+			},
+		},
+		{
+			name:     "kubectl",
+			backend:  "kubectl",
+			src:      "server:/var/log/link.log",
+			expected: []string{"kubectl cp -c uyuni -n uyuni-ns uyuni-ns/uyuni-0:/var/log/link.log /tmp/link.log"},
+		},
+		{
+			name:    "snapshot removed after a failed copy",
+			backend: "podman",
+			src:     "server:/var/log/link.log",
+			failing: "podman cp",
+			expected: []string{
+				podmanExec + "test -f /var/log/link.log",
+				podmanExec + "readlink -f /var/log/link.log",
+				podmanExec + "mktemp -d",
+				podmanExec + "cp -p /var/log/real.log /tmp/tmp.abc/real.log",
+				"podman cp uyuni-server:/tmp/tmp.abc/real.log /tmp/link.log",
+				podmanExec + "rm -rf /tmp/tmp.abc",
+			},
+			wantErr: "podman cp failed",
+		},
+		{
+			name:    "directory",
+			backend: "podman",
+			src:     "server:/var/log/link.log",
+			failing: podmanExec + "test",
+			expected: []string{
+				podmanExec + "test -f /var/log/link.log",
+				"podman cp uyuni-server:/var/log/link.log /tmp/link.log",
+			},
+		},
+		{
+			name:    "no temporary directory",
+			backend: "podman",
+			src:     "server:/var/log/link.log",
+			failing: podmanExec + "mktemp",
+			expected: []string{
+				podmanExec + "test -f /var/log/link.log",
+				podmanExec + "readlink -f /var/log/link.log",
+				podmanExec + "mktemp -d",
+				"podman cp uyuni-server:/var/log/link.log /tmp/link.log",
+			},
+		},
+		{
+			name:    "no space for the snapshot",
+			backend: "podman",
+			src:     "server:/var/log/link.log",
+			failing: podmanExec + "cp",
+			expected: []string{
+				podmanExec + "test -f /var/log/link.log",
+				podmanExec + "readlink -f /var/log/link.log",
+				podmanExec + "mktemp -d",
+				podmanExec + "cp -p /var/log/real.log /tmp/tmp.abc/real.log",
+				podmanExec + "rm -rf /tmp/tmp.abc",
+				"podman cp uyuni-server:/var/log/link.log /tmp/link.log",
+			},
+		},
+		{
+			name:     "relative path",
+			backend:  "podman",
+			src:      "server:link.log",
+			expected: []string{"podman cp uyuni-server:link.log /tmp/link.log"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var commands []string
+			setRunnerHandler(t, func(command string, args ...string) ([]byte, error) {
+				line := strings.Join(append([]string{command}, args...), " ")
+				commands = append(commands, line)
+				if tt.failing != "" && strings.HasPrefix(line, tt.failing) {
+					return nil, fmt.Errorf("%s failed", tt.failing)
+				}
+				if strings.Contains(line, " readlink ") {
+					return []byte("/var/log/real.log\n"), nil
+				}
+				if strings.Contains(line, " mktemp ") {
+					return []byte("/tmp/tmp.abc\n"), nil
+				}
+				return nil, nil
+			})
+
+			cnx := NewConnection(tt.backend, "uyuni-server", kubernetes.ServerFilter)
+			cnx.command = tt.backend
+			cnx.podName = "uyuni-server"
+			if tt.backend == "kubectl" {
+				cnx.podName = "uyuni-0"
+				cnx.namespace = "uyuni-ns"
+			}
+
+			testutils.AssertError(t, tt.wantErr, cnx.Copy(tt.src, "/tmp/", "", ""))
+			testutils.AssertEquals(t, "Unexpected commands", tt.expected, commands)
+		})
+	}
 }
 
 func TestHostUserExec(t *testing.T) {
