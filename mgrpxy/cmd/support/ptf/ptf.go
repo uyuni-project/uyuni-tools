@@ -33,6 +33,9 @@ func newCmd(globalFlags *types.GlobalFlags, run shared_utils.CommandFunc[podmanP
 The support ptf podman command assumes podman is installed locally and
 the host machine is registered to SCC.
 
+PTF/Test image URLs are computed from the currently running proxy container
+images and --registry-host (or deprecated --registry).
+
 NOTE: for now installing on a remote podman is not supported!
 `),
 		Args: func(cmd *cobra.Command, args []string) error {
@@ -48,8 +51,9 @@ NOTE: for now installing on a remote podman is not supported!
 	}
 
 	utils.AddSCCFlag(podmanCmd)
-	utils.AddImageFlags(podmanCmd)
 	shared_utils.AddPTFFlag(podmanCmd)
+	shared_utils.AddPullPolicyFlag(podmanCmd)
+	shared_utils.AddRegistryFlag(podmanCmd)
 	return podmanCmd
 }
 
