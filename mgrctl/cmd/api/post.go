@@ -18,32 +18,46 @@ import (
 	"github.com/uyuni-project/uyuni-tools/shared/utils"
 )
 
+func parsePostData(options []string) (map[string]interface{}, error) {
+	if len(options) == 0 {
+		return nil, nil
+	}
+
+	var data map[string]interface{}
+	if len(options) == 1 {
+		if err := json.Unmarshal([]byte(options[0]), &data); err == nil {
+			return data, nil
+		}
+		log.Debug().Msg("Failed to decode parameters as JSON, assuming key=value pairs")
+	} else {
+		log.Debug().Msg("Multiple options specified, assuming non JSON data")
+	}
+
+	data = map[string]interface{}{}
+	for _, o := range options {
+		key, value, ok := strings.Cut(o, "=")
+		if !ok {
+			return nil, fmt.Errorf(L("invalid parameter %q: expected key=value"), o)
+		}
+		data[key] = value
+	}
+	return data, nil
+}
+
 func runPost(_ *types.GlobalFlags, flags *apiFlags, _ *cobra.Command, args []string) error {
 	log.Debug().Msgf("Running POST command %s", args[0])
+	path := args[0]
+	data, err := parsePostData(args[1:])
+	if err != nil {
+		return err
+	}
+
 	client, err := api.Init(&flags.ConnectionDetails)
 	if err == nil {
 		err = client.Login()
 	}
 	if err != nil {
 		return utils.Errorf(err, L("unable to login to the server"))
-	}
-
-	path := args[0]
-	options := args[1:]
-
-	var data map[string]interface{}
-
-	if len(options) > 1 {
-		log.Debug().Msg("Multiple options specified, assuming non JSON data")
-		data = map[string]interface{}{}
-		for _, o := range options {
-			s := strings.SplitN(o, "=", 2)
-			data[s[0]] = s[1]
-		}
-	} else {
-		if err := json.NewDecoder(strings.NewReader(args[1])).Decode(&data); err != nil {
-			log.Debug().Msg("Failed to decode parameters as JSON, assuming key=value pairs")
-		}
 	}
 
 	res, err := api.Post[interface{}](client, path, data)
@@ -56,7 +70,7 @@ func runPost(_ *types.GlobalFlags, flags *apiFlags, _ *cobra.Command, args []str
 	}
 	out, err := json.MarshalIndent(res.Result, "", "  ")
 	if err != nil {
-		log.Fatal().Err(err)
+		return err
 	}
 	fmt.Print(string(out))
 
