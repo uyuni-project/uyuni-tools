@@ -15,6 +15,7 @@ import (
 
 func TestParamsParsing(t *testing.T) {
 	args := flagstests.UpgradeFlagsTestArgs()
+	args = append(args, flagstests.NodeExporterFlagTestArgs...)
 	args = append(args, flagstests.PodmanFlagsTestArgs...)
 
 	// Test function asserting that the args are properly parsed
@@ -23,6 +24,7 @@ func TestParamsParsing(t *testing.T) {
 	) error {
 		flagstests.AssertPodmanInstallFlags(t, &flags.Podman)
 		flagstests.AssertUpgradeFlags(t, &flags.ServerFlags)
+		flagstests.AssertNodeExporterFlag(t, &flags.NodeExporter)
 		return nil
 	}
 

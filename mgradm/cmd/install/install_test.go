@@ -17,6 +17,7 @@ import (
 func TestParamsParsing(t *testing.T) {
 	args := flagstests.InstallFlagsTestArgs()
 	args = append(args, flagstests.MirrorFlagTestArgs...)
+	args = append(args, flagstests.NodeExporterFlagTestArgs...)
 	args = append(args, flagstests.PodmanFlagsTestArgs...)
 	args = append(args, "srv.fq.dn")
 
@@ -26,6 +27,7 @@ func TestParamsParsing(t *testing.T) {
 	) error {
 		flagstests.AssertMirrorFlag(t, flags.Mirror)
 		flagstests.AssertInstallFlags(t, &flags.ServerFlags)
+		flagstests.AssertNodeExporterFlag(t, &flags.NodeExporter)
 		flagstests.AssertPodmanInstallFlags(t, &flags.Podman)
 		testutils.AssertEquals(t, "Wrong FQDN", "srv.fq.dn", args[0])
 		return nil

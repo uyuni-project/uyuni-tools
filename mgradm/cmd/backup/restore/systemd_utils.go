@@ -115,7 +115,7 @@ func generateDefaultSystemdServices(flags *shared.Flagpole) error {
 
 	return errors.Join(
 		podman.GenerateUpgradeServerEnvironmentFile(),
-		podman.GenerateSystemdService(systemd, serverImage, adm_utils.InstallationFlags{}, []string{}, ""),
+		podman.GenerateSystemdService(systemd, serverImage, adm_utils.InstallationFlags{}, []string{}, "", 0),
 		pgsql.GenerateCustomConfig(""),
 		pgsql.GeneratePgsqlSystemdService(systemd, dbImage),
 		systemd.ReloadDaemon(false),

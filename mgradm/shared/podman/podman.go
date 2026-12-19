@@ -107,9 +107,9 @@ func updateServerCATrust(cnx *shared.Connection) error {
 }
 
 // getExposedPorts returns the port exposed.
-func getExposedPorts(debug bool) []types.PortMap {
+func getExposedPorts(debug bool, nodeExporterPort int) []types.PortMap {
 	ports := utils.GetServerPorts(debug)
-	ports = append(ports, utils.TCPPodmanPorts...)
+	ports = append(ports, utils.NewNodeExporterPortMap(nodeExporterPort))
 	return ports
 }
 
@@ -197,7 +197,9 @@ func GenerateUpgradeServerEnvironmentFile() error {
 }
 
 // GenerateServerSystemdService creates the server systemd service file.
-func GenerateServerSystemdService(mirrorPath string, debug bool) error {
+//
+// The node exporter is published on the given host port, or on the default one if it is 0.
+func GenerateServerSystemdService(mirrorPath string, debug bool, nodeExporterPort int) error {
 	args := podman.GetCommonParams()
 
 	volumes := utils.ServerVolumeMounts
@@ -205,7 +207,7 @@ func GenerateServerSystemdService(mirrorPath string, debug bool) error {
 		volumes = append(volumes, types.VolumeMount{MountPath: "/mirror", Name: mirrorPath})
 	}
 
-	ports := getExposedPorts(debug)
+	ports := getExposedPorts(debug, nodeExporterPort)
 	if _, err := exec.LookPath("csp-billing-adapter"); err == nil {
 		ports = append(ports, utils.NewPortMap(18888))
 		args = append(args, "-e ISPAYG=1")
@@ -261,6 +263,7 @@ func GenerateSystemdService(
 	flags adm_utils.InstallationFlags,
 	podmanArgs []string,
 	mirrorPath string,
+	nodeExporterPort int,
 ) error {
 	err := podman.SetupNetwork(false)
 	if err != nil {
@@ -283,7 +286,7 @@ func GenerateSystemdService(
 	}
 
 	log.Info().Msg(L("Enabling system service"))
-	if err := GenerateServerSystemdService(mirrorPath, flags.Debug.Java); err != nil {
+	if err := GenerateServerSystemdService(mirrorPath, flags.Debug.Java, nodeExporterPort); err != nil {
 		return err
 	}
 
@@ -445,6 +448,7 @@ func Upgrade(
 	salineFlags adm_utils.SalineFlags,
 	pgsqlFlags types.PgsqlFlags,
 	tftpdFlags adm_utils.TFTPDFlags,
+	nodeExporterPort int,
 ) error {
 	// Calling cloudguestregistryauth only makes sense if using the cloud provider registry.
 	// This check assumes users won't use custom registries that are not the cloud provider one on a cloud image.
@@ -592,7 +596,7 @@ func Upgrade(
 		return err
 	}
 
-	if err := UpdateServerSystemdService(); err != nil {
+	if err := UpdateServerSystemdService(nodeExporterPort); err != nil {
 		return err
 	}
 
@@ -678,14 +682,31 @@ func getMirrorPath(definition []byte) string {
 	return mirrorPath
 }
 
+// getNodeExporterPort returns the host port the node exporter is published on or 0 if it is not.
+func getNodeExporterPort(definition []byte) int {
+	finder := regexp.MustCompile(fmt.Sprintf(`-p +(\d+):%d[[:space:]]`, utils.NodeExporterPort))
+	submatches := finder.FindSubmatch(definition)
+	if len(submatches) == 2 {
+		if port, err := strconv.Atoi(string(submatches[1])); err == nil {
+			return port
+		}
+	}
+	return 0
+}
+
 // UpdateServerSystemdService refreshes the server systemd service file.
-func UpdateServerSystemdService() error {
+//
+// The node exporter port of the current service is kept unless nodeExporterPort is set.
+func UpdateServerSystemdService(nodeExporterPort int) error {
 	out, err := runCmdOutput(zerolog.DebugLevel, "systemctl", "cat", podman.ServerService)
 	if err != nil {
 		return utils.Errorf(err, "failed to get %s systemd service definition", podman.ServerService)
 	}
 
-	return GenerateServerSystemdService(getMirrorPath(out), hasDebugPorts(out))
+	if nodeExporterPort == 0 {
+		nodeExporterPort = getNodeExporterPort(out)
+	}
+	return GenerateServerSystemdService(getMirrorPath(out), hasDebugPorts(out), nodeExporterPort)
 }
 
 // RunSplitContainerSettings migrate to separate postgres container.
