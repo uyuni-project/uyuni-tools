@@ -42,12 +42,12 @@ restore_command = '/usr/bin/cp /var/lib/pgsql/backup/%f %p'
 	testutils.AssertNoError(t, "ParsePostgresConfig failed", err)
 
 	expected := map[string]string{
-		"listen_addresses": "'*'",
+		"listen_addresses": "*",
 		"port":             "5432",
 		"max_connections":  "100",
 		"archive_mode":     "on",
-		"archive_command":  "'/usr/bin/smdba-pgarchive --source \"%p\" --destination \"/var/lib/pgsql/backup/%f\"'",
-		"restore_command":  "'/usr/bin/cp /var/lib/pgsql/backup/%f %p'",
+		"archive_command":  "/usr/bin/smdba-pgarchive --source \"%p\" --destination \"/var/lib/pgsql/backup/%f\"",
+		"restore_command":  "/usr/bin/cp /var/lib/pgsql/backup/%f %p",
 	}
 
 	testutils.AssertEquals(t, "config mismatch", expected, config)
@@ -85,10 +85,10 @@ port = 5432
 	testutils.AssertNoError(t, "ParsePostgresConfig failed", err)
 
 	expected := map[string]string{
-		"listen_addresses": "'*'",
+		"listen_addresses": "*",
 		"port":             "5433",
 		"archive_mode":     "on",
-		"archive_command":  "'/usr/bin/smdba-pgarchive --source \"%p\" --destination \"/var/lib/pgsql/backup/%f\"'",
+		"archive_command":  "/usr/bin/smdba-pgarchive --source \"%p\" --destination \"/var/lib/pgsql/backup/%f\"",
 	}
 
 	testutils.AssertEquals(t, "config mismatch", expected, config)

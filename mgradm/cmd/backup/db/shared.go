@@ -49,8 +49,11 @@ func ParsePostgresConfig() (map[string]string, error) {
 		parts := strings.SplitN(line, "=", 2)
 		if len(parts) == 2 {
 			key := strings.TrimSpace(parts[0])
-			// Remove inline comments and quotes
-			value := strings.Trim(strings.Split(parts[1], "#")[0], " ")
+			// Drop the inline comment and the surrounding whitespace, then
+			// remove one layer of single quotes: PostgreSQL accepts quoted
+			// values in postgresql.conf and counts tabs as whitespace.
+			value := strings.TrimSpace(strings.SplitN(parts[1], "#", 2)[0])
+			value = strings.Trim(value, "'")
 			config[key] = value
 		}
 	}
