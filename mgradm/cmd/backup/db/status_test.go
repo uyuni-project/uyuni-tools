@@ -49,6 +49,16 @@ func TestStatus(t *testing.T) {
 			},
 		},
 		{
+			name:           "Enabled with archive_mode always",
+			archiveMode:    "always",
+			archiveCommand: ArchiveCommand(),
+			mountPresent:   true,
+			volumePresent:  true,
+			runnerOutput: map[string][]string{
+				"psql": {"always", strings.Trim(ArchiveCommand(), "'")},
+			},
+		},
+		{
 			name:           "Disabled",
 			archiveMode:    "off",
 			archiveCommand: ArchiveCommand(),
@@ -194,5 +204,19 @@ func TestStatus(t *testing.T) {
 			// Run CheckStatus
 			testutils.AssertError(t, tc.expectError, CheckStatus())
 		})
+	}
+}
+
+func TestArchiveModeEnabled(t *testing.T) {
+	cases := map[string]bool{
+		"on":     true,
+		"always": true,
+		" on ":   true,
+		"off":    false,
+		"":       false,
+		"OFF":    false,
+	}
+	for mode, expected := range cases {
+		testutils.AssertEquals(t, "unexpected result for archive_mode "+mode, expected, archiveModeEnabled(mode))
 	}
 }

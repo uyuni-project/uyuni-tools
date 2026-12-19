@@ -70,12 +70,20 @@ func CheckStatus() error {
 	return nil
 }
 
+// archiveModeEnabled returns whether an archive_mode value leaves the WAL archiver
+// enabled. archive_mode is an enum: off, on and always are all accepted by
+// PostgreSQL, and only off disables archiving.
+func archiveModeEnabled(mode string) bool {
+	mode = strings.TrimSpace(mode)
+	return mode == "on" || mode == "always"
+}
+
 func checkStatusSQL(cnx *shared.Connection) error {
 	out, err := cnx.Exec("/usr/bin/psql", "-U", "postgres", "-tAc", "SHOW archive_mode;")
 	if err != nil {
 		return err
 	}
-	if strings.TrimSpace(string(out)) != "on" {
+	if !archiveModeEnabled(string(out)) {
 		return ErrArchiveModeOff
 	}
 
@@ -95,10 +103,10 @@ func checkStatusFile() error {
 		return err
 	}
 
-	if val, ok := config["archive_mode"]; !ok || val != "on" {
+	if val, ok := config["archive_mode"]; !ok || !archiveModeEnabled(val) {
 		return ErrArchiveModeOff
 	}
-	if val, ok := config["archive_command"]; !ok || val != ArchiveCommand() {
+	if val, ok := config["archive_command"]; !ok || val != strings.Trim(ArchiveCommand(), "'") {
 		log.Trace().Msgf("archive_command: \"%s\"", config["archive_command"])
 		log.Trace().Msgf("expected_command: \"%s\"", ArchiveCommand())
 		return ErrArchiveCommandMisconfigured
