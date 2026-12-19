@@ -52,6 +52,9 @@ NOTE: installing on a remote podman is not supported yet!
 	adm_utils.AddMirrorFlag(cmd)
 	AddInstallFlags(cmd)
 	adm_utils.AddDebugFlags(cmd)
+	adm_utils.AddNodeExporterFlag(
+		cmd, utils.NodeExporterPort, L("Host port to publish the Prometheus node exporter of the server container on"),
+	)
 	podman.AddPodmanArgFlag(cmd)
 	return cmd
 }

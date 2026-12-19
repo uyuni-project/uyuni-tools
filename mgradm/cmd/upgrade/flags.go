@@ -23,6 +23,8 @@ func AddUpgradeFlags(cmd *cobra.Command) {
 	adm_utils.AddUpgradeSalineFlag(cmd)
 	_ = utils.AddFlagHelpGroup(cmd, &utils.Group{ID: "tftpd-container", Title: L("TFTPD Flags")})
 	utils.AddTFTPDFlags(cmd, true, "tftpd-container")
+	adm_utils.AddNodeExporterFlag(cmd, 0, L(`Host port to publish the Prometheus node exporter of the server container on.
+Leave it unset to keep the current one`))
 }
 
 // AddUpgradeListFlags add upgrade list flags to a command.

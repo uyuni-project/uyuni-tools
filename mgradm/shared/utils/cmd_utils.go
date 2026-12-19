@@ -213,6 +213,11 @@ func AddServerFlags(cmd *cobra.Command) {
 	_ = utils.AddFlagToHelpGroupID(cmd, "ssl-password", ssl.GeneratedFlagsGroup)
 }
 
+// AddNodeExporterFlag adds the flag setting the host port the server node exporter is published on.
+func AddNodeExporterFlag(cmd *cobra.Command, defaultPort int, usage string) {
+	cmd.Flags().Int("nodeexporter-port", defaultPort, usage)
+}
+
 func AddDebugFlags(cmd *cobra.Command) {
 	cmd.Flags().Bool("debug-java", false, L("Enable tomcat and taskomatic remote debugging"))
 }
