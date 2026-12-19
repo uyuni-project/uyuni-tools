@@ -434,6 +434,20 @@ func RunPgsqlVersionUpgrade(
 		[]string{})
 }
 
+// preparePgsqlBackupPath returns the directory the current PostgreSQL data
+// directory is moved to before a major upgrade. An existing directory is
+// refused: mv would move the data inside it and the upgrade container would
+// then be given a source path that no longer holds the data.
+func preparePgsqlBackupPath(pgsqlMountpoint string) (string, error) {
+	backupPath := path.Join(pgsqlMountpoint, "..", "_data_old")
+	if _, err := os.Stat(backupPath); err == nil {
+		return "", fmt.Errorf(L("%[1]s already exists, move it away before upgrading"), backupPath)
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return "", utils.Errorf(err, L("cannot check %s"), backupPath)
+	}
+	return backupPath, nil
+}
+
 // Upgrade will upgrade server to the image given as attribute.
 func Upgrade(
 	systemd podman.Systemd,
@@ -525,7 +539,10 @@ func Upgrade(
 			utils.EtcTLSTmpVolumeMount,
 		}
 
-		backupPath := path.Join(pgsqlMountpoint, "..", "_data_old")
+		backupPath, err := preparePgsqlBackupPath(pgsqlMountpoint)
+		if err != nil {
+			return err
+		}
 
 		if err := utils.RunCmdStdMapping(zerolog.DebugLevel, "mv", targetPath, backupPath); err != nil {
 			return utils.Errorf(err, L("cannot move %s"), targetPath)
