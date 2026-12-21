@@ -40,7 +40,7 @@ jobs:
         exit 1
     - id: changelogs
       name: Get modified changelog files
-      if: "!contains(github.event.pull_request.body, '[x] No changelog needed')"
+      if: "github.event.pull_request.user.login != 'dependabot[bot]' && !contains(github.event.pull_request.body, '[x] No changelog needed')"
       uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c #v2.3.0
       with:
         filter: '*.changes.*'
