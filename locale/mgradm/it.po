@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-10 14:23+0100\n"
-"PO-Revision-Date: 2026-12-19 20:14+0000\n"
+"PO-Revision-Date: 2026-12-21 09:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/it/>\n"
 "Language: it\n"
@@ -300,9 +300,9 @@ msgid "Aborting volume purge"
 msgstr "Interruzione dell'eliminazione del volume"
 
 #: mgradm/cmd/backup/db/disable.go:55
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Backup volume '%s' removed"
-msgstr "Volume di backup rimosso '%s'"
+msgstr "Volume di backup '%s' rimosso"
 
 #: mgradm/cmd/backup/db/disable.go:59 mgradm/cmd/backup/db/enable.go:62
 #: mgradm/cmd/backup/db/rebase.go:29
@@ -1239,22 +1239,16 @@ msgid "Installing the provided 3rd party server certificate"
 msgstr "Utilizzo dei certificati server di terze parti forniti"
 
 #: mgradm/cmd/ssl/rotate/podman.go:74
-#, fuzzy
-#| msgid "Verifying the CA key password…"
 msgid "the CA key password is required"
-msgstr "Verifica della password della chiave CA…"
+msgstr "Richiesta password della chiave CA"
 
 #: mgradm/cmd/ssl/rotate/podman.go:80
-#, fuzzy
-#| msgid "Generating the server certificate…"
 msgid "Generating a new CA and server certificate"
-msgstr "Generazione del certificato del server…"
+msgstr "Generazione del nuovo CA e certificato del server"
 
 #: mgradm/cmd/ssl/rotate/podman.go:83
-#, fuzzy
-#| msgid "Generating the server certificate…"
 msgid "Generating a new server certificate signed by the new CA"
-msgstr "Generazione del certificato del server…"
+msgstr "Generazione del nuovo certificato del server firmato dal nuovo CA"
 
 #: mgradm/cmd/ssl/rotate/podman.go:89
 msgid "Skipping the client CA trust check as --force was set"
