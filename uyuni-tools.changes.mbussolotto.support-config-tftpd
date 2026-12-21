@@ -1,0 +1,2 @@
+- Rename the TFTP container of the server to uyuni-tftp to match
+  its service and fix the mgradm support config warnings
