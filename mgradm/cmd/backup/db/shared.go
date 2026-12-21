@@ -50,7 +50,7 @@ func ParsePostgresConfig() (map[string]string, error) {
 		if len(parts) == 2 {
 			key := strings.TrimSpace(parts[0])
 			// Remove inline comments and quotes
-			value := strings.Trim(strings.Split(parts[1], "#")[0], " ")
+			value := strings.TrimSpace(strings.Split(parts[1], "#")[0])
 			config[key] = value
 		}
 	}
