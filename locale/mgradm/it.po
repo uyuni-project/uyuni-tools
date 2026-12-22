@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-10 14:23+0100\n"
-"PO-Revision-Date: 2026-12-21 09:14+0000\n"
+"PO-Revision-Date: 2026-12-22 13:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/it/>\n"
 "Language: it\n"
@@ -280,16 +280,12 @@ msgid "Disabling DB backup"
 msgstr "Disattivazione del backup del database"
 
 #: mgradm/cmd/backup/db/disable.go:25 mgradm/cmd/backup/db/enable.go:35
-#, fuzzy
-#| msgid "Database service needs to be restarted to reload backup configurations, continue"
 msgid "Database service needs to be restarted to reload backup configurations, continue?"
-msgstr "Il servizio del database deve essere riavviato per ricaricare le configurazioni di backup, continuare"
+msgstr "Il servizio del database deve essere riavviato per ricaricare le configurazioni di backup, continuare?"
 
 #: mgradm/cmd/backup/db/disable.go:27
-#, fuzzy
-#| msgid "Backing up podman configuration"
 msgid "Backup reconfiguration aborted"
-msgstr "Backup della configurazione di Podman"
+msgstr "Riconfigurazione del backup interrotta"
 
 #: mgradm/cmd/backup/db/disable.go:46
 msgid "Backup volume will be removed, continue?"
@@ -318,10 +314,8 @@ msgid "backup is already configured. Use --force to reconfigure"
 msgstr "Il backup è già configurato. Usa --force per riconfigurarlo"
 
 #: mgradm/cmd/backup/db/enable.go:37
-#, fuzzy
-#| msgid "Backing up podman configuration"
 msgid "Backup configuration aborted"
-msgstr "Backup della configurazione di Podman"
+msgstr "Configurazione del backup interrotta"
 
 #: mgradm/cmd/backup/db/enable.go:88
 #, javascript-format
@@ -349,10 +343,8 @@ msgid "Restoring DB backup"
 msgstr "Ripristino del backup del DB"
 
 #: mgradm/cmd/backup/db/restore.go:28
-#, fuzzy
-#| msgid "Restoring from backup is a destructive operation. Proceed"
 msgid "Restoring from backup is a destructive operation. Proceed?"
-msgstr "Il ripristino da backup è un’operazione distruttiva. Procedere"
+msgstr "Il ripristino da backup è un’operazione distruttiva. Procedere?"
 
 #: mgradm/cmd/backup/db/restore.go:29
 msgid "Aborting"
@@ -662,7 +654,7 @@ msgstr "Riavvio del servizio server in corso"
 
 #: mgradm/cmd/disable/disable.go:35
 msgid "Disable server services at boot without stopping them"
-msgstr ""
+msgstr "Disattivare i servizi del server all'avvio senza arrestarli"
 
 #: mgradm/cmd/distro/cp.go:38
 #, javascript-format
@@ -869,7 +861,7 @@ msgstr "Interruzione del servizio server"
 
 #: mgradm/cmd/enable/enable.go:35
 msgid "Enable server services at boot without starting them"
-msgstr ""
+msgstr "Abilita i servizi del server all'avvio senza avviarli"
 
 #: mgradm/cmd/gpg/add/gpg.go:36
 msgid "Add GPG keys for 3rd party repositories"
@@ -1201,11 +1193,11 @@ msgstr "Strumenti di gestione del server"
 
 #: mgradm/cmd/ssl/addca/addca.go:26
 msgid "Add a new root CA (phase 1 of an SSL CA rotation)"
-msgstr ""
+msgstr "Aggiungere una nuova radice CA (fase 1 della rotazione SSL del CA)"
 
 #: mgradm/cmd/ssl/addca/addca.go:27
 msgid "Add a new root CA to the trusted CA bundle without switching the server certificate."
-msgstr ""
+msgstr "Aggiungere una nuova radice CA al pacchetto delle CA attendibili senza sostituire il certificato del server."
 
 #: mgradm/cmd/ssl/addca/podman.go:28
 #, fuzzy
@@ -1215,16 +1207,16 @@ msgstr "Password per la chiave CA da generare"
 
 #: mgradm/cmd/ssl/addca/podman.go:44
 msgid "Could not read the new CA fingerprint"
-msgstr ""
+msgstr "Impossibile leggere la nuova impronta digitale del CA"
 
 #: mgradm/cmd/ssl/addca/podman.go:46
 #, javascript-format
 msgid "The new root CA (SHA-256 fingerprint %s) has been added to the trusted bundle."
-msgstr ""
+msgstr "La nuova radice CA (impronta SHA-256 %s) è stata aggiunta al pacchetto attendibile."
 
 #: mgradm/cmd/ssl/rotate/podman.go:54
 msgid "--check-only is ignored with --emergency! Proceeding with the emergency rotation"
-msgstr ""
+msgstr "--check-only è ignorato con --emergency! Avvio procedura di rotazione di emergenza"
 
 #: mgradm/cmd/ssl/rotate/podman.go:66
 #, fuzzy
@@ -1252,36 +1244,36 @@ msgstr "Generazione del nuovo certificato del server firmato dal nuovo CA"
 
 #: mgradm/cmd/ssl/rotate/podman.go:89
 msgid "Skipping the client CA trust check as --force was set"
-msgstr ""
+msgstr "Salto dell'affidabilità della CA del client poiché era stato impostato l'opzione --force"
 
 #: mgradm/cmd/ssl/rotate/podman.go:95
 msgid "failed to verify client readiness, rerun with --force to rotate without checking"
-msgstr ""
+msgstr "Impossibile verificare se i client sono pronti; rieseguire con l'opzione --force per eseguire la rotazione senza effettuare controlli"
 
 #: mgradm/cmd/ssl/rotate/podman.go:101
 msgid "some clients do not trust the new CA yet! Distribute it and retry, or use --force to skip this check"
-msgstr ""
+msgstr "Alcuni client non si fidano ancora della nuova CA! Distribuiscila e riprova, oppure usa l'opzione --force per saltare questo controllo"
 
 #: mgradm/cmd/ssl/rotate/podman.go:108
 #, javascript-format
 msgid "Clients trusting the new CA: %d"
-msgstr ""
+msgstr "I clienti si stanno affidano alla nuova CA: %d"
 
 #: mgradm/cmd/ssl/rotate/podman.go:110
 msgid "Clients not yet trusting the new CA (%[1]d): %[2]s"
-msgstr ""
+msgstr "I clienti non si affidano ancora alla nuova CA (%[1]d): %[2]s"
 
 #: mgradm/cmd/ssl/rotate/podman.go:114
 msgid "Unreachable minions (%[1]d): %[2]s"
-msgstr ""
+msgstr "Minions irraggiungibili (%[1]d): %[2]s"
 
 #: mgradm/cmd/ssl/rotate/podman.go:117
 msgid "Only Salt-managed clients are checked! Non-managed systems and proxy configurations are not verified and must be handled manually."
-msgstr ""
+msgstr "Solo i client gestiti da Salt vengono controllati! I sistemi non gestiti e le configurazioni proxy non vengono verificati e devono essere gestiti manualmente."
 
 #: mgradm/cmd/ssl/rotate/rotate.go:26
 msgid "Switch to a server certificate signed by the new CA, then drop the old CA"
-msgstr ""
+msgstr "Passaggio al certificato server firmato dalla nuova CA, eliminazione della vecchia CA"
 
 #: mgradm/cmd/ssl/rotate/rotate.go:27
 msgid ""
@@ -1289,6 +1281,9 @@ msgid ""
 "clients trust it: issue a new server (and database) certificate signed by the new CA, switch the\n"
 "services to it, and drop the old CA from the trusted bundle so only the new CA is left."
 msgstr ""
+"Seconda fase della rotazione della CA SSL, da eseguire dopo che il comando \"mgradm ssl addca\" ha aggiunto la nuova CA e i\n"
+"client ne riconoscono l'affidabilità: emettere un nuovo certificato per il server (e per il database) firmato dalla nuova CA, passare\n"
+"a tale certificato per i servizi ed eliminare la vecchia CA dai pacchetti affidabili, in modo che rimanga solo la nuova CA."
 
 #: mgradm/cmd/ssl/rotate/rotate.go:40
 #, fuzzy
@@ -1298,15 +1293,15 @@ msgstr "Password per la chiave CA da generare"
 
 #: mgradm/cmd/ssl/rotate/rotate.go:42
 msgid "Rotate even if some clients do not trust the new CA yet"
-msgstr ""
+msgstr "Esegui la rotazione nonostante alcuni client non si fidano ancora della nuova CA"
 
 #: mgradm/cmd/ssl/rotate/rotate.go:43
 msgid "Only report client readiness, without rotating"
-msgstr ""
+msgstr "Segnalazione solo dei client pronti, senza rotazione"
 
 #: mgradm/cmd/ssl/rotate/rotate.go:45
 msgid "Generate a new CA and drop the old one immediately without an overlap period (e.g. for compromised CAs)"
-msgstr ""
+msgstr "Generazione della nuova CA ed eliminazione immediata di quella precedente senza alcun periodo di sovrapposizione (es: nel caso di CA compromesse)"
 
 #: mgradm/cmd/ssl/ssl.go:20
 #, fuzzy
@@ -1325,14 +1320,12 @@ msgid "Start the server"
 msgstr "avviare il server"
 
 #: mgradm/cmd/status/podman.go:26
-#, fuzzy
-#| msgid "Server SSL certificate generated"
 msgid "Server services are enabled"
-msgstr "Certificato SSL del server generato"
+msgstr "I servizi del server sono abilitati"
 
 #: mgradm/cmd/status/podman.go:28
 msgid "Server services are disabled"
-msgstr ""
+msgstr "I servizi del server sono disabilitati"
 
 #: mgradm/cmd/status/status.go:24 mgradm/cmd/status/status.go:25
 msgid "Get the server status"
@@ -1583,7 +1576,7 @@ msgstr "impossibile analizzare %s"
 
 #: mgradm/cmd/upgrade/utils.go:52
 msgid "Legacy dual-stack IPv6 port bindings have been removed from uyuni-server.service. Please reboot the host and then run the upgrade command again"
-msgstr ""
+msgstr "I collegamenti delle porte IPv6 dual-stack legacy sono stati rimossi da uyuni-server.service. Si prega di riavviare l'host e di eseguire nuovamente il comando di aggiornamento"
 
 #: mgradm/shared/coco/coco.go:27
 msgid "Not altering the confidential computing service"
@@ -1662,15 +1655,15 @@ msgstr "mancata identificazione dell'immagine: %s"
 
 #: mgradm/shared/podman/clients.go:36
 msgid "no newly added CA found in the CA bundle; run 'mgradm ssl addca' first"
-msgstr ""
+msgstr "Nessuna CA appena aggiunta rilevata nel pacchetto CA; esegui prima il comando 'mgradm ssl addca'"
 
 #: mgradm/shared/podman/clients.go:66
 msgid "Checking whether the clients trust the new CA over Salt; this can take a moment…"
-msgstr ""
+msgstr "Verificazione se i client si affidano alla nuova CA tramite Salt; l'operazione potrebbe richiedere qualche istante…"
 
 #: mgradm/shared/podman/clients.go:75
 msgid "failed to list the minions status; is Salt available on the server?"
-msgstr ""
+msgstr "Impossibile visualizzare lo stato dei minions; Salt è disponibile sul server?"
 
 #: mgradm/shared/podman/clients.go:82
 #, fuzzy, javascript-format
@@ -1854,7 +1847,7 @@ msgstr "I segreti %[1]s e %[2]s esistono già"
 
 #: mgradm/shared/podman/services.go:84
 msgid "Server services are disabled and will not start automatically at boot"
-msgstr ""
+msgstr "I servizi del server sono disabilitati e non si avvieranno automaticamente all'avvio del sistema"
 
 #: mgradm/shared/podman/ssl.go:88
 msgid "Using provided 3rd party server certificates"
@@ -1870,7 +1863,7 @@ msgstr "Impossibile creare segreti dagli argomenti SSL forniti"
 
 #: mgradm/shared/podman/ssl.go:120
 msgid "No third-party certificate provided to import"
-msgstr ""
+msgstr "Nessun certificato di terze parti fornito per l'importazione"
 
 #: mgradm/shared/podman/ssl.go:137
 #, fuzzy
@@ -1892,7 +1885,7 @@ msgstr "Impossibile generare nuovi certificati senza una password CA. Si prega d
 
 #: mgradm/shared/podman/ssl.go:149 mgradm/shared/podman/ssl.go:240
 msgid "Generating a new self-signed root CA"
-msgstr ""
+msgstr "Creazione di una nuova radice CA autofirmata"
 
 #: mgradm/shared/podman/ssl.go:161 mgradm/shared/podman/ssl.go:251
 #, fuzzy
@@ -1914,7 +1907,7 @@ msgstr "mancata creazione della directory temporanea: %s"
 #: mgradm/shared/podman/ssl.go:205
 #, javascript-format
 msgid "The new CA is already present in the %s secret"
-msgstr ""
+msgstr "La nuova CA è già presente nel %s segreto"
 
 #: mgradm/shared/podman/ssl.go:231
 #, fuzzy
@@ -2175,7 +2168,7 @@ msgstr ""
 
 #: mgradm/shared/utils/cmd_utils.go:177 mgradm/shared/utils/cmd_utils.go:189
 msgid "Saline port"
-msgstr ""
+msgstr "Saline port"
 
 #: mgradm/shared/utils/cmd_utils.go:186
 msgid ""
