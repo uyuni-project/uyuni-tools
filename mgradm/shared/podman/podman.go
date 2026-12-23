@@ -498,6 +498,25 @@ func Upgrade(
 		return err
 	}
 
+	oldPgVersion, _ := strconv.Atoi(inspectedValues.ContainerInspectData.PgVersion)
+	newPgVersion, _ := strconv.Atoi(inspectedValues.DBInspectData.PgVersion)
+
+	// The backup directory is checked before the services are stopped: when a
+	// previous major upgrade left its data around, the upgrade has to be
+	// refused while the services are still running.
+	var pgsqlMountpoint, backupPath string
+	if newPgVersion > oldPgVersion {
+		pgsqlMountpoint, err = podman.GetVolumeMountPoint(utils.VarPgsqlDataVolumeMount.Name)
+		if err != nil {
+			return utils.Errorf(err, L("cannot find volume %s"), utils.VarPgsqlDataVolumeMount.Name)
+		}
+
+		backupPath, err = preparePgsqlBackupPath(pgsqlMountpoint)
+		if err != nil {
+			return err
+		}
+	}
+
 	hasTFTP := systemd.ServiceIsEnabled(podman.TFTPService)
 	if systemd.HasService(podman.ServerService) {
 		if !hasTFTP {
@@ -519,16 +538,8 @@ func Upgrade(
 		}()
 	}
 
-	oldPgVersion, _ := strconv.Atoi(inspectedValues.ContainerInspectData.PgVersion)
-	newPgVersion, _ := strconv.Atoi(inspectedValues.DBInspectData.PgVersion)
-
 	if newPgVersion > oldPgVersion {
 		log.Info().Msgf(L("Initiating PostgreSQL upgrade from version %[1]d to %[2]d"), oldPgVersion, newPgVersion)
-
-		pgsqlMountpoint, err := podman.GetVolumeMountPoint(utils.VarPgsqlDataVolumeMount.Name)
-		if err != nil {
-			return utils.Errorf(err, L("cannot find volume %s"), utils.VarPgsqlDataVolumeMount.Name)
-		}
 
 		targetPath := path.Join(pgsqlMountpoint, "..", "_data")
 		upgradeVolumeMounts := []types.VolumeMount{
@@ -537,11 +548,6 @@ func Upgrade(
 				Name:      targetPath,
 			},
 			utils.EtcTLSTmpVolumeMount,
-		}
-
-		backupPath, err := preparePgsqlBackupPath(pgsqlMountpoint)
-		if err != nil {
-			return err
 		}
 
 		if err := utils.RunCmdStdMapping(zerolog.DebugLevel, "mv", targetPath, backupPath); err != nil {
