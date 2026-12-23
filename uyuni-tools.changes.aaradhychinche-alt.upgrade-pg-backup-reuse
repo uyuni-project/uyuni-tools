@@ -1,0 +1,2 @@
+- mgradm upgrade: refuse to reuse a PostgreSQL backup directory
+  that already holds data, instead of nesting the data again
