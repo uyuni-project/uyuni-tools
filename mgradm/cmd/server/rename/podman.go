@@ -46,7 +46,7 @@ func renameForPodman(_ *types.GlobalFlags, flags *renameFlags, _ *cobra.Command,
 	}
 
 	// Update the service to ensure it has -e UYUNI_HOSTNAME
-	if err := adm_podman.UpdateServerSystemdService(); err != nil {
+	if err := adm_podman.UpdateServerSystemdService(0); err != nil {
 		return err
 	}
 

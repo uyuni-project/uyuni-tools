@@ -120,9 +120,20 @@ func appendPorts(ports []types.PortMap, debug bool, newPorts ...types.PortMap) [
 	return ports
 }
 
-// TCPPodmanPorts are the tcp ports required by the server on podman.
-var TCPPodmanPorts = []types.PortMap{
-	NewPortMap(9100),
+// NodeExporterPort is the port the Prometheus node exporter listens on in the server container.
+// It is also the default port it is published on the host.
+const NodeExporterPort = 9100
+
+// NewNodeExporterPortMap returns the mapping publishing the node exporter of the server container
+// on the given host port. An unset (0) host port selects the default one.
+func NewNodeExporterPortMap(hostPort int) types.PortMap {
+	if hostPort == 0 {
+		hostPort = NodeExporterPort
+	}
+	return types.PortMap{
+		Exposed: hostPort,
+		Port:    NodeExporterPort,
+	}
 }
 
 // HubXmlrpcPorts are the tcp ports required by the Hub XMLRPC API service.
