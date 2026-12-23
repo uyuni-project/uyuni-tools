@@ -164,7 +164,7 @@ func detectDistro(
 		log.Debug().Msgf("Using .treeinfo %s", treeinfopath)
 	} else {
 		return fmt.Errorf(
-			L("distribution treeinfo %s does not exists. Please provide distribution details and/or channel label"),
+			L("%s does not exist. Provide the distribution name with either --channel or both version and architecture"),
 			treeinfopath,
 		)
 	}

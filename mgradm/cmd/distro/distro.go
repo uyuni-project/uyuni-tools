@@ -60,7 +60,7 @@ Where
 * <distribution name> is the name of the distribution, by default taken from '.treeinfo' file from the media.
   If '.treeinfo' is not found or available, command line option is required and used.
 * <distribution version> is the version of the distribution, by default taken from '.treeinfo' file from the media.
-  If'.treeinfo' is not found, command line option is required and used.
+  If '.treeinfo' is not found, command line option is required and used.
 * <distribution architecture> is distribution architecture, by default taken from '.treeinfo' file from the media.
   If '.treeinfo' is not found, command line option is required and used.
 * ChannelLabel is the channel label from Uyuni server and which is to be used for this distribution;
