@@ -131,38 +131,50 @@ func TestRunPgsqlVersionUpgrade(t *testing.T) {
 
 func TestEnsureServicesRunning(t *testing.T) {
 	cases := []struct {
-		name            string
-		runningServices []string
-		expectedError   string
+		name              string
+		installedServices []string
+		runningServices   []string
+		expectedError     string
 	}{
 		{
-			name:            "both services running",
-			runningServices: []string{podman.ServerService, podman.DBService},
-			expectedError:   "",
+			name:              "both services running",
+			installedServices: []string{podman.ServerService, podman.DBService},
+			runningServices:   []string{podman.ServerService, podman.DBService},
+			expectedError:     "",
 		},
 		{
-			name:            "server stopped",
-			runningServices: []string{podman.DBService},
-			expectedError:   "cannot upgrade because the following services are not running: uyuni-server. Run 'mgradm start' and try again",
+			name:              "server stopped",
+			installedServices: []string{podman.ServerService, podman.DBService},
+			runningServices:   []string{podman.DBService},
+			expectedError:     "cannot upgrade because the following services are not running: uyuni-server. Run 'mgradm start' and try again",
 		},
 		{
-			name:            "db stopped",
-			runningServices: []string{podman.ServerService},
-			expectedError:   "cannot upgrade because the following services are not running: uyuni-db. Run 'mgradm start' and try again",
+			name:              "db stopped",
+			installedServices: []string{podman.ServerService, podman.DBService},
+			runningServices:   []string{podman.ServerService},
+			expectedError:     "cannot upgrade because the following services are not running: uyuni-db. Run 'mgradm start' and try again",
 		},
 		{
-			name:            "both services stopped",
-			runningServices: []string{},
-			expectedError:   "cannot upgrade because the following services are not running: uyuni-server, uyuni-db. Run 'mgradm start' and try again",
+			name:              "both services stopped",
+			installedServices: []string{podman.ServerService, podman.DBService},
+			runningServices:   []string{},
+			expectedError:     "cannot upgrade because the following services are not running: uyuni-server, uyuni-db. Run 'mgradm start' and try again",
+		},
+		{
+			name:              "external database",
+			installedServices: []string{podman.ServerService},
+			runningServices:   []string{podman.ServerService},
+			expectedError:     "",
 		},
 	}
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			mockSystemd := &testutils.FakeSystemdDriver{
-				Running: tc.runningServices,
-			}
-			err := ensureServicesRunning(mockSystemd)
+			systemd := podman.NewSystemdWithDriver(&testutils.FakeSystemdDriver{
+				Installed: tc.installedServices,
+				Running:   tc.runningServices,
+			})
+			err := ensureServicesRunning(systemd)
 			if tc.expectedError == "" {
 				testutils.AssertNoError(t, "unexpected error", err)
 			} else {

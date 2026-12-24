@@ -418,17 +418,14 @@ func RunPgsqlVersionUpgrade(
 		[]string{})
 }
 
-type serviceStatusChecker interface {
-	IsServiceRunning(service string) bool
-}
-
-func ensureServicesRunning(systemd serviceStatusChecker) error {
+func ensureServicesRunning(systemd podman.Systemd) error {
 	stoppedServices := []string{}
 
-	for _, service := range []string{podman.ServerService, podman.DBService} {
-		if !systemd.IsServiceRunning(service) {
-			stoppedServices = append(stoppedServices, service)
-		}
+	if !systemd.IsServiceRunning(podman.ServerService) {
+		stoppedServices = append(stoppedServices, podman.ServerService)
+	}
+	if systemd.HasService(podman.DBService) && !systemd.IsServiceRunning(podman.DBService) {
+		stoppedServices = append(stoppedServices, podman.DBService)
 	}
 
 	if len(stoppedServices) == 0 {
