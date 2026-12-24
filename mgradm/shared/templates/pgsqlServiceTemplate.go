@@ -23,6 +23,7 @@ RequiresMountsFor=%S/containers/storage/volumes/var-pgsql %S/containers/storage/
 
 [Service]
 Environment=PODMAN_SYSTEMD_UNIT=%n
+Delegate=yes
 Restart=on-success
 Environment=UYUNI_BACKUP_VOLUME=''
 ExecStartPre=/bin/rm -f %t/%n.pid %t/%n.ctr-id
@@ -30,7 +31,7 @@ ExecStartPre=/usr/bin/podman rm --ignore --force -t 10 {{ .NamePrefix }}-db
 ExecStart=/bin/sh -c '/usr/bin/podman run \
 	--conmon-pidfile %t/%n.pid \
 	--cidfile=%t/%n.ctr-id \
-	--cgroups=no-conmon \
+	--cgroups=split \
 	--shm-size=0 \
 	--shm-size-systemd=0 \
 	--sdnotify=conmon \

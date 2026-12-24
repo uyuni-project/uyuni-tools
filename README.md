@@ -29,9 +29,73 @@ A tool named `mgrctl` is also available with useful commands.
 
 # Development documentation
 
+## devcontainer
+
+A container with all the tools needed for uyuni-tools development is built on github.com.
+In order to use it:
+
+1. install [`devcontainer` CLI](https://github.com/devcontainers/cli),
+2. add it to your `PATH`,
+3. prepend the `$PWD/env` folder to your path
+
+This provides wrappers for tools to be called inside the devcontainer (`pre-commit`, `go` and `golangci-lint`).
+
+This can even be automated with [`direnv`](https://direnv.net/) and an `.envrc` like the following:
+
+```
+# Build with the devcontainer wrappers
+export PATH=$PWD/env:$PATH
+```
+
+Run `direnv allow` to allow using it and every time you `cd` into this directory, the wrappers will be used.
+Add the `.envrc` to the `.git/infos/exclude`.
+
+If using git worktrees, ensure that the `.envrc` is copied into each worktree and run `direnv allow` for each worktree or [add them to the whitelist](https://direnv.net/man/direnv.toml.1.html#whitelist).
+
+Using the wrappers automatically installs the `pre-commit` hooks.
+
+### Cleaning up
+
+The Go module and build caches are stored in the `uyuni-tools-gomod` and `uyuni-tools-gobuild` volumes shared by all the devcontainers of the project.
+Use `env/dc-clean` to remove the devcontainer of the current workspace.
+
+> [!IMPORTANT]
+> `env/dc-clean` needs to be called before removing git worktree as the worktree path is tied to its devcontainer.
+> Removing after the fact is only possible using direct `docker` or `podman` calls.
+
+### Automating the worktree management
+
+> [!NOTE]
+> This section is just one way of automating and is not required, but quite nice to show it off.
+
+Using [`wt`](https://github.com/timvw/wt) helps with the worktree automation.
+It can copy some files to the worktree and run hooks, combined with [`direnv`](https://direnv.net) it can fully automate the devcontainer management.
+
+1. Prepare a `.envrc` as mentioned above, and optionally white list the worktrees path.
+2. Install `wt` and create a `~/.config/wt/config.toml` config file with content like the following:
+
+```toml
+[files]
+copy = [".envrc"]
+
+[hooks]
+pre_remove = [
+    'if test -f "$WT_PATH/env/dc-clean"; then pushd "$WT_PATH" && ./env/dc-clean && popd; fi'
+]
+
+post_remove = [
+    'git br -D $WT_BRANCH'
+]
+```
+
+Each time `wt create` or `wt co` is called, the `.envrc` file will be copied so the devcontainer will be started when calling the tools from within the worktree folder.
+
+Each time `wt rm` will be called, the devcontainer will be removed before removing the worktree and the branch is automatically removed after.
+
 ## Install pre-commit hooks
 
-[pre-commit](https://pre-commit.com) helps validating the code before submitting it. Please install the hooks on your machine to enable them:
+[pre-commit](https://pre-commit.com) helps validating the code before submitting it.
+If not using the wrappers, please install the hooks on your machine to enable them:
 
 ```
 zypper in python3.XX-pre-commit
@@ -53,31 +117,10 @@ If you are not doing it already, check out the [GitHub documentation](https://do
 
 ## Building
 
-Create the bin directory if it does not exist:
-`mkdir bin`
-
-And then build:
-`go build -o ./bin ./...` will produce the binaries in the root folder with `0.0.0` as version.
-
-### Extras
-
-To produce shell completion scripts for a given shell you can run:
-
-- `./bin/mgradm completion <shell> > $COMPLETION_FILE` for mgradm
-- `./bin/mgrctl error completion <shell> > $COMPLETION_FILE` for mgrctl
-
-You'll then need to source the resulting script(s).
-
-As an example, to enable bash completion for mgradm:
-
-`./bin/mgradm completion bash > ./bin/completion`
-
-`. ./bin/completion`
-
-The supported shells are: bash, zsh and fish.
-
-Alternatively, if you have `podman` installed you can run the `build.sh` script to build binaries compatible with any x86_64 linux.
+Run the `build.sh` script to build binaries compatible with your platform.
 The version will be computed from the last git tag and offset from it.
+
+The binaries and their shell completion files will be created in the `bin` folder and the linters will be executed.
 
 ### Building in Open Build Service
 

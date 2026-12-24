@@ -7,72 +7,13 @@ package utils
 import (
 	"archive/tar"
 	"compress/gzip"
-	"errors"
 	"io"
 	"os"
 	"path"
 	"path/filepath"
-	"strings"
 
-	"github.com/rs/zerolog/log"
 	. "github.com/uyuni-project/uyuni-tools/shared/l10n"
 )
-
-// ExtractTarGz extracts a tar.gz file to dstPath.
-func ExtractTarGz(tarballPath string, dstPath string) error {
-	reader, err := os.Open(tarballPath)
-	if err != nil {
-		return err
-	}
-	defer reader.Close()
-
-	archive, err := gzip.NewReader(reader)
-	if err != nil {
-		return err
-	}
-	defer archive.Close()
-
-	tarReader := tar.NewReader(archive)
-	for {
-		header, err := tarReader.Next()
-		if errors.Is(err, io.EOF) {
-			break
-		} else if err != nil {
-			return err
-		}
-
-		path, err := filepath.Abs(filepath.Join(dstPath, header.Name))
-		if err != nil {
-			return err
-		}
-		if !strings.HasPrefix(path, dstPath) {
-			log.Warn().Msgf(L("Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"),
-				header.Name, tarballPath)
-			continue
-		}
-
-		info := header.FileInfo()
-		if info.IsDir() {
-			log.Debug().Msgf("Creating folder %s", path)
-			if err = os.MkdirAll(path, info.Mode()); err != nil {
-				return err
-			}
-			continue
-		}
-
-		log.Debug().Msgf("Extracting file %s", path)
-		file, err := os.OpenFile(path, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, info.Mode())
-		if err != nil {
-			return err
-		}
-		defer file.Close()
-		if _, err = io.Copy(file, tarReader); err != nil {
-			return err
-		}
-	}
-
-	return nil
-}
 
 // TarGz holds a .tar.gz to write it to a file.
 type TarGz struct {

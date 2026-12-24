@@ -1,9 +1,21 @@
-// SPDX-FileCopyrightText: 2025 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 {
   "name": "uyuni-tools-devcontainer",
-  "build": { "dockerfile": "Dockerfile" },
+  // To test changes to the Dockerfile, build the image locally with:
+  //   devcontainer build --workspace-folder . --config .devcontainer/build/devcontainer.json \
+  //     --image-name ghcr.io/uyuni-project/uyuni-tools/devcontainer:latest
+  "image": "ghcr.io/uyuni-project/uyuni-tools/devcontainer:latest",
+  // The Go caches use fixed volume names shared by all the devcontainers of this project:
+  // they are content-addressed and safe to share, and are easy to identify for the cleanup.
+  // Use env/dc-clean to remove the containers, volumes and image.
+  "mounts": [
+    "source=uyuni-tools-gomod,target=/root/go/pkg/mod,type=volume",
+    "source=uyuni-tools-gobuild,target=/root/.cache/go-build,type=volume"
+  ],
+  // Label used by env/dc-clean to find the containers of this project
+  "runArgs": ["--label=io.uyuni.devcontainer=uyuni-tools"],
 
   // Configure tool-specific properties.
   "customizations": {
@@ -18,5 +30,5 @@
       ]
     }
   },
-  "postCreateCommand": "curl -fLo \"${XDG_DATA_HOME:-$HOME/.local/share}\"/nvim/site/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim && echo \"alias vim='nvim -u .devcontainer/init.vim'\" >> ~/.bashrc && nvim -u ${containerWorkspaceFolder}/.devcontainer/init.vim +PlugInstall +qall && cd ${containerWorkspaceFolder} && go mod download && pre-commit install-hooks && ./install-hooks.sh"
+  "postCreateCommand": "cd ${containerWorkspaceFolder} && go mod download && ./install-hooks.sh"
 }

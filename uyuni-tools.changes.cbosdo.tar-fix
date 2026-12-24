@@ -1,0 +1,1 @@
+- CVE-2026-144840: Use tar to safely unpack proxy tarball (bsc#1294606)
