@@ -446,6 +446,10 @@ func Upgrade(
 	pgsqlFlags types.PgsqlFlags,
 	tftpdFlags adm_utils.TFTPDFlags,
 ) error {
+	if err := checkUpgradeServices(systemd); err != nil {
+		return err
+	}
+
 	// Calling cloudguestregistryauth only makes sense if using the cloud provider registry.
 	// This check assumes users won't use custom registries that are not the cloud provider one on a cloud image.
 	if !strings.HasPrefix(image.Registry.Host, "registry.suse.com") {

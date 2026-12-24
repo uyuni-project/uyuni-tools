@@ -108,3 +108,32 @@ func TestWarnIfServicesDisabled(t *testing.T) {
 	testutils.AssertStringContains(t, "disabled warning missing: ", output.String(),
 		"Server services are disabled and will not start automatically at boot")
 }
+
+func TestCheckUpgradeServices(t *testing.T) {
+	server := sharedPodman.ServerService
+	db := sharedPodman.DBService
+
+	cases := []struct {
+		name      string
+		installed []string
+		running   []string
+		expected  string
+	}{
+		{"all running", []string{server, db}, []string{server, db}, ""},
+		{"server stopped", []string{server, db}, []string{db}, "not running: uyuni-server. Run 'mgradm start'"},
+		{"database stopped", []string{server, db}, []string{server}, "not running: uyuni-db. Run 'mgradm start'"},
+		{"both stopped", []string{server, db}, nil, "not running: uyuni-server, uyuni-db. Run 'mgradm start'"},
+		{"no database service", []string{server}, []string{server}, ""},
+		{"not installed", nil, nil, "no installed server detected"},
+	}
+
+	for _, test := range cases {
+		t.Run(test.name, func(t *testing.T) {
+			systemd := sharedPodman.NewSystemdWithDriver(&testutils.FakeSystemdDriver{
+				Installed: test.installed,
+				Running:   test.running,
+			})
+			testutils.AssertError(t, test.expected, checkUpgradeServices(systemd))
+		})
+	}
+}

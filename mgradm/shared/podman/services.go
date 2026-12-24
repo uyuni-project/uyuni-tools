@@ -7,6 +7,7 @@ package podman
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/rs/zerolog/log"
 	. "github.com/uyuni-project/uyuni-tools/shared/l10n"
@@ -83,4 +84,26 @@ func WarnIfServicesDisabled(systemd sharedPodman.Systemd) {
 	if !ServerServicesEnabled(systemd) {
 		log.Warn().Msg(L("Server services are disabled and will not start automatically at boot"))
 	}
+}
+
+// checkUpgradeServices verifies that the services needed to inspect the installed server are running.
+func checkUpgradeServices(systemd sharedPodman.Systemd) error {
+	if !systemd.HasService(sharedPodman.ServerService) {
+		return errors.New(L("no installed server detected"))
+	}
+
+	stopped := []string{}
+	for _, service := range coreServerServices {
+		// The database service is missing for external databases or before the database container split.
+		if systemd.HasService(service) && !systemd.IsServiceRunning(service) {
+			stopped = append(stopped, service)
+		}
+	}
+	if len(stopped) > 0 {
+		return fmt.Errorf(
+			L("cannot upgrade, the following services are not running: %s. Run 'mgradm start' and try again"),
+			strings.Join(stopped, ", "),
+		)
+	}
+	return nil
 }
