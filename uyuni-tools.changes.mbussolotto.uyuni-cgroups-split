@@ -1,0 +1,2 @@
+- Run the server and database containers inside the cgroup of
+  their systemd service (bsc#1281255)

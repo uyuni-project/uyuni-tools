@@ -106,13 +106,14 @@ RequiresMountsFor=%t/containers %S/containers/storage/volumes
 
 [Service]
 Environment=PODMAN_SYSTEMD_UNIT=%n
+Delegate=yes
 Restart=on-success
 ExecStartPre=/bin/rm -f %t/uyuni-server.pid %t/%n.ctr-id
 ExecStartPre=/usr/bin/podman rm --ignore --force -t 10 uyuni-server
 ExecStart=/bin/sh -c '/usr/bin/podman run \
 	--conmon-pidfile %t/uyuni-server.pid \
 	--cidfile=%t/%n.ctr-id \
-	--cgroups=no-conmon \
+	--cgroups=split \
 	--shm-size=0 \
 	--shm-size-systemd=0 \
 	--sdnotify=conmon \
@@ -193,13 +194,14 @@ RequiresMountsFor=%t/containers %S/containers/storage/volumes
 
 [Service]
 Environment=PODMAN_SYSTEMD_UNIT=%n
+Delegate=yes
 Restart=on-success
 ExecStartPre=/bin/rm -f %t/uyuni-server.pid %t/%n.ctr-id
 ExecStartPre=/usr/bin/podman rm --ignore --force -t 10 uyuni-server
 ExecStart=/bin/sh -c '/usr/bin/podman run \
 	--conmon-pidfile %t/uyuni-server.pid \
 	--cidfile=%t/%n.ctr-id \
-	--cgroups=no-conmon \
+	--cgroups=split \
 	--shm-size=0 \
 	--shm-size-systemd=0 \
 	--sdnotify=conmon \
