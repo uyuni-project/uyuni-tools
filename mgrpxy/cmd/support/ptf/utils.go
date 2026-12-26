@@ -23,12 +23,13 @@ var systemd podman_shared.Systemd = podman_shared.NewSystemd()
 func ptfForPodman(
 	_ *types.GlobalFlags,
 	flags *podmanPTFFlags,
-	_ *cobra.Command,
+	cmd *cobra.Command,
 	_ []string,
 ) error {
 	if _, err := exec.LookPath("podman"); err != nil {
 		return errors.New(L("install podman before running this command"))
 	}
+	flags.UpgradeFlags.ValidateImageFlags(cmd)
 
 	hostData, err := podman_shared.InspectHost()
 	if err != nil {

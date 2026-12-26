@@ -5,6 +5,8 @@
 package utils
 
 import (
+	"strings"
+
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
 	. "github.com/uyuni-project/uyuni-tools/shared/l10n"
@@ -57,6 +59,47 @@ func (f *ProxyImageFlags) GetContainerImage(name string) string {
 		log.Fatal().Err(err).Msg(L("failed to compute image URL"))
 	}
 	return imageURL
+}
+
+// ValidateImageFlags logs warnings when conflicting or overridden image/registry flags are set.
+func (f *ProxyImageFlags) ValidateImageFlags(cmd *cobra.Command) {
+	if cmd == nil {
+		return
+	}
+
+	if cmd.Flags().Changed("registry") && cmd.Flags().Changed("registry-host") {
+		log.Warn().Msg(L("Both --registry and --registry-host are set. --registry is deprecated and takes precedence over --registry-host"))
+	}
+
+	registryChanged := cmd.Flags().Changed("registry-host") || cmd.Flags().Changed("registry")
+	if registryChanged {
+		containers := []struct {
+			flagPrefix string
+			image      types.ImageFlags
+		}{
+			{"httpd", f.Httpd},
+			{"saltbroker", f.SaltBroker},
+			{"squid", f.Squid},
+			{"ssh", f.SSH},
+			{"tftpd", f.Tftpd},
+		}
+		for _, c := range containers {
+			if utils.StartWithFQDN(c.image.Name) || strings.HasPrefix(c.image.Name, "localhost/") {
+				log.Warn().Msgf(
+					L("--registry-host is ignored because --%[1]s-image (%[2]s) already specifies a registry domain"),
+					c.flagPrefix, c.image.Name,
+				)
+			}
+		}
+	}
+
+	isSCCRegistry := strings.Contains(f.Registry.Host, "registry.suse.com")
+	if !isSCCRegistry && (f.SCC.User != "" || f.SCC.Password != "") {
+		log.Warn().Msg(L("SCC credentials (--scc-user/--scc-password) are ignored because the registry is not registry.suse.com"))
+	}
+	if isSCCRegistry && (f.Registry.User != "" || f.Registry.Password != "") {
+		log.Warn().Msg(L("Registry credentials (--registry-user/--registry-password) are ignored for registry.suse.com; SCC credentials will be used"))
+	}
 }
 
 // AddSCCFlag add SCC flags to a command.

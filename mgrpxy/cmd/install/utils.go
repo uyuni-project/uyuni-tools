@@ -24,12 +24,13 @@ var systemd shared_podman.Systemd = shared_podman.NewSystemd()
 func installForPodman(
 	_ *types.GlobalFlags,
 	flags *podman.PodmanProxyFlags,
-	_ *cobra.Command,
+	cmd *cobra.Command,
 	args []string,
 ) error {
 	if _, err := exec.LookPath("podman"); err != nil {
 		return errors.New(L("install podman before running this command"))
 	}
+	flags.ValidateImageFlags(cmd)
 
 	configPath := utils.GetConfigPath(args)
 	if err := podman.UnpackConfig(configPath); err != nil {
@@ -70,23 +71,7 @@ func installForPodman(
 	}
 	defer cleaner()
 
-	httpdImage, err := podman.GetContainerImage(authFile, &flags.ProxyImageFlags, "httpd")
-	if err != nil {
-		return err
-	}
-	saltBrokerImage, err := podman.GetContainerImage(authFile, &flags.ProxyImageFlags, "salt-broker")
-	if err != nil {
-		return err
-	}
-	squidImage, err := podman.GetContainerImage(authFile, &flags.ProxyImageFlags, "squid")
-	if err != nil {
-		return err
-	}
-	sshImage, err := podman.GetContainerImage(authFile, &flags.ProxyImageFlags, "ssh")
-	if err != nil {
-		return err
-	}
-	tftpdImage, err := podman.GetContainerImage(authFile, &flags.ProxyImageFlags, "tftpd")
+	images, err := podman.GetContainerImages(authFile, &flags.ProxyImageFlags, false)
 	if err != nil {
 		return err
 	}
@@ -102,7 +87,7 @@ func installForPodman(
 	httpProxyConfig := podman.GetHTTPProxyConfig()
 
 	// Setup the systemd service configuration options
-	err = podman.GenerateSystemdService(systemd, httpdImage, saltBrokerImage, squidImage, sshImage, tftpdImage,
+	err = podman.GenerateSystemdService(systemd, images.Httpd, images.SaltBroker, images.Squid, images.SSH, images.Tftpd,
 		flags, ipv6Enabled, httpProxyConfig)
 	if err != nil {
 		return err
