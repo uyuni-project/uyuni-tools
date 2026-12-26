@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -39,13 +39,19 @@ func RunSupportConfigOnKubernetesHost(dir string, namespace string, filter strin
 	return files, nil
 }
 
+var (
+	runCmdOutput = utils.RunCmdOutput
+	getPods      = GetPods
+)
+
 func fetchConfigMap(dir string, namespace string) (string, error) {
-	configmapFile, err := os.Create(path.Join(dir, "configmap"))
+	configmapPath := path.Join(dir, "configmap")
+	configmapFile, err := os.Create(configmapPath)
 	if err != nil {
-		return "", utils.Errorf(err, L("cannot create %s"), configmapFile.Name())
+		return "", utils.Errorf(err, L("cannot create %s"), configmapPath)
 	}
 	defer configmapFile.Close()
-	out, err := utils.RunCmdOutput(zerolog.DebugLevel, "kubectl", "get", "configmap", "-o", "yaml", "-n", namespace)
+	out, err := runCmdOutput(zerolog.DebugLevel, "kubectl", "get", "configmap", "-o", "yaml", "-n", namespace)
 	if err != nil {
 		return "", utils.Errorf(err, L("cannot fetch configmap"))
 	}
@@ -54,35 +60,43 @@ func fetchConfigMap(dir string, namespace string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return configmapFile.Name(), nil
+	return configmapPath, nil
 }
 
 func fetchPodYaml(dir string, namespace string, filter string) ([]string, error) {
-	pods, err := GetPods(namespace, filter)
+	pods, err := getPods(namespace, filter)
 	if err != nil {
 		return []string{}, utils.Errorf(err, L("cannot check for pods in %s"), filter)
 	}
 
 	var podsFile []string
 	for _, pod := range pods {
-		podFile, err := os.Create(path.Join(dir, fmt.Sprintf("pod-%s", pod)))
-		if err != nil {
-			log.Warn().Msgf(L("failed to create %s"), podFile.Name())
-			continue
+		if podPath, ok := fetchSinglePodYaml(dir, namespace, pod); ok {
+			podsFile = append(podsFile, podPath)
 		}
-		defer podFile.Close()
-		out, err := utils.RunCmdOutput(zerolog.DebugLevel, "kubectl", "get", "pod", pod, "-o", "yaml", "-n", namespace)
-		if err != nil {
-			log.Warn().Msgf(L("failed to fetch info for pod %s"), podFile.Name())
-			continue
-		}
-
-		_, err = podFile.WriteString(string(out))
-		if err != nil {
-			log.Warn().Msgf(L("failed to write in %s"), podFile.Name())
-			continue
-		}
-		podsFile = append(podsFile, podFile.Name())
 	}
 	return podsFile, nil
+}
+
+func fetchSinglePodYaml(dir string, namespace string, pod string) (string, bool) {
+	podPath := path.Join(dir, fmt.Sprintf("pod-%s", pod))
+	podFile, err := os.Create(podPath)
+	if err != nil {
+		log.Warn().Msgf(L("failed to create %s"), podPath)
+		return "", false
+	}
+	defer podFile.Close()
+
+	out, err := runCmdOutput(zerolog.DebugLevel, "kubectl", "get", "pod", pod, "-o", "yaml", "-n", namespace)
+	if err != nil {
+		log.Warn().Msgf(L("failed to fetch info for pod %s"), podPath)
+		return "", false
+	}
+
+	_, err = podFile.WriteString(string(out))
+	if err != nil {
+		log.Warn().Msgf(L("failed to write in %s"), podPath)
+		return "", false
+	}
+	return podPath, true
 }
