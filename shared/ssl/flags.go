@@ -35,9 +35,10 @@ func AddSSLGenerationFlags(cmd *cobra.Command) {
 
 // AddSSLThirdPartyFlags adds the command flags to pass Apache third party SSL certificates.
 func AddSSLThirdPartyFlags(cmd *cobra.Command) {
-	cmd.Flags().StringSlice("ssl-ca-intermediate", []string{}, L("Intermediate CA certificate path"))
-	cmd.Flags().String("ssl-ca-root", "", L("Root CA certificate path"))
-	cmd.Flags().String("ssl-server-cert", "", L("Server certificate path"))
+	cmd.Flags().StringSlice("ssl-ca-intermediate", []string{},
+		L("Paths to all intermediate CA certificates not included in --ssl-server-cert"))
+	cmd.Flags().String("ssl-ca-root", "", L("Path to the root CA certificate (required even with a full chain)"))
+	cmd.Flags().String("ssl-server-cert", "", L("Path to the server certificate or certificate chain"))
 	cmd.Flags().String("ssl-server-key", "", L("Server key path"))
 
 	_ = utils.AddFlagHelpGroup(cmd, &utils.Group{ID: ThirdPartyFlagsGroup, Title: L("3rd Party SSL Certificate Flags")})

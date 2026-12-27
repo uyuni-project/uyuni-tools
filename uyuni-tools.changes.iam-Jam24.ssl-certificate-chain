@@ -1,0 +1,2 @@
+- Clarify how to supply intermediate CA certificates to mgradm
+  and report the correct issuer when the chain is incomplete

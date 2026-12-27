@@ -106,6 +106,26 @@ func TestOrderCas(t *testing.T) {
 			strings.HasSuffix(rootCert, "5c7cfxV\nkABuj9PJxnNnFQ==\n-----END CERTIFICATE-----\n"))
 }
 
+func TestOrderCasMissingIntermediate(t *testing.T) {
+	chain := types.CaChain{Root: "testdata/chain1/root-ca.crt"}
+	server := types.SSLPair{Cert: "testdata/chain1/server.crt", Key: "testdata/chain1/server.key"}
+
+	_, _, err := OrderCas(&chain, &server)
+	testutils.AssertError(t, "TeamCA (hash: 85a51924)", err)
+
+	// With TeamCA present, the missing issuer is now its parent, OrgCa.
+	intermediates, err := readCertificates("testdata/chain1/intermediate-ca.crt")
+	if err != nil || len(intermediates) != 2 {
+		t.Fatalf("Expected two intermediate certificates, got %d (error: %v)", len(intermediates), err)
+	}
+	teamCA := path.Join(t.TempDir(), "team-ca.crt")
+	testutils.WriteFile(t, teamCA, string(intermediates[1].content))
+	chain.Intermediate = []string{teamCA}
+
+	_, _, err = OrderCas(&chain, &server)
+	testutils.AssertError(t, "OrgCa (hash: 3efc51a5)", err)
+}
+
 func TestFindServerCertificate(t *testing.T) {
 	certsList, err := readCertificates("testdata/chain2/spacewalk.crt")
 	testutils.AssertNoError(t, "error not nil", err)

@@ -235,46 +235,26 @@ func sortCertificates(
 	serverCertHash string,
 ) (orderedCert []byte, rootCA []byte, err error) {
 	if len(mapBySubjectHash) == 0 {
-		err = errors.New(L("no CA certificate found in the files"))
-		return
+		return nil, nil, errors.New(L("no CA certificate found in the files"))
 	}
 
 	cert := mapBySubjectHash[serverCertHash]
-	issuerHash := cert.issuerHash
-	_, found := mapBySubjectHash[issuerHash]
-	if issuerHash == "" || !found {
-		err = fmt.Errorf(
-			L(`please check the CA chain, including intermediate CA certificates provided.
-The chain is missing the CA with subject %[1]s (hash: %[2]s)`),
-			issuerHash, cert.issuer,
-		)
-		return
-	}
-
-	sortedChain := bytes.NewBuffer(mapBySubjectHash[serverCertHash].content)
-
+	var sortedChain bytes.Buffer
 	for {
-		cert, found = mapBySubjectHash[issuerHash]
+		sortedChain.Write(cert.content)
+		issuer, found := mapBySubjectHash[cert.issuerHash]
 		if !found {
-			err = fmt.Errorf(
-				L(`please check the CA chain, including intermediate CA certificates provided.
-The chain is missing the CA with subject %[1]s (hash: %[2]s)`),
-				issuerHash, cert.issuer,
+			return nil, nil, fmt.Errorf(
+				L("incomplete certificate chain, missing CA with subject %[1]s (hash: %[2]s)"),
+				cert.issuer, cert.issuerHash,
 			)
-			return
 		}
 
-		nextHash := cert.issuerHash
-		if nextHash == issuerHash {
-			// Found Root CA, we can exit
-			rootCA = cert.content
-			break
+		if issuer.subjectHash == issuer.issuerHash {
+			return sortedChain.Bytes(), issuer.content, nil
 		}
-		issuerHash = nextHash
-		sortedChain.Write(cert.content)
+		cert = issuer
 	}
-	orderedCert = sortedChain.Bytes()
-	return orderedCert, rootCA, nil
 }
 
 // CheckPaths ensures that all the passed path exists and the required files are available.
