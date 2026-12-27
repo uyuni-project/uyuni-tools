@@ -24,13 +24,12 @@ func ExecCommand(logLevel zerolog.Level, cnx *shared.Connection, args ...string)
 		return utils.Error(err, L("exec command failed"))
 	}
 
-	commandArgs := []string{"exec", podName}
-
 	command, err := cnx.GetCommand()
 	if err != nil {
 		log.Fatal().Err(err)
 	}
 
+	commandArgs := cnx.CommandArgs("exec", podName)
 	if command == "kubectl" {
 		namespace, err := cnx.GetNamespace("")
 		if namespace == "" {

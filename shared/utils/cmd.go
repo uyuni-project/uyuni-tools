@@ -121,10 +121,11 @@ func StringToRegistryHook() mapstructure.DecodeHookFunc {
 	}
 }
 
-// AddBackendFlag add the flag for setting the backend ('podman', 'podman-remote', 'kubectl').
+// AddBackendFlag adds the flag for selecting the container backend.
 func AddBackendFlag(cmd *cobra.Command) {
 	cmd.Flags().String("backend", "",
-		L(`tool to use to reach the container. Possible values: 'podman', 'podman-remote', 'kubectl'.
+		L(`tool to use to reach the container. Possible values: 'podman', 'podman-remote', 'podman --remote', 'kubectl'.
+If 'podman-remote' is not installed, 'podman --remote' is used instead.
 Default guesses which to use.`),
 	)
 }

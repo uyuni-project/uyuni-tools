@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -35,6 +36,79 @@ func (m *mockRunner) Start() error                      { return nil }
 
 func (m *mockRunner) Exec() ([]byte, error) {
 	return m.output, m.err
+}
+
+func TestPodmanBackend(t *testing.T) {
+	for _, tt := range []struct {
+		name       string
+		backend    string
+		standalone bool
+		want       []string
+	}{
+		{"local", "podman", false, []string{"podman"}},
+		{"standalone", "podman-remote", true, []string{"podman-remote"}},
+		{"fallback", "podman-remote", false, []string{"podman", "--remote"}},
+		{"explicit flag", "podman --remote", true, []string{"podman", "--remote"}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			bin := t.TempDir()
+			t.Setenv("PATH", bin)
+			testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+			if tt.standalone {
+				testutils.WriteFile(t, filepath.Join(bin, "podman-remote"), "")
+			}
+
+			var calls [][]string
+			SetRunner(func(command string, args ...string) types.Runner {
+				calls = append(calls, append([]string{command}, args...))
+				return &mockRunner{output: []byte("container-id")}
+			})
+			t.Cleanup(ResetRunner)
+
+			cnx := NewConnection(tt.backend, "uyuni-server", "")
+			_, err := cnx.Exec("echo", "two words")
+			testutils.AssertNoError(t, "exec failed", err)
+			testutils.AssertEquals(t, "unexpected commands", [][]string{
+				append(tt.want, "ps", "-q", "-f", "name=^uyuni-server$"),
+				append(tt.want, "exec", "uyuni-server", "echo", "two words"),
+			}, calls)
+		})
+	}
+}
+
+func TestDetectRemotePodman(t *testing.T) {
+	bin := t.TempDir()
+	t.Setenv("PATH", bin)
+	testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+
+	var calls [][]string
+	SetRunner(func(command string, args ...string) types.Runner {
+		calls = append(calls, append([]string{command}, args...))
+		if args[0] == "inspect" {
+			return &mockRunner{err: errors.New("no local container")}
+		}
+		return &mockRunner{output: []byte("container-id")}
+	})
+	t.Cleanup(ResetRunner)
+
+	cnx := NewConnection("", "uyuni-server", "")
+	err := cnx.Copy("a file", "server:/tmp/a file", "root", "root")
+	testutils.AssertNoError(t, "copy failed", err)
+	testutils.AssertEquals(t, "unexpected commands", [][]string{
+		{"podman", "inspect", "uyuni-server", "--format", "{{.Name}}"},
+		{"podman", "--remote", "inspect", "uyuni-server", "--format", "{{.Name}}"},
+		{"podman", "--remote", "ps", "-q", "-f", "name=^uyuni-server$"},
+		{"podman", "--remote", "cp", "a file", "uyuni-server:/tmp/a file"},
+		{"podman", "--remote", "exec", "uyuni-server", "chown", "root:root", "/tmp/a file"},
+	}, calls)
+}
+
+func TestMissingPodmanRemote(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
+	cnx := NewConnection("podman-remote", "uyuni-server", "")
+	command, err := cnx.GetCommand()
+	testutils.AssertError(t, "backend command not found in PATH: podman-remote", err)
+	testutils.AssertEquals(t, "unexpected executable", "", command)
 }
 
 func TestExecScript(t *testing.T) {

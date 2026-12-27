@@ -9,7 +9,6 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"os/exec"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -42,6 +41,7 @@ func ResetRunner() {
 type Connection struct {
 	backend          string
 	command          string
+	globalArgs       []string
 	podName          string
 	kubernetesFilter string
 	namespace        string
@@ -70,30 +70,36 @@ func NewUserConnection(backend string, container string, kubernetesFilter string
 	return &cnx
 }
 
-// GetCommand validates or guesses the connection backend command.
+func backendCommand(backend string) (string, []string, error) {
+	if backend != "podman --remote" && utils.IsInstalled(backend) {
+		return backend, nil, nil
+	}
+	if (backend == "podman-remote" || backend == "podman --remote") && utils.IsInstalled("podman") {
+		return "podman", []string{"--remote"}, nil
+	}
+	return "", nil, fmt.Errorf(L("backend command not found in PATH: %s"), backend)
+}
+
+// CommandArgs prepends global options for the backend selected by GetCommand.
+func (c *Connection) CommandArgs(args ...string) []string {
+	return append(c.globalArgs, args...)
+}
+
+// GetCommand validates or guesses the backend executable. Use CommandArgs for its arguments.
 func (c *Connection) GetCommand() (string, error) {
 	var err error
 	if c.command == "" {
 		switch c.backend {
-		case "podman":
-			fallthrough
-		case "podman-remote":
-			fallthrough
-		case "kubectl":
-			if _, err = exec.LookPath(c.backend); err != nil {
-				err = fmt.Errorf(L("backend command not found in PATH: %s"), c.backend)
-			}
-			c.command = c.backend
+		case "podman", "podman-remote", "podman --remote", "kubectl":
+			c.command, c.globalArgs, err = backendCommand(c.backend)
 		case "host":
 			c.command = "host"
 		case "":
 			hasPodman := false
-			hasKubectl := false
+			hasKubectl := utils.IsInstalled("kubectl")
 
 			// Check kubectl with a timeout in case the configured cluster is not responding
-			_, err = exec.LookPath("kubectl")
-			if err == nil {
-				hasKubectl = true
+			if hasKubectl {
 				if out, err := runner("kubectl", "--request-timeout=30s", "get", "deploy", c.kubernetesFilter,
 					"-A", "-o=jsonpath={.items[*].metadata.name}",
 				).Log(zerolog.DebugLevel).Spinner("").Exec(); err != nil {
@@ -105,15 +111,16 @@ func (c *Connection) GetCommand() (string, error) {
 			}
 
 			// Search for other backends
-			bins := []string{"podman", "podman-remote"}
-			for _, bin := range bins {
-				if _, err = exec.LookPath(bin); err == nil {
-					hasPodman = true
-					if _, checkErr := runner(bin, "inspect", c.container, "--format", "{{.Name}}").
-						Spinner("").Exec(); checkErr == nil {
-						c.command = bin
-						break
-					}
+			for _, backend := range []string{"podman", "podman-remote"} {
+				bin, args, err := backendCommand(backend)
+				if err != nil {
+					continue
+				}
+				hasPodman = true
+				inspect := append(args, "inspect", c.container, "--format", "{{.Name}}")
+				if _, err := runner(bin, inspect...).Spinner("").Exec(); err == nil {
+					c.command, c.globalArgs = bin, args
+					break
 				}
 			}
 			if c.command == "" {
@@ -205,7 +212,7 @@ func (c *Connection) GetPodName() (string, error) {
 			// Use an anchored filter: podman matches names as regular expressions,
 			// so a plain "name=uyuni-server" also matches "uyuni-server-attestation-0".
 			filter := "name=^" + regexp.QuoteMeta(c.container) + "$"
-			if out, _ := runner(c.command, "ps", "-q", "-f", filter).
+			if out, _ := runner(command, c.CommandArgs("ps", "-q", "-f", filter)...).
 				Log(zerolog.DebugLevel).Spinner("").Exec(); len(bytes.TrimSpace(out)) == 0 {
 				err = fmt.Errorf(L("container %s is not running on podman"), c.container)
 			} else {
@@ -250,7 +257,7 @@ func (c *Connection) Exec(command string, args ...string) ([]byte, error) {
 		return runner(command, args...).Log(zerolog.DebugLevel).Spinner("").Exec()
 	}
 
-	cmdArgs := []string{"exec", c.podName}
+	cmdArgs := c.CommandArgs("exec", c.podName)
 	if cmd == "kubectl" {
 		if _, err := c.GetNamespace(""); c.namespace == "" {
 			return nil, utils.Errorf(err, L("failed to retrieve namespace "))
@@ -360,7 +367,7 @@ func (c *Connection) WaitForContainer(startAttempt time.Time) error {
 	for {
 		now := time.Now()
 
-		events, err := podman.GetContainerEvents(cmd, c.container, startAttempt)
+		events, err := podman.GetContainerEvents(cmd, c.container, startAttempt, c.globalArgs...)
 		if err != nil {
 			return utils.Errorf(err, L("cannot read the startup events of container %s"), c.container)
 		}
@@ -369,7 +376,7 @@ func (c *Connection) WaitForContainer(startAttempt time.Time) error {
 			return utils.Errorf(err, L("container %s failed during startup"), c.container)
 		}
 
-		status, statusErr := podman.GetContainerStatus(cmd, c.container)
+		status, statusErr := podman.GetContainerStatus(cmd, c.container, c.globalArgs...)
 		if statusErr == nil && status.Running {
 			return nil
 		}
@@ -461,7 +468,7 @@ func (c *Connection) WaitForHealthcheck(startAttempt time.Time) error {
 	for {
 		now := time.Now()
 
-		events, err := podman.GetContainerEvents(cmd, c.container, startAttempt)
+		events, err := podman.GetContainerEvents(cmd, c.container, startAttempt, c.globalArgs...)
 		if err != nil {
 			return utils.Errorf(err, L("cannot read the startup events of container %s"), c.container)
 		}
@@ -475,7 +482,7 @@ func (c *Connection) WaitForHealthcheck(startAttempt time.Time) error {
 			firstStart = now
 		}
 
-		status, statusErr := podman.GetContainerStatus(cmd, c.container)
+		status, statusErr := podman.GetContainerStatus(cmd, c.container, c.globalArgs...)
 		if statusErr != nil {
 			if lastStatus != nil {
 				return utils.Errorf(statusErr,
@@ -588,7 +595,7 @@ func (c *Connection) Copy(src string, dst string, user string, group string) err
 	case "podman-remote":
 		fallthrough
 	case "podman":
-		commandArgs = []string{"cp", srcExpanded, dstExpanded}
+		commandArgs = c.CommandArgs("cp", srcExpanded, dstExpanded)
 	case "kubectl":
 		commandArgs = []string{"cp", "-c", "uyuni", "-n", namespace, srcExpanded, dstExpanded}
 		extraArgs = []string{"-c", "uyuni", "--"}
@@ -613,7 +620,7 @@ func (c *Connection) Copy(src string, dst string, user string, group string) err
 			owner = user + ":" + group
 		}
 
-		execArgs := []string{"exec", podName}
+		execArgs := c.CommandArgs("exec", podName)
 		if command == "kubectl" {
 			execArgs = append(execArgs, "-n", namespace)
 		}
@@ -637,15 +644,14 @@ func (c *Connection) TestExistenceInPod(dstpath string) bool {
 	if err != nil {
 		log.Fatal().Err(err)
 	}
-	commandArgs := []string{"exec", podName}
-
 	command, err := c.GetCommand()
 	if err != nil {
 		log.Fatal().Err(err)
 	}
 
+	commandArgs := c.CommandArgs("exec", podName)
 	switch command {
-	case "podman":
+	case "podman", "podman-remote":
 		commandArgs = append(commandArgs, "test", "-e", dstpath)
 	case "kubectl":
 		namespace, err := c.GetNamespace("")
@@ -743,12 +749,14 @@ func chooseBackend[F interface{}](
 	}
 	switch command {
 	case "podman":
-		return podmanFn, nil
+		// The management commands use local systemd services.
+		if len(cnx.globalArgs) == 0 {
+			return podmanFn, nil
+		}
 	case "kubectl":
 		return kubernetesFn, nil
 	}
 
-	// Should never happen if the commands are the same than those handled in GetCommand()
 	return nil, errors.New(L("no supported backend found"))
 }
 
