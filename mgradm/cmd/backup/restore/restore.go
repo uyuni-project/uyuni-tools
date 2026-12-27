@@ -158,13 +158,9 @@ func gatherVolumesToRestore(source string, flags *shared.Flagpole) ([]string, er
 		}
 
 		// Skip database volumes if skipdatabase option is used
-		if flags.SkipDatabase {
-			for _, v := range utils.PgsqlRequiredVolumeMounts {
-				if volName == v.Name {
-					log.Info().Msgf(L("Skipping database volume %s"), volName)
-					continue
-				}
-			}
+		if flags.SkipDatabase && isDatabaseVolume(volName) {
+			log.Info().Msgf(L("Skipping database volume %s"), volName)
+			continue
 		}
 		if podman.IsVolumePresent(volName) {
 			if flags.SkipExisting {
@@ -179,6 +175,13 @@ func gatherVolumesToRestore(source string, flags *shared.Flagpole) ([]string, er
 		output = append(output, path.Join(volumeDir, v.Name()))
 	}
 	return output, nil
+}
+
+// isDatabaseVolume returns true if the volume name is one of the volumes used by the database.
+func isDatabaseVolume(name string) bool {
+	return slices.ContainsFunc(utils.PgsqlRequiredVolumeMounts, func(mount types.VolumeMount) bool {
+		return mount.Name == name
+	})
 }
 
 // gatherImagesTorRestore produces a list of images to be imported.
