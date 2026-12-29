@@ -59,6 +59,39 @@ Using the wrappers automatically installs the `pre-commit` hooks.
 The Go module and build caches are stored in the `uyuni-tools-gomod` and `uyuni-tools-gobuild` volumes shared by all the devcontainers of the project.
 Use `env/dc-clean` to remove the devcontainer of the current workspace.
 
+> [!IMPORTANT]
+> `env/dc-clean` needs to be called before removing git worktree as the worktree path is tied to its devcontainer.
+> Removing after the fact is only possible using direct `docker` or `podman` calls.
+
+### Automating the worktree management
+
+> [!NOTE]
+> This section is just one way of automating and is not required, but quite nice to show it off.
+
+Using [`wt`](https://github.com/timvw/wt) helps with the worktree automation.
+It can copy some files to the worktree and run hooks, combined with [`direnv`](https://direnv.net) it can fully automate the devcontainer management.
+
+1. Prepare a `.envrc` as mentioned above, and optionally white list the worktrees path.
+2. Install `wt` and create a `~/.config/wt/config.toml` config file with content like the following:
+
+```toml
+[files]
+copy = [".envrc"]
+
+[hooks]
+pre_remove = [
+    'if test -f "$WT_PATH/env/dc-clean"; then pushd "$WT_PATH" && ./env/dc-clean && popd; fi'
+]
+
+post_remove = [
+    'git br -D $WT_BRANCH'
+]
+```
+
+Each time `wt create` or `wt co` is called, the `.envrc` file will be copied so the devcontainer will be started when calling the tools from within the worktree folder.
+
+Each time `wt rm` will be called, the devcontainer will be removed before removing the worktree and the branch is automatically removed after.
+
 ## Install pre-commit hooks
 
 [pre-commit](https://pre-commit.com) helps validating the code before submitting it.
