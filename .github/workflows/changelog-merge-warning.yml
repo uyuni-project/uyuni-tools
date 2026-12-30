@@ -16,7 +16,7 @@ jobs:
   # warns the user if they merged the PR without a changelog entry
   warn_user_if_merged:
     name: Warn user if merged
-    if: github.event.pull_request.merged == true && !contains(github.event.pull_request.body, '[x] No changelog needed')
+    if: github.event.pull_request.merged == true && github.event.pull_request.user.login != 'dependabot[bot]' && !contains(github.event.pull_request.body, '[x] No changelog needed')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
