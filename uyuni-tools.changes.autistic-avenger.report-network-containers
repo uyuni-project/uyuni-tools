@@ -1,0 +1,1 @@
+- Report attached containers before attempting to remove the uyuni podman network.

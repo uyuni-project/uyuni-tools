@@ -1,10 +1,11 @@
-// SPDX-FileCopyrightText: 2025 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
 package podman
 
 import (
+	"fmt"
 	"os/exec"
 	"strings"
 
@@ -17,9 +18,12 @@ import (
 // UyuniNetwork is the name of the podman network for Uyuni and its proxies.
 const UyuniNetwork = "uyuni"
 
+var isIpv6EnabledFunc = isIpv6Enabled
+var isNetworkPresent = IsNetworkPresent
+
 // HasIpv6Enabled returns whether a podman network has IPv6 enabled.
 func HasIpv6Enabled(network string) bool {
-	hasIpv6, err := utils.RunCmdOutput(zerolog.DebugLevel, "podman", "network", "inspect",
+	hasIpv6, err := runCmdOutput(zerolog.DebugLevel, "podman", "network", "inspect",
 		"--format", "{{.IPv6Enabled}}", network)
 	if err == nil && strings.TrimSpace(string(hasIpv6)) == "true" {
 		return true
@@ -27,21 +31,49 @@ func HasIpv6Enabled(network string) bool {
 	return false
 }
 
+func getNetworkContainers(network string) ([]string, error) {
+	out, err := runner("podman", "ps", "-a", "--filter", "network="+network, "--format", "{{.Names}}").
+		Log(zerolog.DebugLevel).
+		Exec()
+	if err != nil {
+		return nil, utils.Errorf(err, L("failed to list containers attached to %s podman network"), network)
+	}
+
+	var containers []string
+	for _, line := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+		if name := strings.TrimSpace(line); name != "" {
+			containers = append(containers, name)
+		}
+	}
+	return containers, nil
+}
+
 // SetupNetwork creates the podman network.
 func SetupNetwork(isProxy bool) error {
 	log.Info().Msgf(L("Setting up %s network"), UyuniNetwork)
 
-	ipv6Enabled := isIpv6Enabled()
+	ipv6Enabled := isIpv6EnabledFunc()
 
 	// check if network exists before trying to get the IPV6 information
-	networkExists := IsNetworkPresent(UyuniNetwork)
+	networkExists := isNetworkPresent(UyuniNetwork)
 	if networkExists {
 		log.Debug().Msgf("%s network already present", UyuniNetwork)
 		// Check if the uyuni network exists and is IPv6 enabled
 		hasIpv6 := HasIpv6Enabled(UyuniNetwork)
 		if !hasIpv6 && ipv6Enabled {
+			containers, err := getNetworkContainers(UyuniNetwork)
+			if err != nil {
+				return err
+			}
+			if len(containers) > 0 {
+				return fmt.Errorf(
+					L("cannot remove %[1]s podman network because containers are still attached to it: %[2]s. "+
+						"Stop and remove them before retrying"),
+					UyuniNetwork, strings.Join(containers, ", "),
+				)
+			}
 			log.Info().Msgf(L("%s network doesn't have IPv6, deleting existing network to enable IPv6 on it"), UyuniNetwork)
-			err := utils.RunCmd("podman", "network", "rm", UyuniNetwork,
+			err = runCmd("podman", "network", "rm", UyuniNetwork,
 				"--log-level", log.Logger.GetLevel().String())
 			if err != nil {
 				return utils.Errorf(err, L("failed to remove %s podman network"), UyuniNetwork)
@@ -60,7 +92,7 @@ func SetupNetwork(isProxy bool) error {
 	if ipv6Enabled {
 		// An IPv6 network on a host where IPv6 is disabled doesn't work: don't try it.
 		// Check if the networkd backend is netavark
-		out, err := utils.RunCmdOutput(zerolog.DebugLevel, "podman", "info", "--format", "{{.Host.NetworkBackend}}")
+		out, err := runCmdOutput(zerolog.DebugLevel, "podman", "info", "--format", "{{.Host.NetworkBackend}}")
 		backend := strings.Trim(string(out), "\n")
 		if err != nil {
 			return utils.Errorf(err, L("failed to find podman's network backend"))
@@ -72,7 +104,7 @@ func SetupNetwork(isProxy bool) error {
 		}
 	}
 	args = append(args, UyuniNetwork)
-	err := utils.RunCmd("podman", args...)
+	err := runCmd("podman", args...)
 	if err != nil {
 		return utils.Errorf(err, L("failed to create %s network with IPv6 enabled"), UyuniNetwork)
 	}
