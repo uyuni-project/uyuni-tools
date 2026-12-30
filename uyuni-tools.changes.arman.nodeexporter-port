@@ -1,0 +1,3 @@
+- Allow changing the host port of the server container node exporter
+  with the --nodeexporter-port parameter to avoid conflicts with the
+  host one (gh#uyuni-project/uyuni#12258)

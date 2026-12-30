@@ -210,3 +210,61 @@ func TestGetUpgradeFQDN(t *testing.T) {
 		})
 	}
 }
+
+func TestGetNodeExporterPort(t *testing.T) {
+	data := map[string]int{
+		`[Service]
+ExecStart=/bin/sh -c '/usr/bin/podman run \
+        --name uyuni-server \
+        -p 80:80 \
+        -p 4505:4505 \
+        --network uyuni`: 0,
+		`[Service]
+ExecStart=/bin/sh -c '/usr/bin/podman run \
+        --name uyuni-server \
+        -p 80:80 \
+        -p 9100:9100 \
+        -p 4505:4505 \
+        --network uyuni`: 9100,
+		`[Service]
+ExecStart=/bin/sh -c '/usr/bin/podman run \
+        --name uyuni-server \
+        -p 80:80 \
+        -p 9187:9187 \
+        -p 9101:9100 \
+        -p 4505:4505 \
+        --network uyuni`: 9101,
+		`[Service]
+ExecStart=/bin/sh -c '/usr/bin/podman run \
+        --name uyuni-server \
+        -p 9100:9100/udp \
+        -p 4505:4505 \
+        --network uyuni`: 0,
+	}
+
+	for definition, expected := range data {
+		actual := getNodeExporterPort([]byte(definition))
+		testutils.AssertEquals(t, "Unexpected result for "+definition, expected, actual)
+	}
+}
+
+func TestGetExposedPortsNodeExporter(t *testing.T) {
+	data := map[int]types.PortMap{
+		0:    {Exposed: 9100, Port: 9100},
+		9100: {Exposed: 9100, Port: 9100},
+		9101: {Exposed: 9101, Port: 9100},
+	}
+
+	for hostPort, expected := range data {
+		ports := getExposedPorts(false, hostPort)
+		testutils.AssertEquals(t, "Node exporter port should be the last one", expected, ports[len(ports)-1])
+
+		published := 0
+		for _, port := range ports {
+			if port.Port == utils.NodeExporterPort {
+				published++
+			}
+		}
+		testutils.AssertEquals(t, "The node exporter should be published exactly once", 1, published)
+	}
+}

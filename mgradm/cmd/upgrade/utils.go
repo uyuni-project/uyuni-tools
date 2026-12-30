@@ -83,5 +83,6 @@ func upgradePodman(_ *types.GlobalFlags, flags *podmanUpgradeFlags, _ *cobra.Com
 		flags.Saline,
 		flags.Pgsql,
 		flags.TFTPD,
+		flags.NodeExporter.Port,
 	)
 }

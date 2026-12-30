@@ -46,7 +46,7 @@ func installForPodman(
 	if err := shared_podman.CheckPrerequisites(
 		minServerMemoryGB,
 		minServerStorageGB,
-		utils.GetServerPorts(false),
+		append(utils.GetServerPorts(false), utils.NewNodeExporterPortMap(flags.NodeExporter.Port)),
 		shared_podman.UyuniNetwork,
 	); err != nil {
 		return err
@@ -98,7 +98,7 @@ func installForPodman(
 	}
 
 	if err := podman.GenerateSystemdService(
-		systemd, preparedImage, flags.Installation, flags.Podman.Args, flags.Mirror,
+		systemd, preparedImage, flags.Installation, flags.Podman.Args, flags.Mirror, flags.NodeExporter.Port,
 	); err != nil {
 		return utils.Error(err, L("failed to generate server service"))
 	}

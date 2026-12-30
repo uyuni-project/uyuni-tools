@@ -61,6 +61,12 @@ type TFTPDFlags struct {
 	IsChanged bool
 }
 
+// NodeExporterFlags contains settings for the Prometheus node exporter of the server container.
+type NodeExporterFlags struct {
+	// Port is the host port the node exporter is published on.
+	Port int
+}
+
 // VolumeFlags stores the persistent volume claims configuration.
 type VolumesFlags struct {
 	// Class is the default storage class for all the persistent volume claims.

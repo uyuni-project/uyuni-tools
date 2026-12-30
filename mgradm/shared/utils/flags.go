@@ -31,6 +31,7 @@ type ServerFlags struct {
 	Pgsql          types.PgsqlFlags
 	TFTPD          TFTPDFlags
 	Debug          DebugFlags
+	NodeExporter   NodeExporterFlags
 }
 
 // MigrationFlags contains the parameters that are used only for migration.

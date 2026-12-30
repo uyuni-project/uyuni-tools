@@ -281,3 +281,11 @@ var DebugFlagTestArgs = []string{
 func AssertDebugFlag(t *testing.T, flags *utils.DebugFlags) {
 	testutils.AssertTrue(t, "Error parsing --debug-java", flags.Java)
 }
+
+var NodeExporterFlagTestArgs = []string{
+	"--nodeexporter-port", "9101",
+}
+
+func AssertNodeExporterFlag(t *testing.T, flags *utils.NodeExporterFlags) {
+	testutils.AssertEquals(t, "Error parsing --nodeexporter-port", 9101, flags.Port)
+}
