@@ -1,0 +1,29 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+WRAPPER_DIR="$(cd "$(dirname "$0")" && pwd)"
+. "$WRAPPER_DIR/dc-exec"
+
+# Resolve the active git index (Git sets GIT_INDEX_FILE to index.lock during `git commit -a`)
+_repo_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+_raw_index="${GIT_INDEX_FILE:-$(git -C "$_repo_root" rev-parse --git-path index 2>/dev/null || echo .git/index)}"
+_host_index="$(cd "$_repo_root" && realpath -m "$_raw_index")"
+
+# Enable color if running in a terminal on the host (unless NO_COLOR is set)
+_color="auto"
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+    _color="always"
+fi
+
+dc_exec sh -c '
+    set -e
+    _idx="$1"
+    _color="$2"
+    shift 2
+    TMP_INDEX=$(mktemp)
+    trap "rm -f \"$TMP_INDEX\"" EXIT
+    cp "$_idx" "$TMP_INDEX"
+    PRE_COMMIT_COLOR="$_color" GIT_INDEX_FILE="$TMP_INDEX" pre-commit "$@"
+' sh "$_host_index" "$_color" "$@"

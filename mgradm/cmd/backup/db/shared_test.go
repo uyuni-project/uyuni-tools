@@ -24,7 +24,7 @@ listen_addresses = '*' # inline comment
 port = 5432
 max_connections = 100
 # archive_mode = off
-archive_mode = on
+archive_mode = on		# enables archiving; off, on, or always
 archive_command = '/usr/bin/smdba-pgarchive --source "%p" --destination "/var/lib/pgsql/backup/%f"'
 restore_command = '/usr/bin/cp /var/lib/pgsql/backup/%f %p'
 `

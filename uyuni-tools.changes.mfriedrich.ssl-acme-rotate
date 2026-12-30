@@ -1,0 +1,2 @@
+- Allow 'mgradm ssl rotate' to renew a 3rd party server certificate
+  signed by the already trusted CA (bsc#1293750)

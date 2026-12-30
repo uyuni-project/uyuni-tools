@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# The build context is the repository root: only send what the Dockerfile needs
+*
+!.pre-commit-config.yaml

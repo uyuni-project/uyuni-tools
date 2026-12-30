@@ -1,0 +1,2 @@
+- Fix mgradm backup db status reporting archive_mode is off when
+  the value is followed by a tab and an inline comment

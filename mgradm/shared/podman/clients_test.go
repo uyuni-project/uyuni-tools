@@ -5,6 +5,7 @@
 package podman
 
 import (
+	"os"
 	"sort"
 	"testing"
 
@@ -29,4 +30,29 @@ func TestParseClientTrustResultsEmpty(t *testing.T) {
 	testutils.AssertNoError(t, "unexpected error", err)
 	testutils.AssertEquals(t, "expected no migrated minion", 0, len(migrated))
 	testutils.AssertEquals(t, "expected no not-migrated minion", 0, len(notMigrated))
+}
+
+func TestIsOnlyCAInBundle(t *testing.T) {
+	root1, err := os.ReadFile("../../../shared/ssl/testdata/chain1/root-ca.crt")
+	testutils.AssertEquals(t, "failed to read root CA 1", nil, err)
+	root2, err := os.ReadFile("../../../shared/ssl/testdata/chain2/RHN-ORG-TRUSTED-SSL-CERT")
+	testutils.AssertEquals(t, "failed to read root CA 2", nil, err)
+	bothRoots := append(append([]byte{}, root1...), root2...)
+
+	cases := []struct {
+		name     string
+		bundle   []byte
+		rootCA   []byte
+		expected bool
+	}{
+		{"same single CA", root1, root1, true},
+		{"different single CA", root1, root2, false},
+		{"rotation in progress", bothRoots, root2, false},
+		{"empty bundle", []byte{}, root1, false},
+	}
+	for _, c := range cases {
+		actual, err := isOnlyCAInBundle(c.bundle, c.rootCA)
+		testutils.AssertEquals(t, c.name+": unexpected error", nil, err)
+		testutils.AssertEquals(t, c.name+": wrong result", c.expected, actual)
+	}
 }

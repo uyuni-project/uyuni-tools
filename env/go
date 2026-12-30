@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+WRAPPER_DIR="$(cd "$(dirname "$0")" && pwd)"
+PARENT_COMM="$(ps -o comm= -p "$PPID" 2>/dev/null | tr -d ' ')"
+
+USE_HOST_GO=0
+case "$PARENT_COMM" in
+  gopls*) USE_HOST_GO=1 ;;
+esac
+case "$*" in
+  *gopls-tempmod*) USE_HOST_GO=1 ;;
+esac
+
+if [ "$USE_HOST_GO" -eq 1 ]; then
+  NEW_PATH=""
+  OLD_IFS="$IFS"
+  IFS=":"
+  for dir in $PATH; do
+    if [ "$dir" != "$WRAPPER_DIR" ]; then
+      NEW_PATH="${NEW_PATH:+${NEW_PATH}:}${dir}"
+    fi
+  done
+  IFS="$OLD_IFS"
+  PATH="$NEW_PATH" exec go "$@"
+fi
+
+. "$WRAPPER_DIR/dc-exec"
+dc_exec go "$@"

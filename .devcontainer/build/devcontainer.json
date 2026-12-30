@@ -1,0 +1,14 @@
+// SPDX-FileCopyrightText: 2026 SUSE LLC
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+// Configuration used to build the devcontainer image: by the CI to publish it and locally to test changes.
+// Keep it minimal: the metadata of this file is stored in the image and merged with the
+// ../devcontainer.json one, so lifecycle commands and mounts must not be duplicated here.
+{
+  "name": "uyuni-tools-devcontainer-build",
+  "build": {
+    "context": "../..",
+    "dockerfile": "../Dockerfile"
+  }
+}

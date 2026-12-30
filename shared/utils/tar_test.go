@@ -127,23 +127,3 @@ func TestWriteTarGzDirectoryDoesNotFollowSymlink(t *testing.T) {
 	testutils.AssertNoError(t, "failed to read extracted symlink target", err)
 	testutils.AssertEquals(t, "expected symlink target '.'", ".", link)
 }
-
-func TestExtractTarGz(t *testing.T) {
-	tmpDir := setup(t)
-
-	// Create an archive using the tar tool
-	tarballPath := path.Join(tmpDir, "test.tar.gz")
-	dataPath := path.Join(tmpDir, dataDir)
-	out, err := exec.Command("tar", "czf", tarballPath, "-C", dataPath, ".").CombinedOutput()
-	testutils.AssertNoError(t, "failed to create test tar.gz: "+string(out), err)
-
-	// Extract the tarball
-	testDir := path.Join(tmpDir, outDir)
-	err = ExtractTarGz(tarballPath, testDir)
-	testutils.AssertNoError(t, "Failed to extract tar.gz", err)
-
-	// Check the extracted content
-	for name, content := range filesData {
-		testutils.AssertEquals(t, "expected content for "+name, content, testutils.ReadFile(t, path.Join(testDir, name)))
-	}
-}

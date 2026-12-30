@@ -5,9 +5,12 @@
 package podman
 
 import (
+	"archive/tar"
+	"compress/gzip"
 	"os"
 	"path"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/uyuni-project/uyuni-tools/mgrpxy/shared/templates"
@@ -61,6 +64,11 @@ func TestGetSystemID(t *testing.T) {
 	event := `suse/systemid/generated {"data": "` + systemid + `", "_stamp": "2025-08-04T12:04:29.403745"}`
 
 	// create custom runners
+	previousContextRunner, previousRunner := contextRunner, newRunner
+	t.Cleanup(func() {
+		contextRunner = previousContextRunner
+		newRunner = previousRunner
+	})
 	contextRunner = testutils.FakeContextRunnerGenerator(event, nil)
 	newRunner = testutils.FakeRunnerGenerator("", nil)
 
@@ -261,4 +269,160 @@ func TestExtractSecrets(t *testing.T) {
 	_, ok = httpd["server_key"]
 	testutils.AssertTrue(t, "server_key was not removed from httpd.yaml", !ok)
 	testutils.AssertEquals(t, "other_httpd_key was modified", "other_httpd_value", httpd["other_httpd_key"])
+}
+
+type testTarEntry struct {
+	name     string
+	typeflag byte
+	content  string
+	link     string
+}
+
+// createTestTarball writes a tar.gz with the given entries and returns its path.
+func createTestTarball(t *testing.T, entries []testTarEntry) string {
+	t.Helper()
+	tarballPath := path.Join(t.TempDir(), "config.tar.gz")
+	file, err := os.Create(tarballPath)
+	testutils.AssertNoError(t, "failed to create tarball", err)
+	defer file.Close()
+
+	gzipWriter := gzip.NewWriter(file)
+	tarWriter := tar.NewWriter(gzipWriter)
+	for _, entry := range entries {
+		header := &tar.Header{
+			Name:     entry.name,
+			Typeflag: entry.typeflag,
+			Linkname: entry.link,
+			Mode:     0644,
+			Size:     int64(len(entry.content)),
+		}
+		if entry.typeflag == tar.TypeDir {
+			header.Mode = 0755
+		}
+		testutils.AssertNoError(t, "failed to write header", tarWriter.WriteHeader(header))
+		if entry.content != "" {
+			_, err := tarWriter.Write([]byte(entry.content))
+			testutils.AssertNoError(t, "failed to write content", err)
+		}
+	}
+	testutils.AssertNoError(t, "failed to close tar writer", tarWriter.Close())
+	testutils.AssertNoError(t, "failed to close gzip writer", gzipWriter.Close())
+	return tarballPath
+}
+
+func TestExtractConfig(t *testing.T) {
+	tarball := createTestTarball(t, []testTarEntry{
+		{name: "./", typeflag: tar.TypeDir},
+		{name: "./config.yaml", typeflag: tar.TypeReg, content: "key: value\n"},
+		{name: "./httpd.yaml", typeflag: tar.TypeReg, content: "httpd: {}\n"},
+		{name: "./sub/", typeflag: tar.TypeDir},
+		{name: "./sub/ssh.yaml", typeflag: tar.TypeReg, content: "ssh: ünïcode\n"},
+		{name: "./empty", typeflag: tar.TypeReg},
+	})
+
+	dst := t.TempDir()
+	testutils.AssertNoError(t, "extraction should succeed", extractConfig(tarball, dst))
+
+	for name, expected := range map[string]string{
+		"config.yaml":  "key: value\n",
+		"httpd.yaml":   "httpd: {}\n",
+		"sub/ssh.yaml": "ssh: ünïcode\n",
+	} {
+		testutils.AssertEquals(t, "wrong content for "+name, expected, testutils.ReadFile(t, path.Join(dst, name)))
+	}
+	testutils.AssertTrue(t, "empty file should be extracted", utils.FileExists(path.Join(dst, "empty")))
+}
+
+func TestExtractConfigRejectsUnexpectedEntries(t *testing.T) {
+	cases := map[string]struct {
+		entries  []testTarEntry
+		expected string
+	}{
+		"symlink": {
+			entries: []testTarEntry{
+				{name: "config.yaml", typeflag: tar.TypeReg, content: "a: b\n"},
+				{name: "evil", typeflag: tar.TypeSymlink, link: "/etc/passwd"},
+			},
+			expected: "only plain text files",
+		},
+		"hardlink": {
+			entries: []testTarEntry{
+				{name: "config.yaml", typeflag: tar.TypeReg, content: "a: b\n"},
+				{name: "evil", typeflag: tar.TypeLink, link: "config.yaml"},
+			},
+			expected: "only plain text files",
+		},
+		"fifo": {
+			entries: []testTarEntry{
+				{name: "evil", typeflag: tar.TypeFifo},
+			},
+			expected: "only plain text files",
+		},
+		"char device": {
+			entries: []testTarEntry{
+				{name: "evil", typeflag: tar.TypeChar},
+			},
+			expected: "only plain text files",
+		},
+		"binary file": {
+			entries: []testTarEntry{
+				{name: "evil", typeflag: tar.TypeReg, content: "ELF\x00\x01\x02"},
+			},
+			expected: "not a plain text file",
+		},
+		"invalid utf-8": {
+			entries: []testTarEntry{
+				{name: "evil", typeflag: tar.TypeReg, content: "\xff\xfe\xfd"},
+			},
+			expected: "not a plain text file",
+		},
+		"absolute path": {
+			entries: []testTarEntry{
+				{name: "/tmp/evil", typeflag: tar.TypeReg, content: "text"},
+			},
+			expected: "absolute path",
+		},
+		"parent directory": {
+			entries: []testTarEntry{
+				{name: "../evil", typeflag: tar.TypeReg, content: "text"},
+			},
+			expected: "unexpected path",
+		},
+		"nested parent directory": {
+			entries: []testTarEntry{
+				{name: "sub/../../evil", typeflag: tar.TypeReg, content: "text"},
+			},
+			expected: "unexpected path",
+		},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			dst := t.TempDir()
+			err := extractConfig(createTestTarball(t, tc.entries), dst)
+			testutils.AssertError(t, tc.expected, err)
+
+			// Nothing should have been extracted
+			content, readErr := os.ReadDir(dst)
+			testutils.AssertNoError(t, "failed to read destination", readErr)
+			testutils.AssertEquals(t, "destination should be empty", 0, len(content))
+		})
+	}
+}
+
+func TestExtractConfigInvalidArchive(t *testing.T) {
+	dst := t.TempDir()
+
+	testutils.AssertError(t, "no such file", extractConfig(path.Join(dst, "missing.tar.gz"), dst))
+
+	notGzip := path.Join(t.TempDir(), "config.tar.gz")
+	testutils.WriteFile(t, notGzip, "this is not an archive")
+	testutils.AssertError(t, "as a gzip archive", extractConfig(notGzip, dst))
+}
+
+func TestExtractConfigTooBigFile(t *testing.T) {
+	tarball := createTestTarball(t, []testTarEntry{
+		{name: "big", typeflag: tar.TypeReg, content: strings.Repeat("a", maxConfigFileSize+1)},
+	})
+	testutils.AssertError(t, "is too big", extractConfig(tarball, t.TempDir()))
 }

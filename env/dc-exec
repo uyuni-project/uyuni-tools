@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+dc_exec(){
+    _dc_tool="$1"
+  shift
+
+  # Resolve worktree root and lowest common ancestor with git-common-dir
+  _dc_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+  _dc_common="$(cd "$_dc_root" && realpath "$(git rev-parse --git-common-dir 2>/dev/null || echo "$_dc_root/.git")")"
+
+  case "$_dc_common" in
+    "$_dc_root"/*)
+      # Standard clone: devcontainer mounts $_dc_root at /workspaces/<basename>
+      _dc_ancestor="$_dc_root"
+      _dc_ctr_base="/workspaces/$(basename "$_dc_root")"
+      ;;
+    *)
+      # Linked worktree: --mount-git-worktree-common-dir mounts the lowest common ancestor at /workspaces
+      _dc_ancestor="$_dc_root"
+      while [ "$_dc_ancestor" != "/" ]; do
+        case "$_dc_common" in
+          "$_dc_ancestor"/*) break ;;
+        esac
+        _dc_ancestor="$(dirname "$_dc_ancestor")"
+      done
+      _dc_ctr_base="/workspaces"
+      ;;
+  esac
+
+  # Rewrite host paths in arguments ($_dc_ancestor -> $_dc_ctr_base)
+  _dc_count=$#
+  while [ "$_dc_count" -gt 0 ]; do
+    _dc_arg="$1"
+    shift
+    case "$_dc_arg" in
+      *"$_dc_ancestor"*)
+        _dc_prefix="${_dc_arg%%"$_dc_ancestor"*}"
+        _dc_suffix="${_dc_arg#*"$_dc_ancestor"}"
+        _dc_arg="${_dc_prefix}${_dc_ctr_base}${_dc_suffix}"
+        ;;
+    esac
+    set -- "$@" "$_dc_arg"
+    _dc_count=$((_dc_count - 1))
+  done
+
+  # Start the devcontainer if 'devcontainer exec' cannot attach
+  if ! devcontainer exec \
+    --workspace-folder "$_dc_root" \
+    --mount-git-worktree-common-dir \
+    true >/dev/null 2>&1; then
+    devcontainer up \
+      --workspace-folder "$_dc_root" \
+      --mount-git-worktree-common-dir >&2
+  fi
+
+  exec devcontainer exec \
+    --workspace-folder "$_dc_root" \
+    --mount-git-worktree-common-dir \
+    "$_dc_tool" "$@"
+}
