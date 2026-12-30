@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 15:37+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2025-11-26 10:45+0000\n"
 "Last-Translator: David D <dadu042@mailo.com>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/fr/>\n"
@@ -106,7 +106,7 @@ msgstr ""
 "NOTE: pour l'instant l'installation sur un podman distant n'est pas supportée!\n"
 
 #: mgrpxy/cmd/install/utils.go:31 mgrpxy/cmd/support/ptf/utils.go:30
-#: mgrpxy/shared/podman/podman.go:335
+#: mgrpxy/shared/podman/podman.go:422
 msgid "install podman before running this command"
 msgstr "installer podman avant d'exécuter cette commande"
 
@@ -114,7 +114,7 @@ msgstr "installer podman avant d'exécuter cette commande"
 msgid "failed to retrieve proxy config files"
 msgstr "échoué à récupérer les fichiers de configuration proxy"
 
-#: mgrpxy/cmd/install/utils.go:63 mgrpxy/shared/podman/podman.go:355
+#: mgrpxy/cmd/install/utils.go:63 mgrpxy/shared/podman/podman.go:442
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr "Impossible de récupérer le systemid à jour, en utilise un depuis le fichier de configuration fourni"
 
@@ -123,7 +123,7 @@ msgid "cannot setup network"
 msgstr "échec à configurer le réseau"
 
 #: mgrpxy/cmd/install/utils.go:101 mgrpxy/cmd/support/ptf/utils.go:60
-#: mgrpxy/shared/podman/podman.go:388
+#: mgrpxy/shared/podman/podman.go:475
 msgid "Generating systemd services"
 msgstr "Génération de services systemd"
 
@@ -348,101 +348,144 @@ msgstr ""
 "\n"
 "REMARQUE : pour l’instant, la mise à niveau sur un podman distant n’est pas prise en charge !\n"
 
-#: mgrpxy/shared/podman/podman.go:218
+#: mgrpxy/shared/podman/podman.go:224
 #, javascript-format
 msgid "failed to generate systemd file '%s'"
 msgstr "échec à générer le fichier systemd : '%s'"
 
-#: mgrpxy/shared/podman/podman.go:226
+#: mgrpxy/shared/podman/podman.go:232
 msgid "cannot generate systemd conf file"
 msgstr "ne peut pas générer le fichier conf systemd"
 
-#: mgrpxy/shared/podman/podman.go:232
+#: mgrpxy/shared/podman/podman.go:238
 msgid "cannot generate systemd conf user configuration file"
 msgstr "ne peut pas générer le fichier de configuration utilisateur de systemd"
 
-#: mgrpxy/shared/podman/podman.go:280
+#: mgrpxy/shared/podman/podman.go:284
 #, javascript-format
 msgid "Setting up proxy with configuration %s"
 msgstr "Installation du proxy avec la configuration %s"
 
-#: mgrpxy/shared/podman/podman.go:282
+#: mgrpxy/shared/podman/podman.go:286
 #, javascript-format
 msgid "failed to extract proxy config from %s file"
 msgstr "impossible d'extraire la configuration du proxy depuis le fichier %s"
 
-#: mgrpxy/shared/podman/podman.go:285
+#: mgrpxy/shared/podman/podman.go:289
 msgid "No tarball provided. Will check existing configuration files."
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:299
+#: mgrpxy/shared/podman/podman.go:321
+#, fuzzy, javascript-format
+#| msgid "failed to re-create the cache directories"
+msgid "failed to read %s as a gzip archive"
+msgstr "échoué à recréer les répertoires de cache"
+
+#: mgrpxy/shared/podman/podman.go:332
+#, fuzzy, javascript-format
+#| msgid "failed to write in file %s"
+msgid "failed to read the content of %s"
+msgstr "échec de l’écriture dans le fichier %s"
+
+#: mgrpxy/shared/podman/podman.go:347
+#, javascript-format
+msgid "unexpected entry %s in the archive: only plain text files are allowed"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:355
+#, javascript-format
+msgid "unexpected absolute path %s in the archive"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:358
+#, javascript-format
+msgid "unexpected path %s in the archive"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:367
+#, fuzzy, javascript-format
+#| msgid "failed to write in file %s"
+msgid "failed to read %s from the archive"
+msgstr "échec de l’écriture dans le fichier %s"
+
+#: mgrpxy/shared/podman/podman.go:370
+#, javascript-format
+msgid "file %s in the archive is too big"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:373
+#, javascript-format
+msgid "file %s in the archive is not a plain text file"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:386
 #, javascript-format
 msgid "%s directory has no required permissions. Check your umask settings"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:301
+#: mgrpxy/shared/podman/podman.go:388
 #, javascript-format
 msgid "%s file has no required permissions. Check your umask settings"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:314
+#: mgrpxy/shared/podman/podman.go:401
 #, javascript-format
 msgid "missing required configuration file: %s"
 msgstr "fichier de configuration requis manquant : %s"
 
-#: mgrpxy/shared/podman/podman.go:367
+#: mgrpxy/shared/podman/podman.go:454
 msgid "cannot find httpd image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:371
+#: mgrpxy/shared/podman/podman.go:458
 msgid "cannot find salt-broker image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:375
+#: mgrpxy/shared/podman/podman.go:462
 msgid "cannot find squid image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:379
+#: mgrpxy/shared/podman/podman.go:466
 msgid "cannot find ssh image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:383
+#: mgrpxy/shared/podman/podman.go:470
 msgid "cannot find tftpd image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:461
+#: mgrpxy/shared/podman/podman.go:548
 msgid "Not a system id event"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:470
+#: mgrpxy/shared/podman/podman.go:557
 msgid "System id not found in returned event"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:555
+#: mgrpxy/shared/podman/podman.go:642
 #, fuzzy, javascript-format
 #| msgid "failed to write in file %s"
 msgid "failed to read %s"
 msgstr "échec de l’écriture dans le fichier %s"
 
-#: mgrpxy/shared/podman/podman.go:559
+#: mgrpxy/shared/podman/podman.go:646
 #, fuzzy, javascript-format
 #| msgid "failed to write in file %s"
 msgid "failed to unmarshal %s"
 msgstr "échec de l’écriture dans le fichier %s"
 
-#: mgrpxy/shared/podman/podman.go:567
+#: mgrpxy/shared/podman/podman.go:654
 #, fuzzy, javascript-format
 #| msgid "failed to write in file %s"
 msgid "failed to marshal %s"
 msgstr "échec de l’écriture dans le fichier %s"
 
-#: mgrpxy/shared/podman/podman.go:570
+#: mgrpxy/shared/podman/podman.go:657
 #, fuzzy, javascript-format
 #| msgid "failed to write in file %s"
 msgid "failed to write %s"
 msgstr "échec de l’écriture dans le fichier %s"
 
-#: mgrpxy/shared/podman/podman.go:578
+#: mgrpxy/shared/podman/podman.go:665
 #, fuzzy, javascript-format
 #| msgid "failed to re-create the cache directories"
 msgid "failed to create %s secret"

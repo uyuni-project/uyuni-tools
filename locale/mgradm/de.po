@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:23+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2026-05-22 00:12+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/de/>\n"
@@ -1167,62 +1167,66 @@ msgstr ""
 msgid "The new root CA (SHA-256 fingerprint %s) has been added to the trusted bundle."
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:54
+#: mgradm/cmd/ssl/rotate/podman.go:42
+msgid "The provided root CA is already the only trusted CA, only renewing the server certificate"
+msgstr ""
+
+#: mgradm/cmd/ssl/rotate/podman.go:80
 msgid "--check-only is ignored with --emergency! Proceeding with the emergency rotation"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:66
+#: mgradm/cmd/ssl/rotate/podman.go:92
 msgid "the server certificate, key and root CA need to be all provided"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:68
+#: mgradm/cmd/ssl/rotate/podman.go:94
 #, fuzzy
 #| msgid "Server certificate path"
 msgid "Installing the provided 3rd party server certificate"
 msgstr "Pfad des Serverzertifikats"
 
-#: mgradm/cmd/ssl/rotate/podman.go:74
+#: mgradm/cmd/ssl/rotate/podman.go:100
 msgid "the CA key password is required"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:80
+#: mgradm/cmd/ssl/rotate/podman.go:106
 #, fuzzy
 #| msgid "Server certificate path"
 msgid "Generating a new CA and server certificate"
 msgstr "Pfad des Serverzertifikats"
 
-#: mgradm/cmd/ssl/rotate/podman.go:83
+#: mgradm/cmd/ssl/rotate/podman.go:109
 #, fuzzy
 #| msgid "Server certificate path"
 msgid "Generating a new server certificate signed by the new CA"
 msgstr "Pfad des Serverzertifikats"
 
-#: mgradm/cmd/ssl/rotate/podman.go:89
+#: mgradm/cmd/ssl/rotate/podman.go:115
 msgid "Skipping the client CA trust check as --force was set"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:95
+#: mgradm/cmd/ssl/rotate/podman.go:121
 msgid "failed to verify client readiness, rerun with --force to rotate without checking"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:101
+#: mgradm/cmd/ssl/rotate/podman.go:127
 msgid "some clients do not trust the new CA yet! Distribute it and retry, or use --force to skip this check"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:108
+#: mgradm/cmd/ssl/rotate/podman.go:134
 #, javascript-format
 msgid "Clients trusting the new CA: %d"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:110
+#: mgradm/cmd/ssl/rotate/podman.go:136
 msgid "Clients not yet trusting the new CA (%[1]d): %[2]s"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:114
+#: mgradm/cmd/ssl/rotate/podman.go:140
 msgid "Unreachable minions (%[1]d): %[2]s"
 msgstr ""
 
-#: mgradm/cmd/ssl/rotate/podman.go:117
+#: mgradm/cmd/ssl/rotate/podman.go:143
 msgid "Only Salt-managed clients are checked! Non-managed systems and proxy configurations are not verified and must be handled manually."
 msgstr ""
 
@@ -1566,13 +1570,14 @@ msgstr ""
 msgid "cannot generate systemd configuration file"
 msgstr ""
 
-#: mgradm/shared/podman/clients.go:26
+#: mgradm/shared/podman/clients.go:26 mgradm/shared/podman/clients.go:45
 #, fuzzy
 #| msgid "failed to compute image URL"
 msgid "failed to read the CA bundle secret"
 msgstr "Abbild-URL konnte nicht berechnet werden"
 
-#: mgradm/shared/podman/clients.go:31
+#: mgradm/shared/podman/clients.go:31 mgradm/shared/podman/clients.go:53
+#: mgradm/shared/podman/clients.go:57
 #, fuzzy
 #| msgid "failed to compute image URL"
 msgid "failed to compute the CA fingerprints"
@@ -1582,24 +1587,24 @@ msgstr "Abbild-URL konnte nicht berechnet werden"
 msgid "no newly added CA found in the CA bundle; run 'mgradm ssl addca' first"
 msgstr ""
 
-#: mgradm/shared/podman/clients.go:66
+#: mgradm/shared/podman/clients.go:91
 msgid "Checking whether the clients trust the new CA over Salt; this can take a moment…"
 msgstr ""
 
-#: mgradm/shared/podman/clients.go:75
+#: mgradm/shared/podman/clients.go:100
 msgid "failed to list the minions status; is Salt available on the server?"
 msgstr ""
 
-#: mgradm/shared/podman/clients.go:82
+#: mgradm/shared/podman/clients.go:107
 #, javascript-format
 msgid "failed to parse the minions status: %s"
 msgstr ""
 
-#: mgradm/shared/podman/clients.go:99
+#: mgradm/shared/podman/clients.go:124
 msgid "failed to query the minions trust stores over Salt"
 msgstr ""
 
-#: mgradm/shared/podman/clients.go:114
+#: mgradm/shared/podman/clients.go:139
 #, javascript-format
 msgid "failed to parse the minions response: %s"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:23+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2026-11-20 08:13+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/ko/>\n"
@@ -1216,56 +1216,62 @@ msgstr "새 CA 지문을 읽을 수 없음"
 msgid "The new root CA (SHA-256 fingerprint %s) has been added to the trusted bundle."
 msgstr "새 루트 CA(SHA-256 지문 %s)가 신뢰할 수 있는 번들에 추가되었습니다."
 
-#: mgradm/cmd/ssl/rotate/podman.go:54
+#: mgradm/cmd/ssl/rotate/podman.go:42
+#, fuzzy
+#| msgid "Add a new root CA to the trusted CA bundle without switching the server certificate."
+msgid "The provided root CA is already the only trusted CA, only renewing the server certificate"
+msgstr "서버 인증서를 전환하지 않고 신뢰할 수 있는 CA 번들에 새 루트 CA를 추가하십시오."
+
+#: mgradm/cmd/ssl/rotate/podman.go:80
 msgid "--check-only is ignored with --emergency! Proceeding with the emergency rotation"
 msgstr "--emergency를 사용하면 --check-only는 무시됩니다. 비상 순환을 진행합니다."
 
-#: mgradm/cmd/ssl/rotate/podman.go:66
+#: mgradm/cmd/ssl/rotate/podman.go:92
 msgid "the server certificate, key and root CA need to be all provided"
 msgstr "서버 인증서, 키 및 루트 CA를 모두 제공해야 합니다."
 
-#: mgradm/cmd/ssl/rotate/podman.go:68
+#: mgradm/cmd/ssl/rotate/podman.go:94
 msgid "Installing the provided 3rd party server certificate"
 msgstr "제공된 타사 서버 인증서 설치 중"
 
-#: mgradm/cmd/ssl/rotate/podman.go:74
+#: mgradm/cmd/ssl/rotate/podman.go:100
 msgid "the CA key password is required"
 msgstr "CA 키 비밀번호는 필수입니다."
 
-#: mgradm/cmd/ssl/rotate/podman.go:80
+#: mgradm/cmd/ssl/rotate/podman.go:106
 msgid "Generating a new CA and server certificate"
 msgstr "새 CA 및 서버 인증서 생성 중"
 
-#: mgradm/cmd/ssl/rotate/podman.go:83
+#: mgradm/cmd/ssl/rotate/podman.go:109
 msgid "Generating a new server certificate signed by the new CA"
 msgstr "새로운 CA가 서명한 새 서버 인증서 생성 중"
 
-#: mgradm/cmd/ssl/rotate/podman.go:89
+#: mgradm/cmd/ssl/rotate/podman.go:115
 msgid "Skipping the client CA trust check as --force was set"
 msgstr "--force가 설정되어 있어 클라이언트 CA 신뢰성 검사를 건너뜁니다."
 
-#: mgradm/cmd/ssl/rotate/podman.go:95
+#: mgradm/cmd/ssl/rotate/podman.go:121
 msgid "failed to verify client readiness, rerun with --force to rotate without checking"
 msgstr "클라이언트 준비 상태를 확인하지 못했습니다. --force를 사용하여 확인하지 않고 순환을 다시 실행하십시오."
 
-#: mgradm/cmd/ssl/rotate/podman.go:101
+#: mgradm/cmd/ssl/rotate/podman.go:127
 msgid "some clients do not trust the new CA yet! Distribute it and retry, or use --force to skip this check"
 msgstr "일부 클라이언트는 아직 새로운 CA를 신뢰하지 않습니다. 배포한 후 다시 시도하거나, --force를 사용하여 이 확인 단계를 건너뛰십시오."
 
-#: mgradm/cmd/ssl/rotate/podman.go:108
+#: mgradm/cmd/ssl/rotate/podman.go:134
 #, javascript-format
 msgid "Clients trusting the new CA: %d"
 msgstr "새 CA를 신뢰하는 클라이언트: %d"
 
-#: mgradm/cmd/ssl/rotate/podman.go:110
+#: mgradm/cmd/ssl/rotate/podman.go:136
 msgid "Clients not yet trusting the new CA (%[1]d): %[2]s"
 msgstr "새 CA(%[1]d)를 아직 신뢰하지 않는 클라이언트: %[2]s"
 
-#: mgradm/cmd/ssl/rotate/podman.go:114
+#: mgradm/cmd/ssl/rotate/podman.go:140
 msgid "Unreachable minions (%[1]d): %[2]s"
 msgstr "연결할 수 없는 미니언(%[1]d): %[2]s"
 
-#: mgradm/cmd/ssl/rotate/podman.go:117
+#: mgradm/cmd/ssl/rotate/podman.go:143
 msgid "Only Salt-managed clients are checked! Non-managed systems and proxy configurations are not verified and must be handled manually."
 msgstr "Salt로 관리되는 클라이언트만 확인됩니다. 관리 대상이 아닌 시스템과 프록시 구성은 검증되지 않으므로 수동으로 처리해야 합니다."
 
@@ -1634,11 +1640,12 @@ msgstr "서버 컨테이너 시작을 기다릴 수 없음"
 msgid "cannot generate systemd configuration file"
 msgstr "systemd 구성 파일을 생성할 수 없음"
 
-#: mgradm/shared/podman/clients.go:26
+#: mgradm/shared/podman/clients.go:26 mgradm/shared/podman/clients.go:45
 msgid "failed to read the CA bundle secret"
 msgstr "CA 번들 시크릿 읽기 실패"
 
-#: mgradm/shared/podman/clients.go:31
+#: mgradm/shared/podman/clients.go:31 mgradm/shared/podman/clients.go:53
+#: mgradm/shared/podman/clients.go:57
 msgid "failed to compute the CA fingerprints"
 msgstr "CA 지문 계산 실패"
 
@@ -1646,24 +1653,24 @@ msgstr "CA 지문 계산 실패"
 msgid "no newly added CA found in the CA bundle; run 'mgradm ssl addca' first"
 msgstr "CA 번들에서 새로 추가된 CA가 발견되지 않았습니다. 먼저 'mgradm ssl addca'를 실행하십시오."
 
-#: mgradm/shared/podman/clients.go:66
+#: mgradm/shared/podman/clients.go:91
 msgid "Checking whether the clients trust the new CA over Salt; this can take a moment…"
 msgstr "클라이언트가 Salt를 통해 새로운 CA를 신뢰하는지 확인 중입니다. 이 작업에는 잠시 걸릴 수 있습니다…"
 
-#: mgradm/shared/podman/clients.go:75
+#: mgradm/shared/podman/clients.go:100
 msgid "failed to list the minions status; is Salt available on the server?"
 msgstr "미니언 상태를 나열하지 못했습니다. 서버에서 Salt를 사용할 수 있습니까?"
 
-#: mgradm/shared/podman/clients.go:82
+#: mgradm/shared/podman/clients.go:107
 #, javascript-format
 msgid "failed to parse the minions status: %s"
 msgstr "미니언 상태를 구문 분석하지 못함: %s"
 
-#: mgradm/shared/podman/clients.go:99
+#: mgradm/shared/podman/clients.go:124
 msgid "failed to query the minions trust stores over Salt"
 msgstr "Salt를 통해 미니언의 신뢰 저장소를 조회하지 못함"
 
-#: mgradm/shared/podman/clients.go:114
+#: mgradm/shared/podman/clients.go:139
 #, javascript-format
 msgid "failed to parse the minions response: %s"
 msgstr "미니언 응답을 구문 분석할 수 없음: %s"
