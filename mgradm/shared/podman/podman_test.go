@@ -6,6 +6,7 @@ package podman
 
 import (
 	"errors"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -209,4 +210,19 @@ func TestGetUpgradeFQDN(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestPreparePgsqlBackupPath(t *testing.T) {
+	mountPoint := filepath.Join(t.TempDir(), "var-pgsql", "_data")
+	backupPath, err := preparePgsqlBackupPath(mountPoint)
+	testutils.AssertNoError(t, "preparePgsqlBackupPath failed on a clean volume", err)
+	testutils.AssertEquals(t, "unexpected backup path", filepath.Join(filepath.Dir(mountPoint), "_data_old"), backupPath)
+
+	// A leftover backup from a previous upgrade must be refused, otherwise mv
+	// moves the data inside it and the upgrade reads the wrong directory.
+	if err := os.MkdirAll(backupPath, 0755); err != nil {
+		t.Fatalf("cannot create the leftover backup directory: %s", err)
+	}
+	_, err = preparePgsqlBackupPath(mountPoint)
+	testutils.AssertError(t, "_data_old already exists", err)
 }
