@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 15:37+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2026-04-27 19:04+0000\n"
 "Last-Translator: Alessio Matozzi <alessio.matozzi@studenti.unipg.it>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgrpxy/it/>\n"
@@ -99,7 +99,7 @@ msgstr ""
 "NOTA: per ora l'installazione su un podman remoto non è supportata!\n"
 
 #: mgrpxy/cmd/install/utils.go:31 mgrpxy/cmd/support/ptf/utils.go:30
-#: mgrpxy/shared/podman/podman.go:335
+#: mgrpxy/shared/podman/podman.go:422
 msgid "install podman before running this command"
 msgstr "installare podman prima di eseguire questo comando"
 
@@ -107,7 +107,7 @@ msgstr "installare podman prima di eseguire questo comando"
 msgid "failed to retrieve proxy config files"
 msgstr "impossibile recuperare i file di configurazione del proxy"
 
-#: mgrpxy/cmd/install/utils.go:63 mgrpxy/shared/podman/podman.go:355
+#: mgrpxy/cmd/install/utils.go:63 mgrpxy/shared/podman/podman.go:442
 msgid "Unable to fetch up to date systemid, using one from the provided configuration file"
 msgstr "Impossibile recuperare il systemid aggiornato, utilizzandone uno dal file di configurazione fornito"
 
@@ -116,7 +116,7 @@ msgid "cannot setup network"
 msgstr "impossibile configurare la rete"
 
 #: mgrpxy/cmd/install/utils.go:101 mgrpxy/cmd/support/ptf/utils.go:60
-#: mgrpxy/shared/podman/podman.go:388
+#: mgrpxy/shared/podman/podman.go:475
 msgid "Generating systemd services"
 msgstr "Generazione di servizi systemd"
 
@@ -340,97 +340,140 @@ msgstr ""
 "\n"
 "NOTA: per ora l'aggiornamento su un podman remoto non è supportato!\n"
 
-#: mgrpxy/shared/podman/podman.go:218
+#: mgrpxy/shared/podman/podman.go:224
 #, javascript-format
 msgid "failed to generate systemd file '%s'"
 msgstr "impossibile generare il file systemd '%s'"
 
-#: mgrpxy/shared/podman/podman.go:226
+#: mgrpxy/shared/podman/podman.go:232
 msgid "cannot generate systemd conf file"
 msgstr "non è possibile generare il file conf systemd"
 
-#: mgrpxy/shared/podman/podman.go:232
+#: mgrpxy/shared/podman/podman.go:238
 msgid "cannot generate systemd conf user configuration file"
 msgstr "non è possibile generare il file di configurazione dell'utente systemd conf"
 
-#: mgrpxy/shared/podman/podman.go:280
+#: mgrpxy/shared/podman/podman.go:284
 #, javascript-format
 msgid "Setting up proxy with configuration %s"
 msgstr "Impostazione del proxy con %s di configurazione"
 
-#: mgrpxy/shared/podman/podman.go:282
+#: mgrpxy/shared/podman/podman.go:286
 #, javascript-format
 msgid "failed to extract proxy config from %s file"
 msgstr "impossibile estrarre la configurazione del proxy dal file %s"
 
-#: mgrpxy/shared/podman/podman.go:285
+#: mgrpxy/shared/podman/podman.go:289
 msgid "No tarball provided. Will check existing configuration files."
 msgstr "Nessun tarball fornito. Controllerà i file di configurazione esistenti."
 
-#: mgrpxy/shared/podman/podman.go:299
+#: mgrpxy/shared/podman/podman.go:321
+#, fuzzy, javascript-format
+#| msgid "failed to create %s secret"
+msgid "failed to read %s as a gzip archive"
+msgstr "impossibile creare il segreto %s"
+
+#: mgrpxy/shared/podman/podman.go:332
+#, fuzzy, javascript-format
+#| msgid "failed to read %s"
+msgid "failed to read the content of %s"
+msgstr "impossibile leggere %s"
+
+#: mgrpxy/shared/podman/podman.go:347
+#, javascript-format
+msgid "unexpected entry %s in the archive: only plain text files are allowed"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:355
+#, javascript-format
+msgid "unexpected absolute path %s in the archive"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:358
+#, javascript-format
+msgid "unexpected path %s in the archive"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:367
+#, fuzzy, javascript-format
+#| msgid "failed to read %s"
+msgid "failed to read %s from the archive"
+msgstr "impossibile leggere %s"
+
+#: mgrpxy/shared/podman/podman.go:370
+#, javascript-format
+msgid "file %s in the archive is too big"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:373
+#, javascript-format
+msgid "file %s in the archive is not a plain text file"
+msgstr ""
+
+#: mgrpxy/shared/podman/podman.go:386
 #, javascript-format
 msgid "%s directory has no required permissions. Check your umask settings"
 msgstr "La directory %s non ha autorizzazioni richieste. Controlla le impostazioni di umask"
 
-#: mgrpxy/shared/podman/podman.go:301
+#: mgrpxy/shared/podman/podman.go:388
 #, javascript-format
 msgid "%s file has no required permissions. Check your umask settings"
 msgstr "Il file %s non ha autorizzazioni richieste. Controlla le impostazioni di umask"
 
-#: mgrpxy/shared/podman/podman.go:314
+#: mgrpxy/shared/podman/podman.go:401
 #, javascript-format
 msgid "missing required configuration file: %s"
 msgstr "file di configurazione richiesto mancante: %s"
 
-#: mgrpxy/shared/podman/podman.go:367
+#: mgrpxy/shared/podman/podman.go:454
 msgid "cannot find httpd image: it will no be upgraded"
 msgstr "impossibile trovare l'immagine httpd: non verrà aggiornata"
 
-#: mgrpxy/shared/podman/podman.go:371
+#: mgrpxy/shared/podman/podman.go:458
 msgid "cannot find salt-broker image: it will no be upgraded"
 msgstr ""
 
-#: mgrpxy/shared/podman/podman.go:375
+#: mgrpxy/shared/podman/podman.go:462
 msgid "cannot find squid image: it will no be upgraded"
 msgstr "impossibile trovare l'immagine del calamaro: non verrà aggiornata"
 
-#: mgrpxy/shared/podman/podman.go:379
+#: mgrpxy/shared/podman/podman.go:466
 msgid "cannot find ssh image: it will no be upgraded"
 msgstr "impossibile trovare l'immagine ssh: non verrà aggiornata"
 
-#: mgrpxy/shared/podman/podman.go:383
+#: mgrpxy/shared/podman/podman.go:470
 msgid "cannot find tftpd image: it will no be upgraded"
 msgstr "impossibile trovare l'immagine tftpd: non verrà aggiornata"
 
-#: mgrpxy/shared/podman/podman.go:461
+#: mgrpxy/shared/podman/podman.go:548
 msgid "Not a system id event"
 msgstr "Non è un evento id di sistema"
 
-#: mgrpxy/shared/podman/podman.go:470
+#: mgrpxy/shared/podman/podman.go:557
 msgid "System id not found in returned event"
 msgstr "Id di sistema non trovato nell'evento restituito"
 
-#: mgrpxy/shared/podman/podman.go:555
+#: mgrpxy/shared/podman/podman.go:642
 #, javascript-format
 msgid "failed to read %s"
 msgstr "impossibile leggere %s"
 
-#: mgrpxy/shared/podman/podman.go:559
+#: mgrpxy/shared/podman/podman.go:646
 #, javascript-format
 msgid "failed to unmarshal %s"
 msgstr "non è riuscito a decomprimere %s"
 
-#: mgrpxy/shared/podman/podman.go:567
+#: mgrpxy/shared/podman/podman.go:654
 #, javascript-format
 msgid "failed to marshal %s"
 msgstr "non è riuscito a organizzare %s"
 
-#: mgrpxy/shared/podman/podman.go:570
+#: mgrpxy/shared/podman/podman.go:657
 #, javascript-format
 msgid "failed to write %s"
 msgstr "Fallita la scrittura %s"
 
-#: mgrpxy/shared/podman/podman.go:578
+#: mgrpxy/shared/podman/podman.go:665
 #, javascript-format
 msgid "failed to create %s secret"
 msgstr "impossibile creare il segreto %s"
