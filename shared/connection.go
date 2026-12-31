@@ -574,6 +574,12 @@ func (c *Connection) Copy(src string, dst string, user string, group string) err
 		dst += filepath.Base(srcPath)
 	}
 
+	if strings.HasPrefix(command, "podman") && strings.HasPrefix(src, "server:") {
+		snapshot, cleanup := c.snapshotFile(srcPath)
+		defer cleanup()
+		src = "server:" + snapshot
+	}
+
 	var commandArgs []string
 	extraArgs := []string{}
 	srcExpanded := strings.Replace(src, "server:", namespacePrefix+podName+":", 1)
@@ -629,6 +635,57 @@ func (c *Connection) Copy(src string, dst string, user string, group string) err
 		return err
 	}
 	return nil
+}
+
+// snapshotFile copies a regular file to a temporary directory inside the container.
+//
+// podman cp fails if the file grows during the transfer since the tar header contains the size
+// it had at the beginning.
+//
+// Returns the path to copy from and the function removing the snapshot.
+// The path is the original one for directories and if the snapshot cannot be created.
+func (c *Connection) snapshotFile(srcPath string) (string, func()) {
+	noCleanup := func() {
+		// There is no snapshot to remove.
+	}
+
+	// Relative paths are not resolved from the same directory by exec and cp.
+	if !path.IsAbs(srcPath) {
+		return srcPath, noCleanup
+	}
+
+	if _, err := c.Exec("test", "-f", srcPath); err != nil {
+		return srcPath, noCleanup
+	}
+
+	// podman cp names the file after the target of a symlink when copying to a directory.
+	out, err := c.Exec("readlink", "-f", srcPath)
+	if err != nil {
+		log.Debug().Err(err).Msgf("failed to resolve %s, copying it directly", srcPath)
+		return srcPath, noCleanup
+	}
+	realPath := strings.TrimSuffix(string(out), "\n")
+
+	out, err = c.Exec("mktemp", "-d")
+	tmpDir := strings.TrimSpace(string(out))
+	if err != nil || tmpDir == "" {
+		log.Debug().Err(err).Msgf("failed to create a temporary directory, copying %s directly", srcPath)
+		return srcPath, noCleanup
+	}
+
+	cleanup := func() {
+		if _, err := c.Exec("rm", "-rf", tmpDir); err != nil {
+			log.Debug().Err(err).Msgf("failed to remove %s", tmpDir)
+		}
+	}
+
+	snapshot := path.Join(tmpDir, path.Base(realPath))
+	if _, err := c.Exec("cp", "-p", realPath, snapshot); err != nil {
+		log.Debug().Err(err).Msgf("failed to create a snapshot, copying %s directly", srcPath)
+		cleanup()
+		return srcPath, noCleanup
+	}
+	return snapshot, cleanup
 }
 
 // TestExistenceInPod returns true if dstpath exists in the pod.

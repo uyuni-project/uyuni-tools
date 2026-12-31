@@ -1,0 +1,1 @@
+- Fix mgrctl cp failing on files being written in the container
