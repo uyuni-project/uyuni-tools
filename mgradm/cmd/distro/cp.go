@@ -73,7 +73,7 @@ func prepareSource(source string) (string, func(), error) {
 	srcdir := source
 
 	if !utils.FileExists(source) {
-		return "", nil, fmt.Errorf(L("source %s does not exists"), source)
+		return "", nil, fmt.Errorf(L("source %s does not exist"), source)
 	}
 
 	var cleaner func()
