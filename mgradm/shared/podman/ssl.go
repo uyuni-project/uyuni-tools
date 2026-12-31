@@ -89,7 +89,7 @@ func prepareThirdPartyCertificates(
 		if err := prepareThirdPartyCertificate(&sslFlags.Ca, &sslFlags.Server,
 			shared_podman.CASecret, shared_podman.SSLCertSecret, shared_podman.SSLKeySecret, fqdn,
 		); err != nil {
-			errs = append(errs, err)
+			errs = append(errs, utils.Error(err, L("server certificate")))
 		}
 		serverCertReady = true
 	}
@@ -100,7 +100,7 @@ func prepareThirdPartyCertificates(
 			&sslFlags.DB.CA, &sslFlags.DB.SSLPair, shared_podman.DBCASecret,
 			shared_podman.DBSSLCertSecret, shared_podman.DBSSLKeySecret, fqdn,
 		); err != nil {
-			errs = append(errs, err)
+			errs = append(errs, utils.Error(err, L("database certificate")))
 		}
 		dbCertReady = true
 	}
