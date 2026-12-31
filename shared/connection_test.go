@@ -15,6 +15,7 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
+	"github.com/spf13/cobra"
 	"github.com/uyuni-project/uyuni-tools/shared/podman"
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
 	"github.com/uyuni-project/uyuni-tools/shared/types"
@@ -101,6 +102,31 @@ func TestDetectRemotePodman(t *testing.T) {
 		{"podman", "--remote", "cp", "a file", "uyuni-server:/tmp/a file"},
 		{"podman", "--remote", "exec", "uyuni-server", "chown", "root:root", "/tmp/a file"},
 	}, calls)
+}
+
+func TestChooseBackendUsesLocalProxyService(t *testing.T) {
+	bin := t.TempDir()
+	t.Setenv("PATH", bin)
+	testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+
+	// The proxy is stopped, so only its systemd unit is present locally.
+	cnx := NewConnection("", podman.ProxyContainerNames[0], "")
+	cnx.systemd = podman.NewSystemdWithDriver(&testutils.FakeSystemdDriver{
+		Installed: []string{podman.ProxyService},
+	})
+	SetRunner(func(command string, args ...string) types.Runner {
+		if command == "podman" && args[0] == "inspect" {
+			return &mockRunner{err: errors.New("no local container")}
+		}
+		t.Errorf("unexpected remote lookup: %s %v", command, args)
+		return &mockRunner{output: []byte("remote-proxy")}
+	})
+	t.Cleanup(ResetRunner)
+
+	startProxy := func(*types.GlobalFlags, *struct{}, *cobra.Command, []string) error { return nil }
+	start, err := chooseBackend(cnx, startProxy, nil)
+	testutils.AssertNoError(t, "failed to select the local proxy", err)
+	testutils.AssertTrue(t, "expected the Podman start command", start != nil)
 }
 
 func TestMissingPodmanRemote(t *testing.T) {

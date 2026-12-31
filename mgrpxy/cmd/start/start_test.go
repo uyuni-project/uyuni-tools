@@ -5,12 +5,29 @@
 package start
 
 import (
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/spf13/cobra"
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
 	"github.com/uyuni-project/uyuni-tools/shared/types"
 )
+
+func TestStartRejectsRemotePodman(t *testing.T) {
+	bin := t.TempDir()
+	t.Setenv("PATH", bin)
+	testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+
+	for _, backend := range []string{"podman-remote", "podman --remote"} {
+		cmd := NewCommand(&types.GlobalFlags{})
+		if strings.Contains(cmd.Flag("backend").Usage, backend) {
+			t.Errorf("unexpected %q in --backend help", backend)
+		}
+		cmd.SetArgs([]string{"--backend", backend})
+		testutils.AssertError(t, "no supported backend found", cmd.Execute())
+	}
+}
 
 func TestParamsParsing(t *testing.T) {
 	args := []string{

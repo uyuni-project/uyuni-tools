@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -30,7 +30,7 @@ func newCmd(globalFlags *types.GlobalFlags, run utils.CommandFunc[restartFlags])
 	}
 	restartCmd.SetUsageTemplate(restartCmd.UsageTemplate())
 
-	utils.AddBackendFlag(restartCmd)
+	utils.AddProxyBackendFlag(restartCmd)
 
 	return restartCmd
 }

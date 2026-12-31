@@ -87,6 +87,10 @@ func (c *Connection) CommandArgs(args ...string) []string {
 
 // GetCommand validates or guesses the backend executable. Use CommandArgs for its arguments.
 func (c *Connection) GetCommand() (string, error) {
+	return c.resolveCommand("podman", "podman-remote")
+}
+
+func (c *Connection) resolveCommand(podmanBackends ...string) (string, error) {
 	var err error
 	if c.command == "" {
 		switch c.backend {
@@ -110,8 +114,7 @@ func (c *Connection) GetCommand() (string, error) {
 				}
 			}
 
-			// Search for other backends
-			for _, backend := range []string{"podman", "podman-remote"} {
+			for _, backend := range podmanBackends {
 				bin, args, err := backendCommand(backend)
 				if err != nil {
 					continue
@@ -743,13 +746,13 @@ func chooseBackend[F interface{}](
 	podmanFn utils.CommandFunc[F],
 	kubernetesFn utils.CommandFunc[F],
 ) (utils.CommandFunc[F], error) {
-	command, err := cnx.GetCommand()
+	// A remote container must not hide a stopped local systemd service.
+	command, err := cnx.resolveCommand("podman")
 	if err != nil {
 		return nil, errors.New(L("failed to determine suitable backend"))
 	}
 	switch command {
 	case "podman":
-		// The management commands use local systemd services.
 		if len(cnx.globalArgs) == 0 {
 			return podmanFn, nil
 		}

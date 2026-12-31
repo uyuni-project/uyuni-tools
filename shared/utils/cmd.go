@@ -124,10 +124,14 @@ func StringToRegistryHook() mapstructure.DecodeHookFunc {
 // AddBackendFlag adds the flag for selecting the container backend.
 func AddBackendFlag(cmd *cobra.Command) {
 	cmd.Flags().String("backend", "",
-		L(`tool to use to reach the container. Possible values: 'podman', 'podman-remote', 'podman --remote', 'kubectl'.
-If 'podman-remote' is not installed, 'podman --remote' is used instead.
-Default guesses which to use.`),
+		L(`Use 'podman', 'podman-remote', 'podman --remote' or 'kubectl' (auto-detected by default).
+If 'podman-remote' is not installed, 'podman --remote' is used instead.`),
 	)
+}
+
+// AddProxyBackendFlag adds the backend flag for proxy management commands.
+func AddProxyBackendFlag(cmd *cobra.Command) {
+	cmd.Flags().String("backend", "", L("Use 'podman' or 'kubectl' (auto-detected by default)"))
 }
 
 // AddPullPolicyFlag adds the --pullPolicy flag to a command.
