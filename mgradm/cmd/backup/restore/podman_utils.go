@@ -90,10 +90,14 @@ func parseNetworkData(data []byte) (networkDetails shared.PodmanNetworkConfigDat
 func defaultPodmanNetwork(flags *shared.Flagpole) error {
 	if podman.IsNetworkPresent(podman.UyuniNetwork) {
 		if flags.ForceRestore {
-			podman.DeleteNetwork(false)
+			podman.DeleteNetwork(flags.DryRun)
 		} else {
 			return errors.New(L("podman network already exists"))
 		}
+	}
+	if flags.DryRun {
+		log.Info().Msg(L("Would create default podman network"))
+		return nil
 	}
 	if err := podman.SetupNetwork(false); err != nil {
 		log.Error().
