@@ -5,6 +5,8 @@
 package podman
 
 import (
+	"errors"
+	"os"
 	"os/exec"
 	"strings"
 
@@ -85,13 +87,31 @@ func isIpv6Enabled() bool {
 		"/proc/sys/net/ipv6/conf/default/disable_ipv6",
 		"/proc/sys/net/ipv6/conf/all/disable_ipv6",
 	}
+	return isIpv6EnabledFromFiles(files)
+}
 
+func isIpv6EnabledFromFiles(files []string) bool {
+	checked := 0
 	for _, file := range files {
 		// Mind that we are checking disable files, the semantic is inverted
-		if utils.GetFileBoolean(file) {
+		disabled, err := utils.GetFileBoolean(file)
+		if err != nil {
+			if errors.Is(err, os.ErrNotExist) {
+				log.Debug().Err(err).Msgf("File %s does not exist, skipping IPv6 check", file)
+			} else {
+				log.Warn().Err(err).Msgf(L("Failed to read %s, skipping IPv6 check"), file)
+			}
+			continue
+		}
+		checked++
+		if disabled {
 			log.Debug().Msgf("IPv6 is disabled")
 			return false
 		}
+	}
+	if checked == 0 {
+		log.Debug().Msgf("No IPv6 sysfs/procfs files found, assuming IPv6 is disabled")
+		return false
 	}
 	log.Debug().Msgf("IPv6 is enabled")
 	return true

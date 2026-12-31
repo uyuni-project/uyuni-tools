@@ -42,7 +42,11 @@ func proxyCreateConfig(
 	}
 
 	// handle CA certificate path
-	caCertificate := string(utils.ReadFile(flags.SSL.Ca.Cert))
+	caCertificateBytes, err := utils.ReadFile(flags.SSL.Ca.Cert)
+	if err != nil {
+		return err
+	}
+	caCertificate := string(caCertificateBytes)
 
 	// Check if ProxyCrt is provided to decide which configuration to run
 	var data *[]int8
@@ -78,13 +82,25 @@ func handleProxyConfig(
 	}
 
 	// Read file paths for certificates and keys
-	proxyCrt := string(utils.ReadFile(flags.SSL.Proxy.Cert))
-	proxyKey := string(utils.ReadFile(flags.SSL.Proxy.Key))
+	proxyCrtBytes, err := utils.ReadFile(flags.SSL.Proxy.Cert)
+	if err != nil {
+		return nil, err
+	}
+	proxyKeyBytes, err := utils.ReadFile(flags.SSL.Proxy.Key)
+	if err != nil {
+		return nil, err
+	}
+	proxyCrt := string(proxyCrtBytes)
+	proxyKey := string(proxyKeyBytes)
 
 	// Handle intermediate CAs
 	var intermediateCAs []string
 	for _, path := range flags.SSL.Ca.Intermediate {
-		intermediateCAs = append(intermediateCAs, string(utils.ReadFile(path)))
+		intermediateCABytes, err := utils.ReadFile(path)
+		if err != nil {
+			return nil, err
+		}
+		intermediateCAs = append(intermediateCAs, string(intermediateCABytes))
 	}
 
 	// Prepare the request object & call the proxyConfig function
@@ -111,7 +127,11 @@ func handleProxyConfigGenerate(
 	proxyConfigGenerate func(client *api.APIClient, request proxy.ProxyConfigGenerateRequest) (*[]int8, error),
 ) (*[]int8, error) {
 	// CA key and password
-	caKey := string(utils.ReadFile(flags.SSL.Ca.Key))
+	caKeyBytes, err := utils.ReadFile(flags.SSL.Ca.Key)
+	if err != nil {
+		return nil, err
+	}
+	caKey := string(caKeyBytes)
 
 	var caPasswordRead string
 	if flags.SSL.Ca.Password == "" {

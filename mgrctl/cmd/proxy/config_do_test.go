@@ -339,3 +339,76 @@ func TestSuccessProxyCreateConfigGenerateWhenAllParamsProvidedSuccess(t *testing
 		fmt.Sprintf("%v", expectedConfigFileData),
 		fmt.Sprintf("%v", storedConfigFile))
 }
+
+func TestFailProxyCreateConfigWhenFilesAreMissing(t *testing.T) {
+	testDir := t.TempDir()
+	testFiles := setupTestFiles(t, testDir)
+	missingPath := path.Join(testDir, "non-existent.pem")
+
+	cases := []struct {
+		name  string
+		flags *proxyCreateConfigFlags
+	}{
+		{
+			name: "missing CA cert",
+			flags: &proxyCreateConfigFlags{
+				ConnectionDetails: connectionDetails,
+				SSL: proxyConfigSSLFlags{
+					Ca: caFlags{SSLPair: types.SSLPair{Cert: missingPath, Key: testFiles.CaKeyFilePath}},
+				},
+			},
+		},
+		{
+			name: "missing proxy cert",
+			flags: &proxyCreateConfigFlags{
+				ConnectionDetails: connectionDetails,
+				SSL: proxyConfigSSLFlags{
+					Ca:    caFlags{SSLPair: types.SSLPair{Cert: testFiles.CaCrtFilePath}},
+					Proxy: types.SSLPair{Cert: missingPath, Key: testFiles.ProxyKeyFilePath},
+				},
+			},
+		},
+		{
+			name: "missing proxy key",
+			flags: &proxyCreateConfigFlags{
+				ConnectionDetails: connectionDetails,
+				SSL: proxyConfigSSLFlags{
+					Ca:    caFlags{SSLPair: types.SSLPair{Cert: testFiles.CaCrtFilePath}},
+					Proxy: types.SSLPair{Cert: testFiles.ProxyCrtFilePath, Key: missingPath},
+				},
+			},
+		},
+		{
+			name: "missing intermediate CA",
+			flags: &proxyCreateConfigFlags{
+				ConnectionDetails: connectionDetails,
+				SSL: proxyConfigSSLFlags{
+					Ca: caFlags{
+						SSLPair:      types.SSLPair{Cert: testFiles.CaCrtFilePath},
+						Intermediate: []string{missingPath},
+					},
+					Proxy: types.SSLPair{Cert: testFiles.ProxyCrtFilePath, Key: testFiles.ProxyKeyFilePath},
+				},
+			},
+		},
+		{
+			name: "missing CA key",
+			flags: &proxyCreateConfigFlags{
+				ConnectionDetails: connectionDetails,
+				SSL: proxyConfigSSLFlags{
+					Ca: caFlags{
+						SSLPair:  types.SSLPair{Cert: testFiles.CaCrtFilePath, Key: missingPath},
+						Password: dummyCaPasswordContents,
+					},
+				},
+			},
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := proxyCreateConfig(tc.flags, mockSuccessfulLoginAPICall(), nil, nil)
+			testutils.AssertError(t, "Failed to read file "+missingPath, err)
+		})
+	}
+}

@@ -46,20 +46,24 @@ func FileExists(path string) bool {
 	return false
 }
 
-// ReadFile returns the content of a file and exit if there was an error.
-func ReadFile(file string) []byte {
+// ReadFile returns the content of a file.
+func ReadFile(file string) ([]byte, error) {
 	out, err := os.ReadFile(file)
 	if err != nil {
-		log.Fatal().Err(err).Msgf(L("Failed to read file %s"), file)
+		return nil, Errorf(err, L("Failed to read file %s"), file)
 	}
-	return out
+	return out, nil
 }
 
 // GetFileBoolean gets the value of a file containing a boolean.
 //
 // This is handy for files from the kernel API.
-func GetFileBoolean(file string) bool {
-	return strings.TrimSpace(string(ReadFile(file))) != "0"
+func GetFileBoolean(file string) (bool, error) {
+	out, err := ReadFile(file)
+	if err != nil {
+		return false, err
+	}
+	return strings.TrimSpace(string(out)) != "0", nil
 }
 
 // UninstallFile uninstalls a file.
