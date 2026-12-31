@@ -29,6 +29,7 @@ func NewCommand(globalFlags *types.GlobalFlags) *cobra.Command {
 	apiGet := &cobra.Command{
 		Use:   "get path [parameters]...",
 		Short: L("Call API GET request"),
+		Args:  cobra.MinimumNArgs(1),
 		Long: L(`Takes an API path and optional parameters and then issues GET request with them.
 
 Example:
@@ -41,6 +42,7 @@ Example:
 	apiPost := &cobra.Command{
 		Use:   "post path parameters...",
 		Short: L("Call API POST request"),
+		Args:  cobra.MinimumNArgs(1),
 		Long: L(`Takes an API path and parameters and then issues POST request with them.
 
 Parameters can be either JSON encoded string or one or more key=value pairs.
