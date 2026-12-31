@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:24+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2026-08-16 11:13+0000\n"
 "Last-Translator: Carina Hagl <vistatec_pm@sunflare.co.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/ja/>\n"
@@ -1647,11 +1647,7 @@ msgstr "ホストのsupportconfig tarballが見つかりませんでした"
 msgid "supportconfig is not available on the host, skipping it"
 msgstr "supportconfigはホストで利用できないため、スキップします"
 
-#: shared/utils/tar.go:49
-msgid "Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"
-msgstr "ターゲットパスの外部で解決されるため、%[1]s ( %[2]s ファイル内)の抽出をスキップします"
-
-#: shared/utils/tar.go:91
+#: shared/utils/tar.go:32
 #, javascript-format
 msgid "failed to write tar.gz to %s"
 msgstr "tar.gzの %s への書き込みに失敗しました"
@@ -1823,6 +1819,9 @@ msgstr "Saline"
 #: shared/utils/uyuniservices.go:46
 msgid "Database"
 msgstr "データベース"
+
+#~ msgid "Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"
+#~ msgstr "ターゲットパスの外部で解決されるため、%[1]s ( %[2]s ファイル内)の抽出をスキップします"
 
 #~ msgid "Healthcheck not executed"
 #~ msgstr "ヘルスチェックは実行されませんでした"

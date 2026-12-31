@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:23+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2026-11-18 12:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-mgradm/zh_CN/>\n"
@@ -1216,56 +1216,62 @@ msgstr "无法读取新 CA 指纹"
 msgid "The new root CA (SHA-256 fingerprint %s) has been added to the trusted bundle."
 msgstr "新根 CA（SHA‑256 指纹 %s）已添加到受信任捆绑包。"
 
-#: mgradm/cmd/ssl/rotate/podman.go:54
+#: mgradm/cmd/ssl/rotate/podman.go:42
+#, fuzzy
+#| msgid "Add a new root CA to the trusted CA bundle without switching the server certificate."
+msgid "The provided root CA is already the only trusted CA, only renewing the server certificate"
+msgstr "向受信任 CA 捆绑包添加新的根 CA，且不切换服务器证书。"
+
+#: mgradm/cmd/ssl/rotate/podman.go:80
 msgid "--check-only is ignored with --emergency! Proceeding with the emergency rotation"
 msgstr "使用 --emergency 时将忽略 --check‑only！将执行紧急轮换"
 
-#: mgradm/cmd/ssl/rotate/podman.go:66
+#: mgradm/cmd/ssl/rotate/podman.go:92
 msgid "the server certificate, key and root CA need to be all provided"
 msgstr "必须同时提供服务器证书、密钥以及根 CA"
 
-#: mgradm/cmd/ssl/rotate/podman.go:68
+#: mgradm/cmd/ssl/rotate/podman.go:94
 msgid "Installing the provided 3rd party server certificate"
 msgstr "正在安装所提供的第三方服务器证书"
 
-#: mgradm/cmd/ssl/rotate/podman.go:74
+#: mgradm/cmd/ssl/rotate/podman.go:100
 msgid "the CA key password is required"
 msgstr "必须提供 CA 密钥口令"
 
-#: mgradm/cmd/ssl/rotate/podman.go:80
+#: mgradm/cmd/ssl/rotate/podman.go:106
 msgid "Generating a new CA and server certificate"
 msgstr "正在生成新 CA 和服务器证书"
 
-#: mgradm/cmd/ssl/rotate/podman.go:83
+#: mgradm/cmd/ssl/rotate/podman.go:109
 msgid "Generating a new server certificate signed by the new CA"
 msgstr "正在生成由新 CA 签名的新服务器证书"
 
-#: mgradm/cmd/ssl/rotate/podman.go:89
+#: mgradm/cmd/ssl/rotate/podman.go:115
 msgid "Skipping the client CA trust check as --force was set"
 msgstr "因为设置了 --force，将跳过客户端 CA 信任检查"
 
-#: mgradm/cmd/ssl/rotate/podman.go:95
+#: mgradm/cmd/ssl/rotate/podman.go:121
 msgid "failed to verify client readiness, rerun with --force to rotate without checking"
 msgstr "验证客户端就绪状态失败，请使用 --force 重新运行，即可无需检查直接执行轮换"
 
-#: mgradm/cmd/ssl/rotate/podman.go:101
+#: mgradm/cmd/ssl/rotate/podman.go:127
 msgid "some clients do not trust the new CA yet! Distribute it and retry, or use --force to skip this check"
 msgstr "部分客户端尚未信任新 CA！请分发该 CA 后重试，或使用 --force 跳过此项检查"
 
-#: mgradm/cmd/ssl/rotate/podman.go:108
+#: mgradm/cmd/ssl/rotate/podman.go:134
 #, javascript-format
 msgid "Clients trusting the new CA: %d"
 msgstr "信任新 CA 的客户端：%d"
 
-#: mgradm/cmd/ssl/rotate/podman.go:110
+#: mgradm/cmd/ssl/rotate/podman.go:136
 msgid "Clients not yet trusting the new CA (%[1]d): %[2]s"
 msgstr "尚未信任新 CA 的客户端 (%[1]d)：%[2]s"
 
-#: mgradm/cmd/ssl/rotate/podman.go:114
+#: mgradm/cmd/ssl/rotate/podman.go:140
 msgid "Unreachable minions (%[1]d): %[2]s"
 msgstr "无法访问的受控端 (%[1]d)：%[2]s"
 
-#: mgradm/cmd/ssl/rotate/podman.go:117
+#: mgradm/cmd/ssl/rotate/podman.go:143
 msgid "Only Salt-managed clients are checked! Non-managed systems and proxy configurations are not verified and must be handled manually."
 msgstr "仅会检查由 Salt 管理的客户端！非受管系统与代理配置不会经过验证，必须手动处理。"
 
@@ -1634,11 +1640,12 @@ msgstr "无法等待服务器容器完成启动"
 msgid "cannot generate systemd configuration file"
 msgstr "无法生成 systemd 配置文件"
 
-#: mgradm/shared/podman/clients.go:26
+#: mgradm/shared/podman/clients.go:26 mgradm/shared/podman/clients.go:45
 msgid "failed to read the CA bundle secret"
 msgstr "读取 CA 捆绑包机密失败"
 
-#: mgradm/shared/podman/clients.go:31
+#: mgradm/shared/podman/clients.go:31 mgradm/shared/podman/clients.go:53
+#: mgradm/shared/podman/clients.go:57
 msgid "failed to compute the CA fingerprints"
 msgstr "计算 CA 指纹失败"
 
@@ -1646,24 +1653,24 @@ msgstr "计算 CA 指纹失败"
 msgid "no newly added CA found in the CA bundle; run 'mgradm ssl addca' first"
 msgstr "在 CA 捆绑包中未找到新增 CA；请先运行 'mgradm ssl addca'"
 
-#: mgradm/shared/podman/clients.go:66
+#: mgradm/shared/podman/clients.go:91
 msgid "Checking whether the clients trust the new CA over Salt; this can take a moment…"
 msgstr "正在通过 Salt 检查客户端是否信任新 CA，该操作可能需要一些时间…"
 
-#: mgradm/shared/podman/clients.go:75
+#: mgradm/shared/podman/clients.go:100
 msgid "failed to list the minions status; is Salt available on the server?"
 msgstr "列出受控端状态失败；服务器上的 Salt 是否可用？"
 
-#: mgradm/shared/podman/clients.go:82
+#: mgradm/shared/podman/clients.go:107
 #, javascript-format
 msgid "failed to parse the minions status: %s"
 msgstr "解析受控端状态失败：%s"
 
-#: mgradm/shared/podman/clients.go:99
+#: mgradm/shared/podman/clients.go:124
 msgid "failed to query the minions trust stores over Salt"
 msgstr "通过 Salt 查询受控端信任存储区失败"
 
-#: mgradm/shared/podman/clients.go:114
+#: mgradm/shared/podman/clients.go:139
 #, javascript-format
 msgid "failed to parse the minions response: %s"
 msgstr "解析受控端响应失败：%s"
