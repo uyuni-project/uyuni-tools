@@ -252,6 +252,44 @@ func GetHTTPProxyConfig() string {
 	return ""
 }
 
+// ProxyImages holds the resolved container image URLs for all proxy services.
+type ProxyImages struct {
+	Httpd      string
+	SaltBroker string
+	Squid      string
+	SSH        string
+	Tftpd      string
+}
+
+// GetContainerImages resolves and prepares all proxy container images.
+// If ignoreErrors is true, missing images log a warning instead of returning an error.
+func GetContainerImages(authFile string, flags *utils.ProxyImageFlags, ignoreErrors bool) (ProxyImages, error) {
+	var images ProxyImages
+	targets := []struct {
+		name string
+		dest *string
+	}{
+		{"httpd", &images.Httpd},
+		{"salt-broker", &images.SaltBroker},
+		{"squid", &images.Squid},
+		{"ssh", &images.SSH},
+		{"tftpd", &images.Tftpd},
+	}
+
+	for _, target := range targets {
+		img, err := GetContainerImage(authFile, flags, target.name)
+		if err != nil {
+			if !ignoreErrors {
+				return images, err
+			}
+			log.Warn().Msgf(L("cannot find %s image: it will no be upgraded"), target.name)
+			continue
+		}
+		*target.dest = img
+	}
+	return images, nil
+}
+
 // GetContainerImage returns a proxy image URL.
 func GetContainerImage(authFile string, flags *utils.ProxyImageFlags, name string) (string, error) {
 	image := flags.GetContainerImage(name)
@@ -416,11 +454,12 @@ func validateInstallYamlFiles(dir string) error {
 // Upgrade will upgrade the proxy podman deploy.
 func Upgrade(
 	systemd podman.Systemd, _ *types.GlobalFlags, flags *PodmanProxyFlags,
-	_ *cobra.Command, _ []string,
+	cmd *cobra.Command, _ []string,
 ) error {
 	if _, err := exec.LookPath("podman"); err != nil {
 		return errors.New(L("install podman before running this command"))
 	}
+	flags.ValidateImageFlags(cmd)
 	if err := systemd.StopService(podman.ProxyService); err != nil {
 		return err
 	}
@@ -449,25 +488,9 @@ func Upgrade(
 	}
 	defer cleaner()
 
-	httpdImage, err := GetContainerImage(authFile, &flags.ProxyImageFlags, "httpd")
+	images, err := GetContainerImages(authFile, &flags.ProxyImageFlags, true)
 	if err != nil {
-		log.Warn().Msgf(L("cannot find httpd image: it will no be upgraded"))
-	}
-	saltBrokerImage, err := GetContainerImage(authFile, &flags.ProxyImageFlags, "salt-broker")
-	if err != nil {
-		log.Warn().Msgf(L("cannot find salt-broker image: it will no be upgraded"))
-	}
-	squidImage, err := GetContainerImage(authFile, &flags.ProxyImageFlags, "squid")
-	if err != nil {
-		log.Warn().Msgf(L("cannot find squid image: it will no be upgraded"))
-	}
-	sshImage, err := GetContainerImage(authFile, &flags.ProxyImageFlags, "ssh")
-	if err != nil {
-		log.Warn().Msgf(L("cannot find ssh image: it will no be upgraded"))
-	}
-	tftpdImage, err := GetContainerImage(authFile, &flags.ProxyImageFlags, "tftpd")
-	if err != nil {
-		log.Warn().Msgf(L("cannot find tftpd image: it will no be upgraded"))
+		return err
 	}
 
 	ipv6Enabled := podman.HasIpv6Enabled(podman.UyuniNetwork)
@@ -476,7 +499,7 @@ func Upgrade(
 	httpProxyConfig := GetHTTPProxyConfig()
 
 	// Setup the systemd service configuration options
-	err = GenerateSystemdService(systemd, httpdImage, saltBrokerImage, squidImage, sshImage, tftpdImage, flags,
+	err = GenerateSystemdService(systemd, images.Httpd, images.SaltBroker, images.Squid, images.SSH, images.Tftpd, flags,
 		ipv6Enabled, httpProxyConfig)
 	if err != nil {
 		return err

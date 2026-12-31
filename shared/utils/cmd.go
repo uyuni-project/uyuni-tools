@@ -147,7 +147,7 @@ func AddRegistryFlag(cmd *cobra.Command) {
 	cmd.Flags().String("registry", DefaultRegistry, L("Specify a registry where to pull the images from"))
 	_ = cmd.Flags().MarkDeprecated("registry", "please use --registry-host instead")
 	cmd.Flags().String("registry-host", DefaultRegistry,
-		L("Specify a registry where to pull the images from. It will be concatenated with image name"))
+		L("Specify a registry where to pull the images from. It will be concatenated with image name unless the image specifies a registry domain"))
 	cmd.Flags().String("registry-user", "", L("User if registry requires an authentication"))
 	cmd.Flags().String("registry-password", "", L("Password if registry requires an authentication"))
 
@@ -218,7 +218,7 @@ func AddContainerImageFlags(
 ) {
 	defaultImage := path.Join(DefaultImagePrefix, imageName)
 	cmd.Flags().String(container+"-image", defaultImage,
-		fmt.Sprintf(L("Image for %s container"), displayName))
+		fmt.Sprintf(L("Image for %s container. Can be a name/path appended to --registry-host or a full image URL with a domain overriding --registry-host"), displayName))
 	cmd.Flags().String(container+"-tag", "",
 		fmt.Sprintf(L("Tag for %s container, overrides the global value if set"), displayName))
 
