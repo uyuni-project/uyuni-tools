@@ -66,57 +66,60 @@ func RunSupportConfigOnPodmanHost(systemd Systemd, dir string) ([]string, error)
 }
 
 func createLogDump(dir string) (string, error) {
-	logConfig, err := os.Create(path.Join(dir, "logs"))
+	logConfigPath := path.Join(dir, "logs")
+	logConfig, err := os.Create(logConfigPath)
 	if err != nil {
-		return "", utils.Errorf(err, L("failed to create %s file"), logConfig.Name())
+		return "", utils.Errorf(err, L("failed to create %s file"), logConfigPath)
 	}
+	defer logConfig.Close()
 
-	out, err := utils.RunCmdOutput(zerolog.DebugLevel, "cat", utils.GlobalLogPath)
+	out, err := runCmdOutput(zerolog.DebugLevel, "cat", utils.GlobalLogPath)
 	if err != nil {
 		return "", utils.Errorf(err, L("failed to cat %s"), utils.GlobalLogPath)
 	}
-	defer logConfig.Close()
 
 	_, err = logConfig.WriteString("====cat " + utils.GlobalLogPath + "====\n" + string(out))
 	if err != nil {
 		return "", err
 	}
 
-	return logConfig.Name(), nil
+	return logConfigPath, nil
 }
 
 func createSystemdDump(dir string) (string, error) {
-	systemdSupportConfig, err := os.Create(path.Join(dir, "systemd-conf"))
+	systemdSupportConfigPath := path.Join(dir, "systemd-conf")
+	systemdSupportConfig, err := os.Create(systemdSupportConfigPath)
 	if err != nil {
-		return "", utils.Errorf(err, L("failed to create %s file"), systemdSupportConfig.Name())
+		return "", utils.Errorf(err, L("failed to create %s file"), systemdSupportConfigPath)
 	}
+	defer systemdSupportConfig.Close()
 
-	out, err := utils.RunCmdOutput(zerolog.DebugLevel, "systemctl", "cat", "uyuni-*")
+	out, err := runCmdOutput(zerolog.DebugLevel, "systemctl", "cat", "uyuni-*")
 	if err != nil {
 		return "", utils.Errorf(err, L("failed to run systemctl cat uyuni-*"))
 	}
-	defer systemdSupportConfig.Close()
 
 	_, err = systemdSupportConfig.WriteString("====systemctl cat uyuni-*====\n" + string(out))
 	if err != nil {
 		return "", err
 	}
 
-	return systemdSupportConfig.Name(), nil
+	return systemdSupportConfigPath, nil
 }
 
 func runPodmanInspectCommand(dir string, container string) (string, error) {
-	podmanInspectDump, err := os.Create(path.Join(dir, "inspect-"+container))
+	podmanInspectPath := path.Join(dir, "inspect-"+container)
+	podmanInspectDump, err := os.Create(podmanInspectPath)
+	if err != nil {
+		return "", utils.Errorf(err, L("failed to create %s file"), podmanInspectPath)
+	}
 	defer func() {
 		if err := podmanInspectDump.Close(); err != nil {
 			log.Error().Err(err).Msg(L("failed to close inspect dump file"))
 		}
 	}()
-	if err != nil {
-		return "", utils.Errorf(err, L("failed to create %s file"), podmanInspectDump)
-	}
 
-	out, err := utils.RunCmdOutput(zerolog.DebugLevel, "podman", "inspect", container)
+	out, err := runCmdOutput(zerolog.DebugLevel, "podman", "inspect", container)
 	if err != nil {
 		return "", utils.Errorf(err, L("failed to run podman inspect %s"), container)
 	}
@@ -125,25 +128,26 @@ func runPodmanInspectCommand(dir string, container string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return podmanInspectDump.Name(), nil
+	return podmanInspectPath, nil
 }
 
 func fetchBoundFileCommand(dir string, container string) (string, error) {
-	boundFilesDump, err := os.Create(path.Join(dir, "bound-files-"+container))
+	boundFilesPath := path.Join(dir, "bound-files-"+container)
+	boundFilesDump, err := os.Create(boundFilesPath)
+	if err != nil {
+		return "", utils.Errorf(err, L("failed to create %s file"), boundFilesPath)
+	}
 	defer func() {
 		if err := boundFilesDump.Close(); err != nil {
 			log.Error().Err(err).Msg(L("failed to close bound files"))
 		}
 	}()
-	if err != nil {
-		return "", utils.Errorf(err, L("failed to create %s file"), boundFilesDump)
-	}
 
 	_, err = boundFilesDump.WriteString("====bound files====" + "\n")
 	if err != nil {
 		return "", err
 	}
-	out, err := utils.RunCmdOutput(
+	out, err := runCmdOutput(
 		zerolog.DebugLevel, "podman", "inspect", container,
 		"--format", "{{range .Mounts}}{{if eq .Type \"bind\"}} {{.Source}}{{end}}{{end}}",
 	)
@@ -164,16 +168,18 @@ func fetchBoundFileCommand(dir string, container string) (string, error) {
 			}
 		}
 	}
-	return boundFilesDump.Name(), nil
+	return boundFilesPath, nil
 }
 
 func runJournalCtlCommand(dir string, container string) (string, error) {
-	journalctlDump, err := os.Create(path.Join(dir, "journalctl-"+container))
+	journalctlPath := path.Join(dir, "journalctl-"+container)
+	journalctlDump, err := os.Create(journalctlPath)
 	if err != nil {
-		return "", utils.Errorf(err, L("failed create %s file"), journalctlDump)
+		return "", utils.Errorf(err, L("failed create %s file"), journalctlPath)
 	}
+	defer journalctlDump.Close()
 
-	out, err := utils.RunCmdOutput(zerolog.DebugLevel, "journalctl", "-u", container)
+	out, err := runCmdOutput(zerolog.DebugLevel, "journalctl", "-u", container)
 	if err != nil {
 		return "", utils.Errorf(err, L("failed to run journalctl -u %s"), container)
 	}
@@ -182,7 +188,7 @@ func runJournalCtlCommand(dir string, container string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return journalctlDump.Name(), nil
+	return journalctlPath, nil
 }
 
 func getSystemdFileList() ([]byte, error) {
