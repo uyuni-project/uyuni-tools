@@ -1,0 +1,2 @@
+- Rename the TFTP container of the server to uyuni-tftp to match
+  its service (bsc#1294593)
