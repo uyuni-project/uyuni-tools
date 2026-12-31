@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:24+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2025-11-26 11:05+0000\n"
 "Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Spanish <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/es/>\n"
@@ -1517,11 +1517,7 @@ msgstr ""
 msgid "supportconfig is not available on the host, skipping it"
 msgstr ""
 
-#: shared/utils/tar.go:49
-msgid "Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"
-msgstr ""
-
-#: shared/utils/tar.go:91
+#: shared/utils/tar.go:32
 #, javascript-format
 msgid "failed to write tar.gz to %s"
 msgstr ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:24+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2026-08-18 08:13+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/ko/>\n"
@@ -1649,11 +1649,7 @@ msgstr "host supportconfig tarball를 찾지 못함"
 msgid "supportconfig is not available on the host, skipping it"
 msgstr "호스트에서 supportconfig 사용 불가, 건너뛰는 중"
 
-#: shared/utils/tar.go:49
-msgid "Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"
-msgstr "대상 경로 외부에서 확인되므로 %[2]s 파일에서 %[1]s 추출 건너뛰기"
-
-#: shared/utils/tar.go:91
+#: shared/utils/tar.go:32
 #, javascript-format
 msgid "failed to write tar.gz to %s"
 msgstr "tar.gz를 %s에 쓰지 못함"
@@ -1825,6 +1821,9 @@ msgstr "Saline"
 #: shared/utils/uyuniservices.go:46
 msgid "Database"
 msgstr "데이터베이스"
+
+#~ msgid "Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"
+#~ msgstr "대상 경로 외부에서 확인되므로 %[2]s 파일에서 %[1]s 추출 건너뛰기"
 
 #~ msgid "Healthcheck not executed"
 #~ msgstr "상태 확인이 실행되지 않음"

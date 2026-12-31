@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:24+0100\n"
+"POT-Creation-Date: 2026-12-30 17:00+0100\n"
 "PO-Revision-Date: 2026-08-11 09:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/uyuni-tools-shared/zh_CN/>\n"
@@ -1649,11 +1649,7 @@ msgstr "找不到主机 supportconfig Tar 包"
 msgid "supportconfig is not available on the host, skipping it"
 msgstr "无法在主机上使用 supportconfig，正在跳过"
 
-#: shared/utils/tar.go:49
-msgid "Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"
-msgstr "正在跳过在 %[2]s 文件中提取 %[1]s 的步骤，因为该文件在目标路径之外解析"
-
-#: shared/utils/tar.go:91
+#: shared/utils/tar.go:32
 #, javascript-format
 msgid "failed to write tar.gz to %s"
 msgstr "无法在 %s 中写入 tar.gz"
@@ -1825,6 +1821,9 @@ msgstr "Saline"
 #: shared/utils/uyuniservices.go:46
 msgid "Database"
 msgstr "数据库"
+
+#~ msgid "Skipping extraction of %[1]s in %[2]s file as it resolves outside the target path"
+#~ msgstr "正在跳过在 %[2]s 文件中提取 %[1]s 的步骤，因为该文件在目标路径之外解析"
 
 #~ msgid "Healthcheck not executed"
 #~ msgstr "未执行健康检查"
