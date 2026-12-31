@@ -434,6 +434,26 @@ func RunPgsqlVersionUpgrade(
 		[]string{})
 }
 
+func ensureServicesRunning(systemd podman.Systemd) error {
+	stoppedServices := []string{}
+
+	if !systemd.IsServiceRunning(podman.ServerService) {
+		stoppedServices = append(stoppedServices, podman.ServerService)
+	}
+	if systemd.HasService(podman.DBService) && !systemd.IsServiceRunning(podman.DBService) {
+		stoppedServices = append(stoppedServices, podman.DBService)
+	}
+
+	if len(stoppedServices) == 0 {
+		return nil
+	}
+
+	return fmt.Errorf(
+		L("cannot upgrade because the following services are not running: %s. Run 'mgradm start' and try again"),
+		strings.Join(stoppedServices, ", "),
+	)
+}
+
 // Upgrade will upgrade server to the image given as attribute.
 func Upgrade(
 	systemd podman.Systemd,
@@ -446,6 +466,10 @@ func Upgrade(
 	pgsqlFlags types.PgsqlFlags,
 	tftpdFlags adm_utils.TFTPDFlags,
 ) error {
+	if err := ensureServicesRunning(systemd); err != nil {
+		return err
+	}
+
 	// Calling cloudguestregistryauth only makes sense if using the cloud provider registry.
 	// This check assumes users won't use custom registries that are not the cloud provider one on a cloud image.
 	if !strings.HasPrefix(image.Registry.Host, "registry.suse.com") {
