@@ -66,7 +66,7 @@ func run(_ *types.GlobalFlags, flags *flagpole, _ *cobra.Command, args []string)
 		return err
 	}
 
-	commandArgs := []string{"exec"}
+	commandArgs := cnx.CommandArgs("exec")
 	envs := []string{}
 	envs = append(envs, flags.Envs...)
 	if flags.Interactive {

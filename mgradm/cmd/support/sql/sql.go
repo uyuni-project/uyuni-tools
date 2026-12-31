@@ -73,7 +73,7 @@ func getBaseCommand(keepStdin bool, flags *sqlFlags, cnx *shared.Connection) (st
 		return "", nil, err
 	}
 
-	commandArgs := []string{"exec"}
+	commandArgs := cnx.CommandArgs("exec")
 	envs := []string{}
 	if flags.Interactive {
 		commandArgs = append(commandArgs, "-i")

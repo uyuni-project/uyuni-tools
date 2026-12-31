@@ -8,12 +8,14 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
+	"github.com/spf13/cobra"
 	"github.com/uyuni-project/uyuni-tools/shared/podman"
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
 	"github.com/uyuni-project/uyuni-tools/shared/types"
@@ -35,6 +37,104 @@ func (m *mockRunner) Start() error                      { return nil }
 
 func (m *mockRunner) Exec() ([]byte, error) {
 	return m.output, m.err
+}
+
+func TestPodmanBackend(t *testing.T) {
+	for _, tt := range []struct {
+		name       string
+		backend    string
+		standalone bool
+		want       []string
+	}{
+		{"local", "podman", false, []string{"podman"}},
+		{"standalone", "podman-remote", true, []string{"podman-remote"}},
+		{"fallback", "podman-remote", false, []string{"podman", "--remote"}},
+		{"explicit flag", "podman --remote", true, []string{"podman", "--remote"}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			bin := t.TempDir()
+			t.Setenv("PATH", bin)
+			testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+			if tt.standalone {
+				testutils.WriteFile(t, filepath.Join(bin, "podman-remote"), "")
+			}
+
+			var calls [][]string
+			SetRunner(func(command string, args ...string) types.Runner {
+				calls = append(calls, append([]string{command}, args...))
+				return &mockRunner{output: []byte("container-id")}
+			})
+			t.Cleanup(ResetRunner)
+
+			cnx := NewConnection(tt.backend, "uyuni-server", "")
+			_, err := cnx.Exec("echo", "two words")
+			testutils.AssertNoError(t, "exec failed", err)
+			testutils.AssertEquals(t, "unexpected commands", [][]string{
+				append(tt.want, "ps", "-q", "-f", "name=^uyuni-server$"),
+				append(tt.want, "exec", "uyuni-server", "echo", "two words"),
+			}, calls)
+		})
+	}
+}
+
+func TestDetectRemotePodman(t *testing.T) {
+	bin := t.TempDir()
+	t.Setenv("PATH", bin)
+	testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+
+	var calls [][]string
+	SetRunner(func(command string, args ...string) types.Runner {
+		calls = append(calls, append([]string{command}, args...))
+		if args[0] == "inspect" {
+			return &mockRunner{err: errors.New("no local container")}
+		}
+		return &mockRunner{output: []byte("container-id")}
+	})
+	t.Cleanup(ResetRunner)
+
+	cnx := NewConnection("", "uyuni-server", "")
+	err := cnx.Copy("a file", "server:/tmp/a file", "root", "root")
+	testutils.AssertNoError(t, "copy failed", err)
+	testutils.AssertEquals(t, "unexpected commands", [][]string{
+		{"podman", "inspect", "uyuni-server", "--format", "{{.Name}}"},
+		{"podman", "--remote", "inspect", "uyuni-server", "--format", "{{.Name}}"},
+		{"podman", "--remote", "ps", "-q", "-f", "name=^uyuni-server$"},
+		{"podman", "--remote", "cp", "a file", "uyuni-server:/tmp/a file"},
+		{"podman", "--remote", "exec", "uyuni-server", "chown", "root:root", "/tmp/a file"},
+	}, calls)
+}
+
+func TestChooseBackendUsesLocalProxyService(t *testing.T) {
+	bin := t.TempDir()
+	t.Setenv("PATH", bin)
+	testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+
+	// The proxy is stopped, so only its systemd unit is present locally.
+	cnx := NewConnection("", podman.ProxyContainerNames[0], "")
+	cnx.systemd = podman.NewSystemdWithDriver(&testutils.FakeSystemdDriver{
+		Installed: []string{podman.ProxyService},
+	})
+	SetRunner(func(command string, args ...string) types.Runner {
+		if command == "podman" && args[0] == "inspect" {
+			return &mockRunner{err: errors.New("no local container")}
+		}
+		t.Errorf("unexpected remote lookup: %s %v", command, args)
+		return &mockRunner{output: []byte("remote-proxy")}
+	})
+	t.Cleanup(ResetRunner)
+
+	startProxy := func(*types.GlobalFlags, *struct{}, *cobra.Command, []string) error { return nil }
+	start, err := chooseBackend(cnx, startProxy, nil)
+	testutils.AssertNoError(t, "failed to select the local proxy", err)
+	testutils.AssertTrue(t, "expected the Podman start command", start != nil)
+}
+
+func TestMissingPodmanRemote(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
+	cnx := NewConnection("podman-remote", "uyuni-server", "")
+	command, err := cnx.GetCommand()
+	testutils.AssertError(t, "backend command not found in PATH: podman-remote", err)
+	testutils.AssertEquals(t, "unexpected executable", "", command)
 }
 
 func TestExecScript(t *testing.T) {

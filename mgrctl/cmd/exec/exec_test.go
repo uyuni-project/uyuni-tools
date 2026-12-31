@@ -6,11 +6,36 @@ package exec
 
 import (
 	"errors"
+	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/uyuni-project/uyuni-tools/shared"
 	"github.com/uyuni-project/uyuni-tools/shared/testutils"
 )
+
+func TestRunRemotePodman(t *testing.T) {
+	bin := t.TempDir()
+	t.Setenv("PATH", bin)
+	testutils.WriteFile(t, filepath.Join(bin, "podman"), "")
+	shared.SetRunner(testutils.FakeRunnerGenerator("container-id", nil))
+	t.Cleanup(shared.ResetRunner)
+
+	originalRunRawCmd := runRawCmd
+	t.Cleanup(func() { runRawCmd = originalRunRawCmd })
+	var called []string
+	runRawCmd = func(command string, args []string) error {
+		called = append([]string{command}, args...)
+		return nil
+	}
+
+	flags := &flagpole{Backend: "podman-remote", Envs: []string{"MSG=hello world"}}
+	err := run(nil, flags, nil, []string{`echo "$MSG"`})
+	testutils.AssertNoError(t, "exec failed", err)
+	testutils.AssertEquals(t, "wrong command", []string{
+		"podman", "--remote", "exec", "uyuni-server", "env", "MSG=hello world", "sh", "-c", `echo "$MSG"`,
+	}, called)
+}
 
 func TestRunReportsStartError(t *testing.T) {
 	originalRunRawCmd := runRawCmd

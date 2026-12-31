@@ -150,8 +150,9 @@ type containerInspect struct {
 }
 
 // GetContainerStatus returns the current state of the container.
-func GetContainerStatus(command string, container string) (ContainerStatus, error) {
-	out, err := runner(command, "inspect", "--format", "{{json .}}", container).
+func GetContainerStatus(command, container string, globalArgs ...string) (ContainerStatus, error) {
+	args := append(globalArgs, "inspect", "--format", "{{json .}}", container)
+	out, err := runner(command, args...).
 		Log(zerolog.DebugLevel).Spinner("").Exec()
 	if err != nil {
 		return ContainerStatus{}, utils.Errorf(err, L("cannot inspect container %s"), container)
@@ -197,9 +198,9 @@ type ContainerEvent struct {
 }
 
 // GetContainerEvents returns the container lifecycle events since the given time.
-func GetContainerEvents(command string, container string, since time.Time) ([]ContainerEvent, error) {
+func GetContainerEvents(command, container string, since time.Time, globalArgs ...string) ([]ContainerEvent, error) {
 	// --since only has a second granularity, filter precisely on TimeNano below.
-	out, err := runner(command, "events",
+	args := append(globalArgs, "events",
 		"--since", since.Add(-time.Second).UTC().Format(time.RFC3339),
 		"--stream=false",
 		"--filter", "container="+container,
@@ -208,7 +209,8 @@ func GetContainerEvents(command string, container string, since time.Time) ([]Co
 		"--filter", "event=died",
 		"--filter", "event=remove",
 		"--format", "{{json .}}",
-	).Log(zerolog.DebugLevel).Spinner("").Exec()
+	)
+	out, err := runner(command, args...).Log(zerolog.DebugLevel).Spinner("").Exec()
 	if err != nil {
 		return nil, err
 	}

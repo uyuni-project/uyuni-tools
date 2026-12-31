@@ -22,6 +22,10 @@ import (
 var systemd podman.Systemd = podman.NewSystemd()
 
 func renameForPodman(_ *types.GlobalFlags, flags *renameFlags, _ *cobra.Command, args []string) error {
+	if flags.Backend != "" && flags.Backend != "podman" {
+		return fmt.Errorf(L("unsupported backend %s"), flags.Backend)
+	}
+
 	fqdn, err := utils.GetFqdn(args)
 	if err != nil {
 		return err

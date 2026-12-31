@@ -38,7 +38,7 @@ a refresh of the pillars of each registered system will be triggered.
 		},
 	}
 
-	utils.AddBackendFlag(cmd)
+	cmd.Flags().String("backend", "", L("Only the local 'podman' backend is supported"))
 	ssl.AddSSLGenerationFlags(cmd)
 	ssl.AddSSLThirdPartyFlags(cmd)
 	ssl.AddSSLDBThirdPartyFlags(cmd)

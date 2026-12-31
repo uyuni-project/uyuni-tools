@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 SUSE LLC
+// SPDX-FileCopyrightText: 2026 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -29,7 +29,7 @@ the containers for support to help debugging.`),
 	}
 
 	configCmd.Flags().StringP("output", "o", ".", L("path where to extract the data"))
-	utils.AddBackendFlag(configCmd)
+	utils.AddProxyBackendFlag(configCmd)
 
 	return configCmd
 }
