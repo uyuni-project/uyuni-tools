@@ -8,7 +8,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/url"
 	"os"
 	"path"
@@ -207,13 +206,7 @@ func GetRpmImagePath(image string) string {
 		}
 		fullPathFileName := path.Join(rpmImageDir, file.Name())
 		log.Debug().Msgf("Parsing metadata file %s", fullPathFileName)
-		fileHandler, err := os.Open(fullPathFileName)
-		if err != nil {
-			log.Debug().Err(err).Msgf("Error opening metadata file %s", fullPathFileName)
-			continue
-		}
-		defer fileHandler.Close()
-		byteValue, err := io.ReadAll(fileHandler)
+		byteValue, err := os.ReadFile(fullPathFileName)
 		if err != nil {
 			log.Debug().Err(err).Msgf("Error reading metadata file %s", fullPathFileName)
 			continue
@@ -315,7 +308,7 @@ func ShowAvailableTag(registry string, image types.ImageFlags, authFile string) 
 
 	out, err := utils.RunCmdOutput(zerolog.DebugLevel, "podman", args...)
 	if err != nil {
-		return utils.Errorf(err, L("cannot find any tag for image %s"), image)
+		return utils.Errorf(err, L("cannot find any tag for image %s"), name)
 	}
 
 	for _, line := range strings.Split(strings.TrimSpace(string(out)), "\n") {
