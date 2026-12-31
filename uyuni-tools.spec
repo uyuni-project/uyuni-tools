@@ -366,12 +366,12 @@ go_path=""
 %endif
 # ubuntu
 
-registry="${namespace%%%%/*}"
-imageprefix="${namespace#*/}"
+registry=$(echo "${namespace}" | cut -d/ -f1)
+imageprefix=$(echo "${namespace}" | cut -s -d/ -f2-)
 
 # --- same for helm_registry ---
-helmregistry="${helm_namespace%%%%/*}"
-helmimageprefix="${helm_namespace#*/}"
+helmregistry=$(echo "${helm_namespace}" | cut -d/ -f1)
+helmimageprefix=$(echo "${helm_namespace}" | cut -s -d/ -f2-)
 
 GOLD_FLAGS="-X '${UTILS_PATH}.Version=%{version} for ${tag} image (%{version_details}) (compilation tag: %{_uyuni_tools_tags})' -X ${UTILS_PATH}.LocaleRoot=%{_datadir}/locale"
 
