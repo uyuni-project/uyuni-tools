@@ -91,64 +91,64 @@ func (c *Connection) GetCommand() (string, error) {
 }
 
 func (c *Connection) resolveCommand(podmanBackends ...string) (string, error) {
+	if c.command != "" {
+		return c.command, nil
+	}
+
 	var err error
-	if c.command == "" {
-		switch c.backend {
-		case "podman", "podman-remote", "podman --remote", "kubectl":
-			c.command, c.globalArgs, err = backendCommand(c.backend)
-		case "host":
-			c.command = "host"
-		case "":
-			hasPodman := false
-			hasKubectl := utils.IsInstalled("kubectl")
+	switch c.backend {
+	case "podman", "podman-remote", "podman --remote", "kubectl":
+		c.command, c.globalArgs, err = backendCommand(c.backend)
+	case "host":
+		c.command = "host"
+	case "":
+		hasPodman := false
+		hasKubectl := utils.IsInstalled("kubectl")
 
-			// Check kubectl with a timeout in case the configured cluster is not responding
-			if hasKubectl {
-				if out, err := runner("kubectl", "--request-timeout=30s", "get", "deploy", c.kubernetesFilter,
-					"-A", "-o=jsonpath={.items[*].metadata.name}",
-				).Log(zerolog.DebugLevel).Spinner("").Exec(); err != nil {
-					log.Info().Msg(L("kubectl not configured to connect to a cluster, ignoring"))
-				} else if len(bytes.TrimSpace(out)) != 0 {
-					c.command = "kubectl"
-					return c.command, err
-				}
+		// Check kubectl with a timeout in case the configured cluster is not responding
+		if hasKubectl {
+			if out, err := runner("kubectl", "--request-timeout=30s", "get", "deploy", c.kubernetesFilter,
+				"-A", "-o=jsonpath={.items[*].metadata.name}",
+			).Log(zerolog.DebugLevel).Spinner("").Exec(); err != nil {
+				log.Info().Msg(L("kubectl not configured to connect to a cluster, ignoring"))
+			} else if len(bytes.TrimSpace(out)) != 0 {
+				c.command = "kubectl"
+				return c.command, nil
 			}
-
-			for _, backend := range podmanBackends {
-				bin, args, err := backendCommand(backend)
-				if err != nil {
-					continue
-				}
-				hasPodman = true
-				inspect := append(args, "inspect", c.container, "--format", "{{.Name}}")
-				if _, err := runner(bin, inspect...).Spinner("").Exec(); err == nil {
-					c.command, c.globalArgs = bin, args
-					break
-				}
-			}
-			if c.command == "" {
-				// Check for uyuni-server.service or helm release
-				if hasPodman && (c.systemd.HasService(podman.ServerService) || c.systemd.HasService(podman.ProxyService)) {
-					c.command = "podman"
-					return c.command, nil
-				} else if hasKubectl {
-					clusterInfos, err := kubernetes.CheckCluster()
-					if err != nil {
-						return c.command, err
-					}
-					kubeconfig := clusterInfos.GetKubeconfig()
-					if kubernetes.HasHelmRelease("uyuni", kubeconfig) || kubernetes.HasHelmRelease("uyuni-proxy", kubeconfig) {
-						c.command = "kubectl"
-						return c.command, nil
-					}
-				}
-			}
-			if c.command == "" {
-				err = errors.New(L("uyuni container is not accessible with one of podman, podman-remote or kubectl"))
-			}
-		default:
-			err = fmt.Errorf(L("unsupported backend %s"), c.backend)
 		}
+
+		for _, backend := range podmanBackends {
+			bin, args, err := backendCommand(backend)
+			if err != nil {
+				continue
+			}
+			hasPodman = true
+			inspect := append(args, "inspect", c.container, "--format", "{{.Name}}")
+			if _, err := runner(bin, inspect...).Spinner("").Exec(); err == nil {
+				c.command, c.globalArgs = bin, args
+				return c.command, nil
+			}
+		}
+
+		// A stopped installation may only have a systemd unit or a Helm release.
+		if hasPodman && (c.systemd.HasService(podman.ServerService) || c.systemd.HasService(podman.ProxyService)) {
+			c.command = "podman"
+			return c.command, nil
+		}
+		if hasKubectl {
+			clusterInfos, err := kubernetes.CheckCluster()
+			if err != nil {
+				return c.command, err
+			}
+			kubeconfig := clusterInfos.GetKubeconfig()
+			if kubernetes.HasHelmRelease("uyuni", kubeconfig) || kubernetes.HasHelmRelease("uyuni-proxy", kubeconfig) {
+				c.command = "kubectl"
+				return c.command, nil
+			}
+		}
+		err = errors.New(L("uyuni container is not accessible with one of podman, podman-remote or kubectl"))
+	default:
+		err = fmt.Errorf(L("unsupported backend %s"), c.backend)
 	}
 	return c.command, err
 }
