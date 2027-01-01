@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 SUSE LLC
+// SPDX-FileCopyrightText: 2027 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -18,6 +18,7 @@ import (
 func TestParamsParsing(t *testing.T) {
 	args := []string{
 		"config.tar.gz",
+		"--skip-system-id-refresh",
 	}
 	args = append(args, flagstests.ImageProxyFlagsTestArgs...)
 	args = append(args, flagstests.PodmanFlagsTestArgs...)
@@ -25,6 +26,7 @@ func TestParamsParsing(t *testing.T) {
 
 	// Test function asserting that the args are properly parsed
 	tester := func(_ *types.GlobalFlags, flags *podman.PodmanProxyFlags, _ *cobra.Command, _ []string) error {
+		testutils.AssertTrue(t, "Error parsing --skip-system-id-refresh", flags.SkipSystemIDRefresh)
 		flagstests.AssertProxyImageFlags(t, &flags.ProxyImageFlags)
 		flagstests.AssertPodmanInstallFlags(t, &flags.Podman)
 		flagstests.AssertSCCFlag(t, &flags.SCC)

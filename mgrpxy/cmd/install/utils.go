@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 SUSE LLC
+// SPDX-FileCopyrightText: 2027 SUSE LLC
 // SPDX-FileCopyrightText: 2026 Jay Prakash katara <katarajayprakash@icloud.com>
 //
 // SPDX-License-Identifier: Apache-2.0
@@ -54,15 +54,7 @@ func installForPodman(
 		return err
 	}
 
-	// If we previously created systemid secret, remove it
-	shared_podman.DeleteSecret(podman.SystemIDSecret, false)
-
-	// Check if we are a salt minion registered to SMLM and if so, try to get up to date systemid
-	if hostData.HasSaltMinion {
-		if err := podman.GetSystemID(); err != nil {
-			log.Warn().Err(err).Msg(L("Unable to fetch up to date systemid, using one from the provided configuration file"))
-		}
-	}
+	podman.SetupSystemID(hostData, flags)
 
 	authFile, cleaner, err := shared_podman.PodmanLogin(hostData, flags.Registry, flags.SCC)
 	if err != nil {

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 SUSE LLC
+// SPDX-FileCopyrightText: 2027 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -38,12 +38,13 @@ NOTE: for now upgrading on a remote podman is not supported!
 		},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			var flags podman.PodmanProxyFlags
-			return shared_utils.CommandHelper(globalFlags, cmd, args, &flags, nil, run)
+			return shared_utils.CommandHelper(globalFlags, cmd, args, &flags, flags.ReadSystemIDFlag, run)
 		},
 	}
 
 	utils.AddSCCFlag(podmanCmd)
 	utils.AddImageFlags(podmanCmd)
+	podman.AddSystemIDFlag(podmanCmd)
 	shared_podman.AddPodmanArgFlag(podmanCmd)
 
 	return podmanCmd
