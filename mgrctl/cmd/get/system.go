@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Jay Prakash katara <katarajayprakash@icloud.com>
+// SPDX-FileCopyrightText: 2027 Jay Prakash katara <katarajayprakash@icloud.com>
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -74,9 +74,11 @@ func (*systemFetcher) Help() ResourceHelp {
 func (*systemFetcher) List(client *api.APIClient, opts ListOptions) ([]System, int, error) {
 	filterValue := ""
 	if opts.hasFilter() {
-		// The listSystemsFiltered API takes the value without any operator (or simply !) for matches.
+		filterValue = opts.FilterOperator + opts.FilterValue
+
+		// The API uses ! as the prefix for negated substring matches.
 		if opts.FilterOperator == "~" || opts.FilterOperator == "!~" {
-			filterValue = strings.Replace(opts.FilterOperator, "~", "", 1) + opts.FilterValue
+			filterValue = strings.TrimSuffix(opts.FilterOperator, "~") + opts.FilterValue
 		}
 	}
 
