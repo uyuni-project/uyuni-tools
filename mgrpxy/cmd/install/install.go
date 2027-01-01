@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 SUSE LLC
+// SPDX-FileCopyrightText: 2027 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -46,12 +46,13 @@ NOTE: for now installing on a remote podman is not supported!
 				args = args[1:]
 			}
 			var flags podman.PodmanProxyFlags
-			return shared_utils.CommandHelper(globalFlags, cmd, args, &flags, nil, run)
+			return shared_utils.CommandHelper(globalFlags, cmd, args, &flags, flags.ReadSystemIDFlag, run)
 		},
 	}
 
 	utils.AddSCCFlag(cmd)
 	utils.AddImageFlags(cmd)
+	podman.AddSystemIDFlag(cmd)
 	shared_podman.AddPodmanArgFlag(cmd)
 
 	return cmd

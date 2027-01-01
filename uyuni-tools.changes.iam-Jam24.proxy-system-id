@@ -1,0 +1,2 @@
+- Allow mgrpxy install and upgrade to use the system ID from httpd.yaml
+  with --skip-system-id-refresh (gh#uyuni-project/uyuni-tools#867)

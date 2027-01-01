@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 SUSE LLC
+// SPDX-FileCopyrightText: 2027 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -25,6 +25,7 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
+	"github.com/spf13/viper"
 	"github.com/uyuni-project/uyuni-tools/mgrpxy/shared/templates"
 	"github.com/uyuni-project/uyuni-tools/mgrpxy/shared/utils"
 	. "github.com/uyuni-project/uyuni-tools/shared/l10n"
@@ -58,6 +59,18 @@ var createSecret = podman.CreateSecret
 type PodmanProxyFlags struct {
 	utils.ProxyImageFlags `mapstructure:",squash"`
 	Podman                podman.PodmanFlags
+	SkipSystemIDRefresh   bool
+}
+
+// AddSystemIDFlag adds the system ID option shared by install and upgrade.
+func AddSystemIDFlag(cmd *cobra.Command) {
+	cmd.Flags().Bool("skip-system-id-refresh", false,
+		L("Use the system ID from httpd.yaml instead of requesting one through Salt"))
+}
+
+// ReadSystemIDFlag reads the nested key created from the hyphenated flag.
+func (flags *PodmanProxyFlags) ReadSystemIDFlag(v *viper.Viper) {
+	flags.SkipSystemIDRefresh = v.GetBool("skip.system.id.refresh")
 }
 
 // GenerateSystemdService generates all the systemd files required by proxy.
@@ -92,7 +105,8 @@ func GenerateSystemdService(
 			Volumes:       shared_utils.ProxyHttpdVolumes,
 			HTTPProxyFile: httpProxyConfig,
 		}
-		if podman.HasSecret(SystemIDSecret) {
+		// A stale secret would override httpd.yaml even if the Salt lookup was skipped.
+		if !flags.SkipSystemIDRefresh && podman.HasSecret(SystemIDSecret) {
 			dataHttpd.SystemIDSecret = SystemIDSecret
 		}
 		if podman.HasSecret(podman.CASecret) {
@@ -434,13 +448,9 @@ func Upgrade(
 		return err
 	}
 
-	// Check if we are a salt minion registered to SMLM and if so, try to get up to date systemid
-	if hostData.HasSaltMinion {
-		// If we previously created systemid secret, remove it
-		podman.DeleteSecret(SystemIDSecret, false)
-		if err := GetSystemID(); err != nil {
-			log.Warn().Err(err).Msg(L("Unable to fetch up to date systemid, using one from the provided configuration file"))
-		}
+	// On hosts without Salt, upgrades normally keep the existing secret.
+	if hostData.HasSaltMinion || flags.SkipSystemIDRefresh {
+		SetupSystemID(hostData, flags)
 	}
 
 	authFile, cleaner, err := podman.PodmanLogin(hostData, flags.Registry, flags.SCC)
@@ -557,6 +567,17 @@ func parseSystemIDEvent(event []byte) (string, error) {
 		return "", errors.New(L("System id not found in returned event"))
 	}
 	return data, nil
+}
+
+// SetupSystemID removes the old system ID and refreshes it through Salt when requested.
+func SetupSystemID(host *podman.HostInspectData, flags *PodmanProxyFlags) {
+	podman.DeleteSecret(SystemIDSecret, false)
+	if flags.SkipSystemIDRefresh || !host.HasSaltMinion {
+		return
+	}
+	if err := GetSystemID(); err != nil {
+		log.Warn().Err(err).Msg(L("Unable to fetch up to date systemid, using one from the provided configuration file"))
+	}
 }
 
 func GetSystemID() error {

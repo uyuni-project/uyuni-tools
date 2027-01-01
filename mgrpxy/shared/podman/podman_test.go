@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 SUSE LLC
+// SPDX-FileCopyrightText: 2027 SUSE LLC
 //
 // SPDX-License-Identifier: Apache-2.0
 
@@ -7,6 +7,7 @@ package podman
 import (
 	"archive/tar"
 	"compress/gzip"
+	"context"
 	"os"
 	"path"
 	"strconv"
@@ -81,6 +82,82 @@ func TestGetSystemID(t *testing.T) {
 	// unquote raw string before comparing.
 	unquotedSystemid, _ := strconv.Unquote(`"` + systemid + `"`)
 	testutils.AssertEquals(t, "received systemid differs", unquotedSystemid, receivedSystemid)
+}
+
+func TestSetupSystemID(t *testing.T) {
+	// Keep the test away from any real Podman secrets on the host.
+	t.Setenv("PATH", t.TempDir())
+	oldContextRunner, oldRunner, oldCreateSecret := contextRunner, newRunner, createSecret
+	t.Cleanup(func() {
+		contextRunner, newRunner, createSecret = oldContextRunner, oldRunner, oldCreateSecret
+	})
+	listener := testutils.FakeContextRunnerGenerator(`suse/systemid/generated {"data":"host-id"}`, nil)
+	newRunner = testutils.FakeRunnerGenerator("", nil)
+
+	for _, tc := range []struct {
+		name    string
+		hasSalt bool
+		skip    bool
+		wantID  string
+	}{
+		{"registered host", true, false, "host-id"},
+		{"use proxy configuration", true, true, ""},
+		{"no Salt minion", false, false, ""},
+		{"use proxy configuration without Salt", false, true, ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			contextRunner = func(ctx context.Context, name string, args ...string) types.Runner {
+				if tc.wantID == "" {
+					t.Fatal("unexpected Salt lookup")
+				}
+				return listener(ctx, name, args...)
+			}
+			var systemID string
+			createSecret = func(name, value string) error {
+				testutils.AssertEquals(t, "wrong secret", SystemIDSecret, name)
+				systemID = value
+				return nil
+			}
+			host := &podman.HostInspectData{HasSaltMinion: tc.hasSalt}
+			SetupSystemID(host, &PodmanProxyFlags{SkipSystemIDRefresh: tc.skip})
+			testutils.AssertEquals(t, "unexpected system ID", tc.wantID, systemID)
+		})
+	}
+}
+
+func TestSystemIDSecretMount(t *testing.T) {
+	dir := t.TempDir()
+	testutils.WriteFile(t, path.Join(dir, "podman"), `#!/bin/sh
+[ "$*" = "secret exists uyuni-proxy-systemid" ]
+`)
+	t.Setenv("PATH", dir)
+
+	previous := systemdGenerator
+	t.Cleanup(func() { systemdGenerator = previous })
+	systemd := podman.NewSystemdWithDriver(&testutils.FakeSystemdDriver{})
+	for _, tc := range []struct {
+		name string
+		skip bool
+		want bool
+	}{
+		{"use host secret", false, true},
+		{"ignore stale host secret", true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var httpd strings.Builder
+			systemdGenerator = func(data utils.Template, service, _, _ string) error {
+				if service == "httpd" {
+					return data.Render(&httpd)
+				}
+				return nil
+			}
+			flags := &PodmanProxyFlags{SkipSystemIDRefresh: tc.skip}
+			err := GenerateSystemdService(systemd, "", "", "", "", "", flags, false, "")
+			testutils.AssertNoError(t, "generating proxy services", err)
+			mounted := strings.Contains(httpd.String(), "--secret "+SystemIDSecret+",")
+			testutils.AssertEquals(t, "unexpected system ID mount", tc.want, mounted)
+		})
+	}
 }
 
 func TestGenerateSystemdService(t *testing.T) {
